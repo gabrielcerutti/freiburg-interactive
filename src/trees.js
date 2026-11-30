@@ -1,6 +1,7 @@
 // The trees: the ones OpenStreetMap maps in the old town (natural=tree, and tree rows: see tools/city.mjs), and the
 // woods OSM maps as areas (landuse=forest, natural=wood — the Schlossberg), filled with trees. As two instanced
-// meshes, crowns and trunks, standing on the terrain.
+// meshes, crowns and trunks, standing on the terrain; the woods, in tiles of 512 m with plainer trees (about 100
+// thousand of them on the whole map).
 // Data: where the mapped trees stand, and their `height` / `diameter_crown` when OSM has them; where the woods are.
 // ASSUMED: the size of trees OSM does not measure (9 to 13 m, the crown about 0.6 as wide); the lumpy shape of a crown; every tree inside a wood
 // (OSM maps the wood, not its trees: one every 80 m² or so, at random but always the same); the shades of green.
@@ -10,7 +11,7 @@ import { KIND } from './buildings.js';
 import { FLAT } from './terrain.js';
 
 const GREENS = ['#5f8a3e', '#6e9a47', '#517a38', '#7aa550', '#5a8444'].map((c) => new THREE.Color(c));
-const WOODS = new Set(['forest', 'wood']), PER_TREE = 80, MAX_WOOD_TREES = 40_000;
+const WOODS = new Set(['forest', 'wood']), PER_TREE = 80, MAX_WOOD_TREES = 150_000, TILE = 512;
 
 const inside = (ring, x, z) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, zi] = ring[i], [xj, zj] = ring[j]; if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c; } return c; };
 
@@ -27,7 +28,9 @@ function woodTrees(green, extent) {
     for (let x = Math.max(ex0, Math.min(...xs)); x < Math.min(ex1, Math.max(...xs)); x += step) for (let z = Math.max(ez0, Math.min(...zs)); z < Math.min(ez1, Math.max(...zs)); z += step) {
       const px = x + (rnd() - 0.5) * step * 0.9, pz = z + (rnd() - 0.5) * step * 0.9;
       if (inside(outer, px, pz) && !holes.some((h) => inside(h, px, pz))) out.push([px, pz, null, null]);
-      if (out.length >= MAX_WOOD_TREES) return out;
+      // (a ceiling, so a mistake in the data cannot plant millions; if the map grows past it, raise it: the woods
+      //  that come last in the data are the ones left bare, as happened to the Schlossberg at 40 thousand)
+      if (out.length >= MAX_WOOD_TREES) { console.warn(`woods: stopped at ${MAX_WOOD_TREES} trees, some woods are bare`); return out; }
     }
   }
   return out;
@@ -36,7 +39,11 @@ function woodTrees(green, extent) {
 export function buildTrees(data, terrain = FLAT) {
   const wood = woodTrees(data.green, terrain.extent);
   const group = new THREE.Group(); group.name = 'trees';
-  group.add(...instanced(data.trees, terrain, 2, 0), ...instanced(wood, terrain, 1, 1e5));
+  group.add(...instanced(data.trees, terrain, 2, 0));
+  // the woods go in tiles, so the ones out of view are not drawn: the whole map has about 100 thousand of them
+  const tiles = new Map();
+  for (const t of wood) { const k = `${Math.floor(t[0] / TILE)},${Math.floor(t[1] / TILE)}`; (tiles.get(k) ?? tiles.set(k, []).get(k)).push(t); }
+  let n = 0; for (const list of tiles.values()) group.add(...instanced(list, terrain, 0, 1e5 + 977 * n++));
   return { group, count: data.trees.length + wood.length, inWoods: wood.length };
 }
 
@@ -58,11 +65,12 @@ function crownGeometry(detail, seed) {
   return g;
 }
 
-/** crowns and trunks for a list of trees; `detail` 2 for the mapped trees, 1 (fewer faces) for the woods */
+/** crowns and trunks for a list of trees; `detail` 2 for the mapped trees, 0 (a quarter of the faces of 1, and a
+ * plainer trunk) for the woods, which are many and seen as a mass */
 function instanced(trees, terrain, detail, seed) {
   const rand = (i, k) => { const x = Math.sin((i + seed) * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
   const crowns = new THREE.InstancedMesh(crownGeometry(detail, seed % 7), lookMaterial({ vertexColors: false }), trees.length);
-  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.26, 1, 5).translate(0, 0.5, 0), lookMaterial({ vertexColors: false }), trees.length);
+  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.26, 1, detail ? 5 : 4, 1, !detail).translate(0, 0.5, 0), lookMaterial({ vertexColors: false }), trees.length);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), trunk = new THREE.Color('#5d4a38');
   trees.forEach(([x, z, h, d], i) => {
     const H = h ?? 9 + rand(i, 1) * 4, R = (d ?? H * 0.62) / 2, crownBase = H * 0.3, y = terrain.heightAt(x, z);
