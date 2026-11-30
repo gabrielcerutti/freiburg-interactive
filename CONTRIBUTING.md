@@ -151,7 +151,9 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
 - Not tested on phones since the map grew.
 - **Woods.** The viewer fills OSM's woods with trees up to a ceiling (`MAX_WOOD_TREES` in `src/trees.js`, now 150
   thousand; the map needs about 100 thousand). Past it, the woods that come last in the data stay bare and the
-  console says so: after growing the map towards the hills, look at the Schlossberg.
+  console says so: after growing the map towards the hills, look at the Schlossberg. No tree of a wood stands within
+  4 m of a building's footprint (`CLEAR`), so none grows through a wall; a landmark drawn wider than its OSM outline
+  (the Bismarckturm) can still have a crown at its foot.
 - **Memory.** About 2.3 GB in the test browser with 11,000 buildings (`node tools/pace.mjs`, and `--plan 1920` for
   a year; a run varies by about 0.2 GB). Measured on 27 November 2026 by loading the viewer and giving parts of the
   scene back one by one: an empty browser 0.19 GB; the viewer 2.27; without the shadow map 2.07; also without the

@@ -4,7 +4,8 @@
 // thousand of them on the whole map).
 // Data: where the mapped trees stand, and their `height` / `diameter_crown` when OSM has them; where the woods are.
 // ASSUMED: the size of trees OSM does not measure (9 to 13 m, the crown about 0.6 as wide); the lumpy shape of a crown; every tree inside a wood
-// (OSM maps the wood, not its trees: one every 80 m² or so, at random but always the same); the shades of green.
+// (OSM maps the wood, not its trees: one every 80 m² or so, at random but always the same, and none within 4 m of a
+// building's footprint); the shades of green.
 import * as THREE from 'three';
 import { lookMaterial } from './look.js';
 import { KIND } from './buildings.js';
@@ -15,8 +16,37 @@ const WOODS = new Set(['forest', 'wood']), PER_TREE = 80, MAX_WOOD_TREES = 150_0
 
 const inside = (ring, x, z) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, zi] = ring[i], [xj, zj] = ring[j]; if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c; } return c; };
 
-/** trees scattered over OSM's woods, on a jittered grid so they never clump */
-function woodTrees(green, extent) {
+// No tree of a wood grows inside a building or against its walls: a spot closer than CLEAR to a footprint is left
+// empty (CLEAR is the widest crown a wood's tree gets, so a crown at most touches a wall). OSM's mapped trees are
+// where OSM puts them.
+const CLEAR = 4, CELL = 32;
+function buildingGrid(buildings = []) {
+  const grid = new Map();
+  for (const b of buildings) {
+    const ring = b.rings?.[0]; if (!ring?.length) continue;
+    const xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]);
+    for (let i = Math.floor((Math.min(...xs) - CLEAR) / CELL); i <= Math.floor((Math.max(...xs) + CLEAR) / CELL); i++)
+      for (let j = Math.floor((Math.min(...zs) - CLEAR) / CELL); j <= Math.floor((Math.max(...zs) + CLEAR) / CELL); j++)
+        (grid.get(`${i},${j}`) ?? grid.set(`${i},${j}`, []).get(`${i},${j}`)).push(ring);
+  }
+  return grid;
+}
+const nearWall = (ring, x, z) => {
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, az] = ring[j], [bx, bz] = ring[i], dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz;
+    const t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L)) : 0;
+    if (Math.hypot(x - ax - t * dx, z - az - t * dz) < CLEAR) return true;
+  }
+  return false;
+};
+// (its own copy of `inside`: sharing it with the woods' outlines made the whole fill nearly three times slower,
+//  measured — the engine optimises a function for the shapes it is given, and the two lists differ)
+const inFootprint = (ring, x, z) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, zi] = ring[i], [xj, zj] = ring[j]; if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c; } return c; };
+const built = (grid, x, z) => (grid.get(`${Math.floor(x / CELL)},${Math.floor(z / CELL)}`) ?? []).some((r) => inFootprint(r, x, z) || nearWall(r, x, z));
+
+/** trees scattered over OSM's woods, on a jittered grid so they never clump, and clear of the buildings */
+function woodTrees(green, extent, buildings) {
+  const grid = buildingGrid(buildings);
   const out = [], step = Math.sqrt(PER_TREE);
   let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   for (const a of green) {
@@ -27,7 +57,7 @@ function woodTrees(green, extent) {
     const [ex0, ez0, ex1, ez1] = extent ?? [-Infinity, -Infinity, Infinity, Infinity];
     for (let x = Math.max(ex0, Math.min(...xs)); x < Math.min(ex1, Math.max(...xs)); x += step) for (let z = Math.max(ez0, Math.min(...zs)); z < Math.min(ez1, Math.max(...zs)); z += step) {
       const px = x + (rnd() - 0.5) * step * 0.9, pz = z + (rnd() - 0.5) * step * 0.9;
-      if (inside(outer, px, pz) && !holes.some((h) => inside(h, px, pz))) out.push([px, pz, null, null]);
+      if (inside(outer, px, pz) && !holes.some((h) => inside(h, px, pz)) && !built(grid, px, pz)) out.push([px, pz, null, null]);
       // (a ceiling, so a mistake in the data cannot plant millions; if the map grows past it, raise it: the woods
       //  that come last in the data are the ones left bare, as happened to the Schlossberg at 40 thousand)
       if (out.length >= MAX_WOOD_TREES) { console.warn(`woods: stopped at ${MAX_WOOD_TREES} trees, some woods are bare`); return out; }
@@ -37,7 +67,7 @@ function woodTrees(green, extent) {
 }
 
 export function buildTrees(data, terrain = FLAT) {
-  const wood = woodTrees(data.green, terrain.extent);
+  const wood = woodTrees(data.green, terrain.extent, data.buildings);
   const group = new THREE.Group(); group.name = 'trees';
   group.add(...instanced(data.trees, terrain, 2, 0));
   // the woods go in tiles, so the ones out of view are not drawn: the whole map has about 100 thousand of them
