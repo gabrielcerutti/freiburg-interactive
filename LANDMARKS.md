@@ -80,17 +80,33 @@ On the map.
 | ⬜ | Universitätskirche | church |  | [w106950622](https://www.openstreetmap.org/way/106950622) | [Q2496372](https://www.wikidata.org/wiki/Q2496372) |
 | ⬜ | Zum Roten Bären | hotel | 1120 | [r1548463](https://www.openstreetmap.org/relation/1548463) | [Q229591](https://www.wikidata.org/wiki/Q229591) |
 
+### Betzenhausen
+
+Partly on the map.
+
+| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
+|---|---|---|---|---|---|
+| ⬜ | DRK-Landesverband Badisches Rotes Kreuz | office |  | [w200983683](https://www.openstreetmap.org/way/200983683) | [Q799169](https://www.wikidata.org/wiki/Q799169) |
+| ⬜ | Echte Helden Arena | sports_centre |  | [w34021804](https://www.openstreetmap.org/way/34021804) | [Q1445915](https://www.wikidata.org/wiki/Q1445915) |
+| ⬜ | Hallenbad Westbad | building |  | [w112644166](https://www.openstreetmap.org/way/112644166) | [Q66057675](https://www.wikidata.org/wiki/Q66057675) |
+| ⬜ | Ökostation Freiburg | community_centre |  | [w33910780](https://www.openstreetmap.org/way/33910780) | [Q295741](https://www.wikidata.org/wiki/Q295741) |
+| ⬜ | Polizeipräsidium Freiburg | police |  | [w88855840](https://www.openstreetmap.org/way/88855840) | [Q15638593](https://www.wikidata.org/wiki/Q15638593) |
+| ⬜ | Seeparkturm | tower |  | [w448752090](https://www.openstreetmap.org/way/448752090) | [Q1440410](https://www.wikidata.org/wiki/Q1440410) |
+| · | Arnold-Bergstraesser-Institut | college |  | [r4169030](https://www.openstreetmap.org/relation/4169030) | [Q28737844](https://www.wikidata.org/wiki/Q28737844) |
+| · | Bischofskreuz | shrine |  | [w505215886](https://www.openstreetmap.org/way/505215886) | [Q112690811](https://www.wikidata.org/wiki/Q112690811) |
+| · | Gaskugel | building |  | [w487845255](https://www.openstreetmap.org/way/487845255) | [Q104161867](https://www.wikidata.org/wiki/Q104161867) |
+
 ### Brühl
 
 Partly on the map.
 
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
+| ⬜ | Freiburger Innovationszentrum | building |  | [r17087469](https://www.openstreetmap.org/relation/17087469) | [Q115942856](https://www.wikidata.org/wiki/Q115942856) |
 | ⬜ | RAlpin Deutschland GmbH Terminal Freiburg | office |  | [w457649095](https://www.openstreetmap.org/way/457649095) | [Q60607339](https://www.wikidata.org/wiki/Q60607339) |
 | · | Europa-Park Stadion | attraction |  | [w908440531](https://www.openstreetmap.org/way/908440531) | [Q64586775](https://www.wikidata.org/wiki/Q64586775) |
 | · | Fraunhofer-Institut für Physikalische Messtechnik IPM | office | 2020 | [r17087468](https://www.openstreetmap.org/relation/17087468) | [Q1118809](https://www.wikidata.org/wiki/Q1118809) |
 | · | Fraunhofer-Institut für Werkstoffmechanik | building |  | [w149209635](https://www.openstreetmap.org/way/149209635) | [Q1452044](https://www.wikidata.org/wiki/Q1452044) |
-| · | Freiburger Innovationszentrum | building |  | [r17087469](https://www.openstreetmap.org/relation/17087469) | [Q115942856](https://www.wikidata.org/wiki/Q115942856) |
 | · | Institut für Sonnenphysik | office | 2024-04 | [w1126080649](https://www.openstreetmap.org/way/1126080649) | [Q835416](https://www.wikidata.org/wiki/Q835416) |
 
 ### Günterstal
@@ -104,6 +120,16 @@ Partly on the map.
 | · | Liebfrauenkirche | church |  | [w289490032](https://www.openstreetmap.org/way/289490032) | [Q107509267](https://www.wikidata.org/wiki/Q107509267) |
 | · | Schauinslandbahn | attraction |  | [w4040490](https://www.openstreetmap.org/way/4040490) | [Q880133](https://www.wikidata.org/wiki/Q880133) |
 | · | Waldtraut vom Mühlwald | attraction | 1913 | [n1139634565](https://www.openstreetmap.org/node/1139634565) | [Q112057419](https://www.wikidata.org/wiki/Q112057419) |
+
+### Haslach
+
+Partly on the map.
+
+| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
+|---|---|---|---|---|---|
+| ⬜ | Badische Zeitung Pressehaus | office |  | [w89509751](https://www.openstreetmap.org/way/89509751) | [Q799143](https://www.wikidata.org/wiki/Q799143) |
+| ⬜ | Sankt-Michael | church |  | [w145130851](https://www.openstreetmap.org/way/145130851) | [Q19832582](https://www.wikidata.org/wiki/Q19832582) |
+| · | Melanchthonkirche | church |  | [w310566423](https://www.openstreetmap.org/way/310566423) | [Q20564794](https://www.wikidata.org/wiki/Q20564794) |
 
 ### Herdern
 
@@ -122,9 +148,9 @@ Partly on the map.
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
 | ⬜ | Freiburger Institut für Musikermedizin | hospital |  | [w174799181](https://www.openstreetmap.org/way/174799181) | [Q1453866](https://www.wikidata.org/wiki/Q1453866) |
+| ⬜ | Jüdischer Friedhof | cemetery |  | [w58964719](https://www.openstreetmap.org/way/58964719) | [Q1389587](https://www.wikidata.org/wiki/Q1389587) |
+| ⬜ | Markuskirche | church | 1968 | [w61940713](https://www.openstreetmap.org/way/61940713) | [Q105543603](https://www.wikidata.org/wiki/Q105543603) |
 | · | Heilige Familie | church |  | [w103458967](https://www.openstreetmap.org/way/103458967) | [Q106472872](https://www.wikidata.org/wiki/Q106472872) |
-| · | Jüdischer Friedhof | cemetery |  | [w58964719](https://www.openstreetmap.org/way/58964719) | [Q1389587](https://www.wikidata.org/wiki/Q1389587) |
-| · | Markuskirche | church | 1968 | [w61940713](https://www.openstreetmap.org/way/61940713) | [Q105543603](https://www.wikidata.org/wiki/Q105543603) |
 
 ### Neuburg
 
@@ -174,8 +200,8 @@ Partly on the map.
 
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
+| ⬜ | Dreifaltigkeitskirche | church |  | [w105802423](https://www.openstreetmap.org/way/105802423) | [Q19792292](https://www.wikidata.org/wiki/Q19792292) |
 | ⬜ | Wasserkraftanlage Sandfang | building | 2009 | [w93373265](https://www.openstreetmap.org/way/93373265) | [Q111503256](https://www.wikidata.org/wiki/Q111503256) |
-| · | Dreifaltigkeitskirche | church |  | [w105802423](https://www.openstreetmap.org/way/105802423) | [Q19792292](https://www.wikidata.org/wiki/Q19792292) |
 | · | Dreisamstadion | attraction |  | [w116674751](https://www.openstreetmap.org/way/116674751) | [Q311458](https://www.wikidata.org/wiki/Q311458) |
 | · | Kapelle Sankt Ottilien | church |  | [w87967999](https://www.openstreetmap.org/way/87967999) | [Q402173](https://www.wikidata.org/wiki/Q402173) |
 | · | Sankt Wendelin Kapelle | church |  | [w93374986](https://www.openstreetmap.org/way/93374986) | [Q402554](https://www.wikidata.org/wiki/Q402554) |
@@ -204,22 +230,6 @@ On the map.
 | ⬜ | PSD Bank Geschäftsstelle Freiburg | office |  | [w165998769](https://www.openstreetmap.org/way/165998769) | [Q1568800](https://www.wikidata.org/wiki/Q1568800) |
 | ⬜ | Stadthalle Freiburg | civic | 1954 | [w37641393](https://www.openstreetmap.org/way/37641393) | [Q22672198](https://www.wikidata.org/wiki/Q22672198) |
 
-### Betzenhausen
-
-Not on the map yet.
-
-| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
-|---|---|---|---|---|---|
-| · | Arnold-Bergstraesser-Institut | college |  | [r4169030](https://www.openstreetmap.org/relation/4169030) | [Q28737844](https://www.wikidata.org/wiki/Q28737844) |
-| · | Bischofskreuz | shrine |  | [w505215886](https://www.openstreetmap.org/way/505215886) | [Q112690811](https://www.wikidata.org/wiki/Q112690811) |
-| · | DRK-Landesverband Badisches Rotes Kreuz | office |  | [w200983683](https://www.openstreetmap.org/way/200983683) | [Q799169](https://www.wikidata.org/wiki/Q799169) |
-| · | Echte Helden Arena | sports_centre |  | [w34021804](https://www.openstreetmap.org/way/34021804) | [Q1445915](https://www.wikidata.org/wiki/Q1445915) |
-| · | Gaskugel | building |  | [w487845255](https://www.openstreetmap.org/way/487845255) | [Q104161867](https://www.wikidata.org/wiki/Q104161867) |
-| · | Hallenbad Westbad | building |  | [w112644166](https://www.openstreetmap.org/way/112644166) | [Q66057675](https://www.wikidata.org/wiki/Q66057675) |
-| · | Ökostation Freiburg | community_centre |  | [w33910780](https://www.openstreetmap.org/way/33910780) | [Q295741](https://www.wikidata.org/wiki/Q295741) |
-| · | Polizeipräsidium Freiburg | police |  | [w88855840](https://www.openstreetmap.org/way/88855840) | [Q15638593](https://www.wikidata.org/wiki/Q15638593) |
-| · | Seeparkturm | tower |  | [w448752090](https://www.openstreetmap.org/way/448752090) | [Q1440410](https://www.wikidata.org/wiki/Q1440410) |
-
 ### Ebnet
 
 Not on the map yet.
@@ -229,16 +239,6 @@ Not on the map yet.
 | · | Annakapelle | church |  | [w244708002](https://www.openstreetmap.org/way/244708002) | [Q558958](https://www.wikidata.org/wiki/Q558958) |
 | · | Schloß Ebnet | castle | 1750 | [w144935215](https://www.openstreetmap.org/way/144935215) | [Q2240738](https://www.wikidata.org/wiki/Q2240738) |
 | · | St. Hilarius | church |  | [w87450171](https://www.openstreetmap.org/way/87450171) | [Q2318750](https://www.wikidata.org/wiki/Q2318750) |
-
-### Haslach
-
-Not on the map yet.
-
-| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
-|---|---|---|---|---|---|
-| · | Badische Zeitung Pressehaus | office |  | [w89509751](https://www.openstreetmap.org/way/89509751) | [Q799143](https://www.wikidata.org/wiki/Q799143) |
-| · | Melanchthonkirche | church |  | [w310566423](https://www.openstreetmap.org/way/310566423) | [Q20564794](https://www.wikidata.org/wiki/Q20564794) |
-| · | Sankt-Michael | church |  | [w145130851](https://www.openstreetmap.org/way/145130851) | [Q19832582](https://www.wikidata.org/wiki/Q19832582) |
 
 ### Hochdorf
 

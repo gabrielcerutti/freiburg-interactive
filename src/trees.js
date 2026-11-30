@@ -1,6 +1,6 @@
 // The trees: the ones OpenStreetMap maps in the old town (natural=tree, and tree rows: see tools/city.mjs), and the
 // woods OSM maps as areas (landuse=forest, natural=wood — the Schlossberg), filled with trees. As two instanced
-// meshes, crowns and trunks, standing on the terrain; the woods, in tiles of 512 m with plainer trees (about 100
+// meshes, crowns and trunks, standing on the terrain; the woods, in tiles of 512 m with plainer trees (about 140
 // thousand of them on the whole map).
 // Data: where the mapped trees stand, and their `height` / `diameter_crown` when OSM has them; where the woods are.
 // ASSUMED: the size of trees OSM does not measure (9 to 13 m, the crown about 0.6 as wide); the lumpy shape of a crown; every tree inside a wood
@@ -12,7 +12,7 @@ import { KIND } from './buildings.js';
 import { FLAT } from './terrain.js';
 
 const GREENS = ['#5f8a3e', '#6e9a47', '#517a38', '#7aa550', '#5a8444'].map((c) => new THREE.Color(c));
-const WOODS = new Set(['forest', 'wood']), PER_TREE = 80, MAX_WOOD_TREES = 150_000, TILE = 512;
+const WOODS = new Set(['forest', 'wood']), PER_TREE = 80, MAX_WOOD_TREES = 250_000, TILE = 512;
 
 const inside = (ring, x, z) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, zi] = ring[i], [xj, zj] = ring[j]; if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c; } return c; };
 
@@ -70,7 +70,7 @@ export function buildTrees(data, terrain = FLAT) {
   const wood = woodTrees(data.green, terrain.extent, data.buildings);
   const group = new THREE.Group(); group.name = 'trees';
   group.add(...instanced(data.trees, terrain, 2, 0));
-  // the woods go in tiles, so the ones out of view are not drawn: the whole map has about 100 thousand of them
+  // the woods go in tiles, so the ones out of view are not drawn: the whole map has about 140 thousand of them
   const tiles = new Map();
   for (const t of wood) { const k = `${Math.floor(t[0] / TILE)},${Math.floor(t[1] / TILE)}`; (tiles.get(k) ?? tiles.set(k, []).get(k)).push(t); }
   let n = 0; for (const list of tiles.values()) group.add(...instanced(list, terrain, 0, 1e5 + 977 * n++));

@@ -35,5 +35,9 @@ export function toLatLon(x, z) {
  * as it still covers most of the ground: north to 48.017 (the rest of Herdern; there it covers two thirds of the
  * northernmost strip) and south to 47.971 (the Lorettoberg; nine tenths of the southernmost strip). In those two
  * strips nothing is known before 1920.
+ * West to 7.820 (the west of the Stühlinger, the north of Haslach): the plan of 1903 covers 71 % of that strip (all
+ * of it between 47.979 and 48.012) and that of 1920, 58 %. East to 7.890 (the east of the Oberau, towards the
+ * Waldsee): the plan of 1920 covers 64 % of the strip and nothing older reaches it. Further out the plan of 1920
+ * covers a quarter (west) or a third (east) and less. Measured on 30 November 2026.
  */
-export const BOUNDS = { south: 47.971, west: 7.83, north: 48.017, east: 7.88 };
+export const BOUNDS = { south: 47.971, west: 7.82, north: 48.017, east: 7.89 };

@@ -106,7 +106,9 @@ The old plans decide. From the measurements made while growing (how much of an a
 | Oberau | Done: the east edge is 7.880, where the plan of 1903 ends (1920 goes on whole to 7.883; 1875 ends at 7.8765). Further east only the plans from 1920 on reach. |
 | More of Herdern | Done to 48.017. Between 48.011 and 48.017 only the plan of 1920 reaches (91 % of the first 200 m, 67 % at the edge): nothing is known there before 1920. North of 48.017 it covers about half and less: about 1,000 buildings to 48.021 with no reading before 1944. |
 | The south of the Wiehre (Lorettoberg) | Done to 47.971. Only the plan of 1920 reaches (whole to 47.975, 91 % at the edge): nothing is known there before 1920. South of 47.971 it covers 78 % and less. |
-| Haslach (south-west) | The weakest: the plan of 1920 thins out west of 7.830 and that of 1875 ends at 7.832, so most of it would have no reading before 1944. |
+| West of the Stühlinger, north of Haslach | Done to 7.820 (30 November): in the strip 7.820–7.830 the plan of 1903 covers 71 % (all of it between 47.979 and 48.012) and that of 1920, 58 %; 1875 does not reach. West of 7.820 the plan of 1903 covers 20 % and that of 1920 25 %: mostly no reading before 1944. |
+| East of the Oberau, towards the Waldsee | Done to 7.890 (30 November): in the strip 7.880–7.890 the plan of 1920 covers 64 % and nothing older reaches. East of 7.890 it covers 32 %, east of 7.900 4 %. |
+| Anything further | Every edge now sits where the plan of 1920 gives out. The plans of 1944, 1955 and 1981 cover all of 7.787–7.913 and 47.945–48.031: growing further means districts that appear on the timeline in 1944 at the earliest. |
 
 The sources, to look at a plan before deciding: the city's viewer with the historical plans switched on,
 <https://geoportal.freiburg.de/freigis/> (layers «hist_1838», «hist_1875», «hist_1903», «hist_1944», «hist_1981»
@@ -149,8 +151,8 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
 - The windows the shader paints may sit wrong on a landmark that stands on a slope (drawn openings do not).
 - The Wiehre has no hand-made landmarks yet.
 - Not tested on phones since the map grew.
-- **Woods.** The viewer fills OSM's woods with trees up to a ceiling (`MAX_WOOD_TREES` in `src/trees.js`, now 150
-  thousand; the map needs about 100 thousand). Past it, the woods that come last in the data stay bare and the
+- **Woods.** The viewer fills OSM's woods with trees up to a ceiling (`MAX_WOOD_TREES` in `src/trees.js`, now 250
+  thousand; the map needs about 140 thousand). Past it, the woods that come last in the data stay bare and the
   console says so: after growing the map towards the hills, look at the Schlossberg. No tree of a wood stands within
   4 m of a building's footprint (`CLEAR`), so none grows through a wall; a landmark drawn wider than its OSM outline
   (the Bismarckturm) can still have a crown at its foot.
@@ -168,5 +170,7 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
   **Step 1 is done** (`src/city.js` builds one tile at a time; `src/main.js` lets the raw data go once everything
   is built): five runs gave 1.53–1.79 GB where the same machine gave 2.24–2.28 just before, and the peak while
   loading fell from about 3.0 to about 1.8–2.0 GB. Frame time unchanged. Step 2 is still to be decided.
+  On 30 November 2026, with the map from 7.820 to 7.890 (23,577 buildings, a city file of 11.7 MB): 2.2–2.3 GB
+  and about 12 ms a frame on the same machine. Memory grows with the map: step 2 is what would stop that.
 - Where the plan of 1920 does not reach (the two northern corners of the map) the years of the buildings are read
   from the other plans only.

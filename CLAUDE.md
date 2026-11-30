@@ -1,6 +1,6 @@
 # Freiburg interactive — notes for Claude
 
-A three.js + Vite viewer of Freiburg im Breisgau: the old town, the Wiehre, the Stühlinger, Herdern and the Oberau so far, the whole city in time (`BOUNDS` in `src/geo.js`;
+A three.js + Vite viewer of Freiburg im Breisgau: the old town, the Wiehre, the Stühlinger to 7.820, Herdern and the Oberau to 7.890 so far, the whole city in time (`BOUNDS` in `src/geo.js`;
 to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refresh`, `npm run plan`, `npm run city`, `npm run ages`). `README.md` explains the pipeline; this is what not to break.
 
     npm run dev      # the viewer
@@ -58,9 +58,11 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 ## Next steps (as of 27 November 2026)
 
 - **Growing the map**: done so far — the Oberau (east edge 7.880), the rest of Herdern (north edge 48.017) and the
-  south of the Wiehre with the Lorettoberg (south edge 47.971), 28 November. The edges now sit where the plan of
-  1920 stops covering most of the ground; beyond them only the plans from 1944 on tell anything
-  (`CONTRIBUTING.md`, «Where to grow next»). Before growing again: measure how far every old plan reaches.
+  south of the Wiehre with the Lorettoberg (south edge 47.971), 28 November; the west of the Stühlinger (west edge
+  7.820) and the east of the Oberau (east edge 7.890), 30 November. Every edge now sits where the plan of 1920
+  gives out; beyond them only the plans from 1944 on tell anything (`CONTRIBUTING.md`, «Where to grow next», with
+  the measurements). Before growing again: measure how far every old plan reaches. After growing: look at the
+  woods on the Schlossberg (the tree ceiling) and at memory (2.2–2.3 GB with 23,577 buildings).
 - The city's plan service (`https://geoportal.freiburg.de/wms/verma_stadtplan_hist/verma_stadtplan_hist`) and the
   Overpass servers both drop requests now and then; the tools retry and write nothing half-done. If a download
   gives up, run it again later. The geoportal did not answer at all for some hours on 27 November.
