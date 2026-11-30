@@ -80,6 +80,9 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 - **A mirror can be months behind.** On 28 November one Overpass mirror answered with the map of July 2026 and a
   landmark lost its parts. `tools/osm.mjs` now refuses any answer whose data is older than two days (every answer
   says its date: `osm3s.timestamp_osm_base`). If a check fails right after a refresh, look at those dates first.
+- **The haze** (`FOG` in `src/geo.js`) was widened on 1 December 2026 to 1,900–5,600 m and frames got slower
+  (35 ms against 22, one uneven measurement). If the owner finds it sluggish, the old values are 1,500 and 4,600:
+  `CONTRIBUTING.md`, «Known limits».
 - **Memory**: steps 1 and 2 are done (the city is built by a tool, in tiles, and loaded by distance). With
   44,864 buildings it is about 2.5 GB in the test browser: from the middle of the map nearly everything is still
   within the fog's reach, so loading by distance only helps near the edges. What each part costs and what was tried is in `CONTRIBUTING.md`, «Known limits»

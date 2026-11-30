@@ -213,6 +213,13 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
 - The windows the shader paints may sit wrong on a landmark that stands on a slope (drawn openings do not).
 - The Wiehre has no hand-made landmarks yet.
 - Not tested on phones since the map grew.
+- **The haze, and what it costs.** How far one sees is `FOG` in `src/geo.js`: the haze begins at `near` metres from
+  the camera and closes at `far`. Since 1 December 2026 it is 1,900 and 5,600 m (1,500 and 4,600 before), so that
+  more of the larger map shows at once: from the south-west one now sees past the station to the Seepark. The
+  same number decides how much of the city and of the trees is loaded (`src/city.js`, `src/trees.js`), so a wider
+  haze means more to draw and more in memory. Measured back to back on a machine whose readings were uneven that
+  day: 35 ms a frame with the wider haze, 22 ms with the old one. If the viewer feels slow, put `FOG` back to
+  `{ near: 1500, far: 4600 }` — nothing else has to change — and measure with `node tools/pace.mjs`.
 - **Woods.** The viewer fills OSM's woods with trees (`src/trees.js`): about 290 thousand on today's map. They
   are made tile by tile as the camera comes within the fog's reach and let go as it leaves, like the city's
   tiles, so the hills do not cost memory from the other end of the map. A ceiling of a million (`MAX_WOOD_TREES`)
