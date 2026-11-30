@@ -108,7 +108,7 @@ let w = 0, h = 0;
 for (const key of STOPS.slice(0, 7)) {
   const src = `sources/plan/${key}.jpg`;
   if (!existsSync(src)) { console.error(`${src} is missing: run "npm run plan" first`); process.exit(1); }
-  const { data, info } = await sharp(src).blur(BLUR[key] ?? 4).raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(src, { limitInputPixels: false }).blur(BLUR[key] ?? 4).raw().toBuffer({ resolveWithObject: true });
   if (w && (info.width !== w || info.height !== h)) { console.error(`${src}: not the size of the other plans`); process.exit(1); }
   w = info.width; h = info.height;
   const alpha = await sharp(`sources/plan/${key}-cover.png`).ensureAlpha().extractChannel(3).resize(w, h, { fit: 'fill' }).raw().toBuffer();
@@ -403,7 +403,7 @@ if (debug) {
   for (let k = 0; k < 7; k++) {
     const out = Buffer.alloc(N * 3), data = tone[k];
     for (let i = 0; i < N; i++) { const c = cls[k][i], t = c === 1 ? [255, 40, 40] : c === 4 ? [120, 0, 0] : c === 2 ? [40, 60, 255] : c === 3 ? [255, 255, 255] : null; for (let j = 0; j < 3; j++) out[i * 3 + j] = t ? (data[i * 3 + j] + t[j]) / 2 : data[i * 3 + j]; }
-    await sharp(out, { raw: { width: w, height: h, channels: 3 } }).extract({ left: 1100, top: 700, width: 2000, height: 1900 }).resize(1500).jpeg({ quality: 80 }).toFile(`shots/ages-${STOPS[k]}.jpg`);
+    await sharp(out, { raw: { width: w, height: h, channels: 3 }, limitInputPixels: false }).extract({ left: 1100, top: 700, width: 2000, height: 1900 }).resize(1500).jpeg({ quality: 80 }).toFile(`shots/ages-${STOPS[k]}.jpg`);
   }
   const S = 0.7, wpx = Math.round(W * S), hpx = Math.round(H * S), tint = ['#3b2f2f', '#8a5a3c', '#c98b4a', '#e3c36a', '#9ab86a', '#888', '#5aa0c8', '#b070c0'];
   const d = (rings) => rings.map((r) => 'M' + r.map(([x, z]) => `${((x - x0) * S).toFixed(1)},${((z - z0) * S).toFixed(1)}`).join('L') + 'Z').join('');
@@ -415,5 +415,5 @@ if (debug) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${keys.map((k) => `<path d="${groups.get(k).rings.map(e).join('')}" fill="#4060c0" fill-opacity="0.18" stroke="#2040a0" stroke-width="1.5"/>`).join('')}${lost.map((l) => `<path d="${e([l.ring])}" fill="#f0d000" fill-opacity="0.6" stroke="${l.when[5] === '2' ? '#000' : '#fff'}" stroke-width="1.5"/>`).join('')}</svg>`;
   const base = Buffer.alloc(N * 3);
   for (let i = 0; i < N; i++) { const c = cls[3][i], t = c === 1 ? [255, 40, 40] : c === 4 ? [120, 0, 0] : null; for (let j = 0; j < 3; j++) base[i * 3 + j] = t ? (tone[3][i * 3 + j] * 2 + t[j]) / 3 : tone[3][i * 3 + j]; }
-  await sharp(base, { raw: { width: w, height: h, channels: 3 } }).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 82 }).toFile('shots/lost.jpg');
+  await sharp(base, { raw: { width: w, height: h, channels: 3 }, limitInputPixels: false }).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 82 }).toFile('shots/lost.jpg');
 }

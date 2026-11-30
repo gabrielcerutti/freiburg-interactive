@@ -1,6 +1,6 @@
 # Freiburg interactive — notes for Claude
 
-A three.js + Vite viewer of Freiburg im Breisgau: the old town, the Wiehre, the Stühlinger, Haslach, Weingarten and Betzenhausen (west edge 7.790), Herdern, Zähringen and the Mooswald (north edge 48.029), the Oberau, the Waldsee and Littenweiler (east edge 7.911) so far, the whole city in time (`BOUNDS` in `src/geo.js`;
+A three.js + Vite viewer of Freiburg im Breisgau: the old town, the Wiehre, the Stühlinger, Haslach, Weingarten, Betzenhausen, the Rieselfeld and Sankt Georgen (west edge 7.755, south edge 47.964), Herdern, Zähringen and the Mooswald (north edge 48.029), the Oberau, the Waldsee and Littenweiler (east edge 7.911) so far, the whole city in time (`BOUNDS` in `src/geo.js`;
 to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refresh`, `npm run plan`, `npm run city`, `npm run ages`). `README.md` explains the pipeline; this is what not to break.
 
     npm run dev      # the viewer
@@ -26,6 +26,10 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 - Photos: add the Commons file and a caption to `src/places/photos.js`, run `npm run photos`, and LOOK at the picture
   before writing the caption: a title can be wrong about what it shows.
 - `public/data/` and `public/plan/` are generated (`npm run osm`, `npm run city`, `npm run plan`, `npm run ages`): don't edit them by hand.
+- The timeline has one stop ahead, **2042** (`src/future.js`, `tools/future.mjs` -> `public/data/future.json`): the
+  city's planning law for Dietenbach's first phase and Kleineschholz as pale blocks, said to be neither buildings
+  nor designs. Rules in `CONTRIBUTING.md`, «The stop that lies ahead». Do not add stops: the owner wants the
+  timeline short (a medieval stop may come).
 - `public/tiles/` (the city's geometry, prepared ahead: `tools/tiles.mjs`) is generated too and **not in git**: each
   machine makes its own, by itself, when the viewer is served or built or a tool starts its server (4 s, 160 MB).
   The page loads the tiles near the camera (`streamCity`, `src/city.js`); nothing builds the city in the browser.
@@ -64,10 +68,12 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
   south of the Wiehre with the Lorettoberg (south edge 47.971), 28 November; the west of the Stühlinger (west edge
   7.820) and the east of the Oberau (east edge 7.890), 30 November. Then west again to 7.790 (Haslach,
   Weingarten, Betzenhausen: on the timeline from 1944 only), the same day. Then north to 48.029 and east to 7.911 (the
-  Mooswald, Zähringen, the Waldsee, Littenweiler), the same day: the map is now as large as the sheets of 1944–1955. Every edge now sits where the plan of 1920
+  Mooswald, Zähringen, the Waldsee, Littenweiler), the same day: the map is now as large as the sheets of 1944–1955.
+  Last, west to 7.755 and south to 47.964 (the rest of Sankt Georgen and the Rieselfeld, the ground of Dietenbach):
+  the owner's last growth — the map is complete as asked; do not grow it further unasked. Every edge now sits where the plan of 1920
   gives out; beyond them only the plans from 1944 on tell anything (`CONTRIBUTING.md`, «Where to grow next», with
   the measurements). Before growing again: measure how far every old plan reaches. After growing: look at the
-  woods on the Schlossberg (the tree ceiling) and at memory and frame time (about 2.5 GB and 40 ms with 44,864 buildings: `CONTRIBUTING.md`, «Known limits», says what would help).
+  woods on the Schlossberg (the tree ceiling) and at memory and frame time (2.3–2.6 GB and about 11 ms with 48,547 buildings: `CONTRIBUTING.md`, «Known limits», says what would help).
 - The city's plan service (`https://geoportal.freiburg.de/wms/verma_stadtplan_hist/verma_stadtplan_hist`) and the
   Overpass servers both drop requests now and then; the tools retry and write nothing half-done. If a download
   gives up, run it again later. The geoportal did not answer at all for some hours on 27 November.

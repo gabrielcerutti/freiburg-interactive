@@ -45,5 +45,9 @@ export function toLatLon(x, z) {
  * North to 48.029 (the rest of the Mooswald, Zähringen, the airfield) and east to 7.911 (the Waldsee, Littenweiler):
  * as far as the sheets of 1944, of the damage map and of 1955 go (48.030 and 7.912). The plan of 1920 reaches
  * 48.026 and 7.904 with its corners only: here too the timeline begins in 1944 for nearly everything.
+ * West to 7.755 and south to 47.964 (the rest of Sankt Georgen and of the Rieselfeld, and the ground of Dietenbach,
+ * the district planned there: the timeline's stop of 2042): where OpenStreetMap's outlines of those districts end.
+ * The sheet of 1955 reaches 7.769 and 47.954, those of 1944 and of the damage map 7.787: west of 7.769 only the plan
+ * of 1981 tells anything. About 700 buildings stand west of 7.770 (counted on 30 November 2026).
  */
-export const BOUNDS = { south: 47.971, west: 7.79, north: 48.029, east: 7.911 };
+export const BOUNDS = { south: 47.964, west: 7.755, north: 48.029, east: 7.911 };

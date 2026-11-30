@@ -7,7 +7,8 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { buildGround } from './ground.js';
 import { createTimeline } from './timeline.js';
-import { streamCity, lighten, TODAY } from './city.js';
+import { streamCity, lighten, TODAY, FUTURE } from './city.js';
+import { AHEAD, aheadNote, buildOutline } from './future.js';
 import { Mesher, addRuin } from './buildings.js';
 import { buildTrees } from './trees.js';
 import { startPlace } from './kit.js';
@@ -125,11 +126,12 @@ const labels = createLabels(document.getElementById('labels'), camera, { onPick:
 
 // --------------------------------------------------------------------------------------------------------- the data
 status.textContent = 'Loading the city…';
-const [data, terrain, ages] = await Promise.all([
+const [data, terrain, ages, future] = await Promise.all([
   fetch(`${import.meta.env.BASE_URL}data/city.json`).then((r) => r.json()),
   loadTerrain(import.meta.env.BASE_URL),
   // which buildings stood at each stop of the timeline (read off the old plans; without the file, all of them always)
   fetch(`${import.meta.env.BASE_URL}data/ages.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  fetch(`${import.meta.env.BASE_URL}data/future.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null), // (the stop ahead: tools/future.mjs)
 ]);
 
 const ground = buildGround(data, terrain);
@@ -138,6 +140,7 @@ scene.add(ground.group, ground.lines);
 // public/data/ages.json (which buildings each plan shows: an estimate, and the note says so), rounded to the ten; the
 // landmarks are the hand-made places with a year of their own (PLACE.since, sourced in each file).
 function yearNote(plan) {
+  if (plan?.ahead) return aheadNote(future);
   const n = (v) => v.toLocaleString('en'), about = (v) => `about ${n(Math.round(v / 10) * 10)}`;
   if (!plan || !ages) return `<b>Today.</b> The city as OpenStreetMap maps it${ages ? `: ${n(ages.buildings)} buildings` : ''}. Pick a year to see how much of it stood then.`;
   const i = ages.stops.indexOf(plan.key); if (i < 0) return '';
@@ -163,19 +166,22 @@ function yearNote(plan) {
 // and the buildings that stood then, as far as the plans tell — they rise and sink as the year changes (see the loop)
 const timeline = createTimeline(document.getElementById('timeline'), ground, import.meta.env.BASE_URL, {
   onChange: (plan) => {
-    ground.lines.visible = !plan;
-    const i = plan && ages ? ages.stops.indexOf(plan.key) : -1, to = i < 0 ? TODAY : i, s = STOP.uStop.value;
+    ground.lines.visible = !plan || Boolean(plan.ahead);
+    if (aheadOutline) aheadOutline.visible = Boolean(plan?.ahead);
+    const i = plan && ages ? ages.stops.indexOf(plan.key) : -1, to = plan?.ahead ? FUTURE : i < 0 ? TODAY : i, s = STOP.uStop.value;
     if (to !== s.y) s.set(s.z >= 0.5 ? s.y : s.x, to, 0); // (from where it is — or was, if it had barely started — to the new stop)
     city.showStops(s.x, s.y);
     // the hand-made places that say since when they stand (PLACE.since) are not there before
-    const year = plan ? Number(plan.key) || 1944.9 : Number.MAX_VALUE; // (today: after any year, but before the «never» — Infinity — of a place that still stands)
+    const year = plan?.ahead ? plan.year : plan ? Number(plan.key) || 1944.9 : Number.MAX_VALUE; // (today: after any year, but before the «never» — Infinity — of a place that still stands)
     // (the damage map, "bomben", is of November 1944: 1944.9)
     for (const p of placeMeshes) { p.hidden = year < p.since || year >= p.until; // (not there yet, or gone by then)
       if (p.ruin) p.ruined = year >= 1944.9 && year < p.ruinUntil; }
     if (selected?.hidden) select(null);
   },
   about: yearNote,
+  ahead: future ? [AHEAD] : [],
 });
+const aheadOutline = buildOutline(future, terrain); if (aheadOutline) scene.add(aheadOutline);
 // the paper beyond the map, well below the lowest ground so the two never fight over the same pixels
 const low = terrain.min;
 const under = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000).rotateX(-Math.PI / 2).translate(0, low - 6, 0), lookMaterial({ vertexColors: false }));

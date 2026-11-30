@@ -1,5 +1,6 @@
 // The timeline: a row of years, each an old plan of the city (public/plan/plans.json, made by tools/plan.mjs), and
-// "Today". Picking a year lays that plan on the ground, in colour as it was scanned and in the ink look redrawn
+// "Today" — and after it the stops that lie ahead, if any (`ahead`: src/future.js), which keep today's ground.
+// Picking a year lays that plan on the ground, in colour as it was scanned and in the ink look redrawn
 // with the viewer's own ink and paper; "Today" brings back the ground drawn from OpenStreetMap.
 // The buildings follow (src/city.js, moved by src/main.js): those that stood then, as far as the plans tell, rise
 // out of the ground and the others sink into it. One plan is held in memory at a time, and of it only a small picture
@@ -11,7 +12,7 @@
  * `el`: the bar's element; `ground`: from buildGround; `onChange(plan | null)` is called after each change;
  * `about(plan | null)` gives the note's first lines (HTML): what changed by then.
  */
-export async function createTimeline(el, ground, base, { onChange = () => {}, about = () => '' } = {}) {
+export async function createTimeline(el, ground, base, { onChange = () => {}, about = () => '', ahead = [] } = {}) {
   let list;
   try {
     const res = await fetch(`${base}plan/plans.json`);
@@ -24,6 +25,7 @@ export async function createTimeline(el, ground, base, { onChange = () => {}, ab
     <div class="years" role="group" aria-label="The year: an old plan of the city, or today">
       ${list.plans.map((p) => `<button data-key="${esc(p.key)}" aria-pressed="false">${esc(p.label)}</button>`).join('')}
       <button data-key="" aria-pressed="true">Today</button>
+      ${ahead.map((p) => `<button data-key="${esc(p.key)}" aria-pressed="false" title="As planned: not built yet">${esc(p.label)}</button>`).join('')}
     </div>
     <button class="more" type="button" aria-controls="year-note"></button>
     <div class="note" id="year-note" aria-live="polite"></div>`;
@@ -42,18 +44,20 @@ export async function createTimeline(el, ground, base, { onChange = () => {}, ab
   fold();
   const write = (plan) => {
     el.classList.remove('failed');
-    note.innerHTML = `<p>${about(plan)}</p>` + (plan ? `<p class="map">The map: ${esc(plan.note)}${plan.page ? ` <a href="${esc(plan.page)}" target="_blank" rel="noopener">The city’s record of it</a>` : ''}</p>` : '');
+    note.innerHTML = `<p>${about(plan)}</p>` + (plan ? `<p class="map">${plan.ahead ? 'The sources' : 'The map'}: ${esc(plan.note)}${plan.page ? ` <a href="${esc(plan.page)}" target="_blank" rel="noopener">${esc(plan.link ?? 'The city’s record of it')}</a>` : ''}</p>` : '');
   };
   write(null);
 
   async function show(key) {
-    const plan = list.plans.find((p) => p.key === key) ?? null, mine = ++asked;
-    for (const b of el.querySelectorAll('button[data-key]')) b.setAttribute('aria-pressed', String(b.dataset.key === (plan?.key ?? '')));
+    // (a stop that lies ahead has no plan to lay down: the ground stays today's)
+    const plan = list.plans.find((p) => p.key === key) ?? ahead.find((p) => p.key === key) ?? null, mine = ++asked;
+    for (const b of el.querySelectorAll('button[data-key]')) { const on = b.dataset.key === (plan?.key ?? ''); b.setAttribute('aria-pressed', String(on));
+      if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } // (in a narrow window the row scrolls: the year picked is never out of sight)
     write(plan);
     // (the ground loads the plan — a small picture of the whole of it first, the pieces near the camera after — and
     // keeps the plan before on until the new one is there: src/ground.js)
-    if (plan) el.classList.add('busy');
-    const ok = await ground.showPlan(plan, base);
+    if (plan && !plan.ahead) el.classList.add('busy');
+    const ok = await ground.showPlan(plan?.ahead ? null : plan, base);
     if (mine !== asked) return; // (another year was picked meanwhile)
     el.classList.remove('busy');
     if (!ok) { note.innerHTML = '<p>This plan could not be loaded. Pick the year again to retry.</p>'; el.classList.add('failed'); }

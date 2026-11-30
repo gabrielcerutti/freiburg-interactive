@@ -75,6 +75,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #e2e8e2; }
 @media (max-width: 1440px) {
   /* (in the middle of what a card on the right leaves free, between the «?» and the card) */
   #timeline { top: auto; bottom: 14px; left: calc(40px + (100vw - 436px) / 2); max-width: calc(100vw - 436px - 110px); flex-direction: column-reverse; }
+  #timeline .years button { padding: 0 10px; font-size: 15px; } /* (ten years in the row: a little closer together) */
   #timeline .more { border-top: 0; border-bottom: 1px solid var(--edge); }
   #timeline .note { border-top: 0; border-bottom: 1px solid var(--edge); max-height: 40vh; overflow-y: auto; }
 }

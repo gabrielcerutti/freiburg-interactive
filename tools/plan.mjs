@@ -31,6 +31,9 @@ const PLANS = [
 const TILE = 768, PAD = 8, SMALL = 1536; // (the ground's tiles, in metres — TILE in src/ground.js; the overlap, in pixels; the small picture's width)
 const RES = 2240 / 4096, COVER = 512; // (metres per pixel of the pieces: what the first area had at 4096 across)
 const WMS = 'https://geoportal.freiburg.de/wms/verma_stadtplan_hist/verma_stadtplan_hist', USER_AGENT = 'historic-maps/1.0 (viewer of old city maps)';
+// (the piece of a plan over the whole map is larger than the pictures sharp agrees to open by default: 320 million
+//  pixels with the map of December 2026)
+const BIG = { limitInputPixels: false };
 const CATALOGUE = 'https://geodaten.freiburg.de/geonetwork/srv/ger/catalog.search#/metadata/';
 
 const t = JSON.parse(readFileSync('public/data/terrain.json', 'utf8'));
@@ -77,7 +80,7 @@ for (const p of PLANS) {
     await download(file, `LAYERS=stadtplan_${p.key}&WIDTH=${cols[j + 1] - cols[j]}&HEIGHT=${rows[i + 1] - rows[i]}&FORMAT=image/jpeg`, [s, w, n, e].map((v) => v.toFixed(7)).join(','));
     bands.push({ input: file, left: cols[j], top: rows[i] });
   }
-  await sharp({ create: { width: WIDTH, height, channels: 3, background: '#fff' } }).composite(bands).jpeg({ quality: 92 }).toFile(source);
+  await sharp({ create: { width: WIDTH, height, channels: 3, background: '#fff' }, ...BIG }).composite(bands).jpeg({ quality: 92 }).toFile(source);
   const coverOf = `sources/plan/${p.key}-${tag}-cover.png`;
   await download(coverOf, `LAYERS=stadtplan_${p.key}&WIDTH=${COVER}&HEIGHT=${Math.round((COVER * H) / W)}&FORMAT=image/png&TRANSPARENT=true`, box);
   writeFileSync(cover, readFileSync(coverOf));
@@ -88,7 +91,7 @@ for (const p of PLANS) {
   const share = covered / Math.ceil(alpha.length / 97);
   // the scan's tones of ink and of paper (for the ink look, which draws the plan with its own ink on its own paper):
   // the darkest hundredth and the lightest twentieth of what the sheet covers, as grey from 0 to 1
-  const grey = await sharp(source).greyscale().raw().toBuffer();
+  const grey = await sharp(source, BIG).greyscale().raw().toBuffer();
   const hist = new Array(256).fill(0); let n = 0;
   for (let i = 0; i < grey.length; i++) if (alpha[i] > 127) { hist[grey[i]]++; n++; }
   const at = (q) => { let s = 0; for (let v = 0; v < 256; v++) { s += hist[v]; if (s >= q * n) return v; } return 255; };
@@ -99,10 +102,10 @@ for (const p of PLANS) {
   // as scanned cut into tiles of TILE metres — the same tiles as the ground's — each reaching PAD pixels beyond its
   // edges so that two neighbours agree there. A tile the sheet does not reach at all is not written.
   const dir = `public/plan/${p.key}`; mkdirSync(dir, { recursive: true });
-  const rgb = await sharp(source).removeAlpha().toColourspace('srgb').raw().toBuffer(), rgba = Buffer.alloc(WIDTH * height * 4);
+  const rgb = await sharp(source, BIG).removeAlpha().toColourspace('srgb').raw().toBuffer(), rgba = Buffer.alloc(WIDTH * height * 4);
   if (rgb.length !== WIDTH * height * 3) { console.error(`${source}: not ${WIDTH} × ${height} pixels of three colours`); process.exit(1); }
   for (let i = 0, n = WIDTH * height; i < n; i++) { rgba[i * 4] = rgb[i * 3]; rgba[i * 4 + 1] = rgb[i * 3 + 1]; rgba[i * 4 + 2] = rgb[i * 3 + 2]; rgba[i * 4 + 3] = alpha[i]; }
-  const whole = sharp(rgba, { raw: { width: WIDTH, height, channels: 4 } });
+  const whole = sharp(rgba, { raw: { width: WIDTH, height, channels: 4 }, ...BIG });
   await whole.clone().resize(SMALL, Math.round((SMALL * height) / WIDTH)).webp({ quality: 78, alphaQuality: 70 }).toFile(`${dir}/low.webp`);
   const tiles = [], px = WIDTH / W;
   for (let r = 0; r * TILE < H; r++) for (let c = 0; c * TILE < W; c++) {

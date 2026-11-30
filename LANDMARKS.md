@@ -26,10 +26,7 @@ a building, not in OpenStreetMap). One line each: what, where, who asked.
 - **Made, though the list below still shows them open**: the Europa-Park Stadion (`europa-park-stadion`) and the
   Dreisamstadion (`dreisamstadion`). OpenStreetMap's entry with the Wikidata item is the stadium's area, not a
   building; the models stand on the outlines of the stands.
-- The Gaskugel (Betzenhausen): chosen with the other landmarks of the new districts on 30 November 2026, not made
-  yet.
-- A future stop for Kleineschholz (the city gives 2033) and Dietenbach (2042): asked for by the owner. The city
-  publishes open geometry for Kleineschholz and for Dietenbach's first phase; to be decided.
+- The Gaskugel: the owner will do it later.
 <!-- by hand: to here -->
 
 ## By district
@@ -131,9 +128,9 @@ Partly on the map.
 
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
+| ⬜ | Kloster Sankt Lioba | monastery |  | [w61752144](https://www.openstreetmap.org/way/61752144) | [Q61946561](https://www.wikidata.org/wiki/Q61946561) |
+| ⬜ | Liebfrauenkirche | church |  | [w289490032](https://www.openstreetmap.org/way/289490032) | [Q107509267](https://www.wikidata.org/wiki/Q107509267) |
 | ⬜ | Skulpturenpfad WaldMenschen | attraction |  | [n1398483013](https://www.openstreetmap.org/node/1398483013) | [Q14912511](https://www.wikidata.org/wiki/Q14912511) |
-| · | Kloster Sankt Lioba | monastery |  | [w61752144](https://www.openstreetmap.org/way/61752144) | [Q61946561](https://www.wikidata.org/wiki/Q61946561) |
-| · | Liebfrauenkirche | church |  | [w289490032](https://www.openstreetmap.org/way/289490032) | [Q107509267](https://www.wikidata.org/wiki/Q107509267) |
 | · | Schauinslandbahn | attraction |  | [w4040490](https://www.openstreetmap.org/way/4040490) | [Q880133](https://www.wikidata.org/wiki/Q880133) |
 | · | Waldtraut vom Mühlwald | attraction | 1913 | [n1139634565](https://www.openstreetmap.org/node/1139634565) | [Q112057419](https://www.wikidata.org/wiki/Q112057419) |
 
@@ -156,6 +153,16 @@ On the map.
 | ⬜ | Botanischer Garten | attraction |  | [w121495939](https://www.openstreetmap.org/way/121495939) | [Q328848](https://www.wikidata.org/wiki/Q328848) |
 | ⬜ | Deutscher Caritasverband e.V. – Bundeszentrale | office |  | [w102199355](https://www.openstreetmap.org/way/102199355) | [Q29508174](https://www.wikidata.org/wiki/Q29508174) |
 | ⬜ | Roßkopfturm | tower | 1889 | [w1142212492](https://www.openstreetmap.org/way/1142212492) | [Q82966](https://www.wikidata.org/wiki/Q82966) |
+
+### Kappel
+
+Partly on the map.
+
+| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
+|---|---|---|---|---|---|
+| ⬜ | St. Peter und Paul | church |  | [w91598099](https://www.openstreetmap.org/way/91598099) | [Q19309391](https://www.wikidata.org/wiki/Q19309391) |
+| · | Kyburg | ruins |  | [n1584868652](https://www.openstreetmap.org/node/1584868652) | [Q1012763](https://www.wikidata.org/wiki/Q1012763) |
+| · | Schauinslandturm | tower |  | [n223671757](https://www.openstreetmap.org/node/223671757) | [Q1372367](https://www.wikidata.org/wiki/Q1372367) |
 
 ### Landwasser
 
@@ -234,16 +241,16 @@ On the map.
 
 ### Sankt Georgen
 
-Partly on the map.
+On the map.
 
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
+| ⬜ | Einsegnungshalle | funeral_hall |  | [w37492316](https://www.openstreetmap.org/way/37492316) | [Q120722081](https://www.wikidata.org/wiki/Q120722081) |
 | ⬜ | Freiburger Verkehrs AG | commercial |  | [r1410156](https://www.openstreetmap.org/relation/1410156) | [Q881285](https://www.wikidata.org/wiki/Q881285) |
 | ⬜ | Georgsbrunnen | attraction |  | [n11231070516](https://www.openstreetmap.org/node/11231070516) | [Q122902095](https://www.wikidata.org/wiki/Q122902095) |
+| ⬜ | Keidel Mineral-Thermalbad Freiburg | public | 1979 | [w88290449](https://www.openstreetmap.org/way/88290449) | [Q120646711](https://www.wikidata.org/wiki/Q120646711) |
 | ⬜ | Lukaskirche | church |  | [w203524546](https://www.openstreetmap.org/way/203524546) | [Q81645557](https://www.wikidata.org/wiki/Q81645557) |
 | ⬜ | St. Peter und Paul | church |  | [w24720560](https://www.openstreetmap.org/way/24720560) | [Q19991106](https://www.wikidata.org/wiki/Q19991106) |
-| · | Einsegnungshalle | funeral_hall |  | [w37492316](https://www.openstreetmap.org/way/37492316) | [Q120722081](https://www.wikidata.org/wiki/Q120722081) |
-| · | Keidel Mineral-Thermalbad Freiburg | public | 1979 | [w88290449](https://www.openstreetmap.org/way/88290449) | [Q120646711](https://www.wikidata.org/wiki/Q120646711) |
 
 ### Stühlinger
 
@@ -309,16 +316,6 @@ Not on the map yet.
 |---|---|---|---|---|---|
 | · | Sankt-Agatha | church |  | [w91518666](https://www.openstreetmap.org/way/91518666) | [Q2315817](https://www.wikidata.org/wiki/Q2315817) |
 | · | St. Martin | church |  | [w102948691](https://www.openstreetmap.org/way/102948691) | [Q106626104](https://www.wikidata.org/wiki/Q106626104) |
-
-### Kappel
-
-Not on the map yet.
-
-| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
-|---|---|---|---|---|---|
-| · | Kyburg | ruins |  | [n1584868652](https://www.openstreetmap.org/node/1584868652) | [Q1012763](https://www.wikidata.org/wiki/Q1012763) |
-| · | Schauinslandturm | tower |  | [n223671757](https://www.openstreetmap.org/node/223671757) | [Q1372367](https://www.wikidata.org/wiki/Q1372367) |
-| · | St. Peter und Paul | church |  | [w91598099](https://www.openstreetmap.org/way/91598099) | [Q19309391](https://www.wikidata.org/wiki/Q19309391) |
 
 ### Munzingen
 

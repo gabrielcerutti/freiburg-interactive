@@ -6,14 +6,14 @@
 // public/tiles/ is NOT in git (it is large, and made from what is): every machine makes its own. Nobody has to
 // remember to: vite.config.mjs runs this with --if-stale whenever the viewer is served or built — and so do the
 // tools that start their own server (tools/shot.mjs, tools/pace.mjs, tools/check-place.mjs) — and it only works
-// when something it is made from has changed: public/data/city.json, ages.json and terrain.*, or the code that
+// when something it is made from has changed: public/data/city.json, ages.json, future.json and terrain.*, or the code that
 // shapes a building (src/city.js, src/buildings.js, src/terrain.js, this file).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { cityTiles } from '../src/city.js';
 import { makeTerrain } from '../src/terrain.js';
 
-const FROM = ['public/data/city.json', 'public/data/ages.json', 'public/data/terrain.json', 'public/data/terrain.bin', 'src/city.js', 'src/buildings.js', 'src/terrain.js', 'tools/tiles.mjs'];
+const FROM = ['public/data/city.json', 'public/data/ages.json', 'public/data/future.json', 'public/data/terrain.json', 'public/data/terrain.bin', 'src/city.js', 'src/buildings.js', 'src/terrain.js', 'tools/tiles.mjs'];
 const hash = createHash('sha1'); for (const f of FROM) hash.update(f).update(existsSync(f) ? readFileSync(f) : '');
 const made = hash.digest('hex'), OUT = 'public/tiles';
 if (process.argv.includes('--if-stale') && existsSync(`${OUT}/index.json`) && JSON.parse(readFileSync(`${OUT}/index.json`, 'utf8')).madeFrom === made) process.exit(0);
@@ -27,7 +27,8 @@ const terrain = makeTerrain(JSON.parse(readFileSync('public/data/terrain.json', 
 
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 const KIND = new Map([[Float32Array, 'f32'], [Uint16Array, 'u16'], [Uint32Array, 'u32']]);
-const city = cityTiles(data, terrain, ages), tiles = [];
+const future = existsSync('public/data/future.json') ? JSON.parse(readFileSync('public/data/future.json', 'utf8')) : null; // (the stop ahead: tools/future.mjs)
+const city = cityTiles(data, terrain, ages, future), tiles = [];
 let bytes = 0;
 for (const tile of city.tiles) {
   // one file: every array one after the other, each starting on a multiple of 4 bytes (a 32-bit number cannot be
@@ -53,4 +54,4 @@ for (const tile of city.tiles) {
   tiles.push({ file, split: split || at, sphere: [...c, Math.hypot(...hi.map((v, i) => v - lo[i])) / 2].map((v) => +v.toFixed(2)), parts });
 }
 writeFileSync(`${OUT}/index.json`, JSON.stringify({ madeFrom: made, stats: city.stats, tiles }));
-console.log(`${tiles.length} tiles, ${city.stats.meshes} meshes, ${city.stats.buildings} buildings and ${city.stats.lost} lost ones: ${(bytes / 1e6).toFixed(0)} MB in ${readdirSync(OUT).length} files, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+console.log(`${tiles.length} tiles, ${city.stats.meshes} meshes, ${city.stats.buildings} buildings, ${city.stats.lost} lost ones and ${city.stats.planned} planned (over ${city.stats.builtOver} of today's): ${(bytes / 1e6).toFixed(0)} MB in ${readdirSync(OUT).length} files, ${((Date.now() - t0) / 1000).toFixed(1)} s`);

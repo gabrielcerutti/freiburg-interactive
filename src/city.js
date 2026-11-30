@@ -8,6 +8,11 @@
 //   ruins   what was left of those the raid of November 1944 destroyed (src/buildings.js, addRuin), at that stop;
 //   lost    the buildings that are gone: plain houses on footprints cut out of the plan of 1920. ASSUMED, all of
 //           them but where they stood: three floors, a tiled roof, the colours — and in ruins like the others.
+// And a fourth, for the one stop that lies ahead (FUTURE: the year the city's plans give, public/data/future.json,
+// tools/future.mjs):
+//   planned the largest volumes the city's development plans allow where new districts are to stand: pale, bare
+//           blocks with flat roofs, like an architect's model — planning law, not buildings and not designs.
+//           Today's buildings are taken to stand then too (ASSUMED), but for those a planned block is drawn over.
 // Each of the three is cut into tiles of TILE metres (a building goes to the tile its first corner is in), so that
 // only the part of the city in view is drawn — and its shadows only where the sun's view reaches: the city can
 // grow without every frame paying for all of it.
@@ -19,21 +24,21 @@
 // and the shader raises and lowers each building as the timeline moves (src/look.js). Each mesh also hands over
 // its outlines (`userData.edges`: the segments and the same two numbers for each), which rise with it.
 import * as THREE from 'three';
-import { Mesher, addBuilding, addRuin, orientedBox } from './buildings.js';
+import { Mesher, addBuilding, addRuin, orientedBox, KIND } from './buildings.js';
 import { FLAT } from './terrain.js';
 
-export const TODAY = 8;
+export const TODAY = 8, FUTURE = 9;
 const TILE = 384;
-const ALWAYS = 511;
+const ALWAYS = 1023;
 /** the stops at which a building is in a given state ('1' standing, '2' in ruins), as bits; `today`: and now */
-const bits = (when, state, today) => { let n = today ? 1 << TODAY : 0; for (let i = 0; i < when.length; i++) if (when[i] === state) n |= 1 << i; return n; };
+const bits = (when, state, today, ahead = today) => { let n = (today ? 1 << TODAY : 0) | (ahead ? 1 << FUTURE : 0); for (let i = 0; i < when.length; i++) if (when[i] === state) n |= 1 << i; return n; };
 
 /**
  * The city, tile by tile, as plain numbers ready to be written to a file (tools/tiles.mjs): for each tile its meshes
  * (`name`: city, ruins or lost; `stops`: the stops at which any of its buildings stands; `geometry`: compact, see
  * below; `edges`: the outlines). `stats` fills in as the tiles are made.
  */
-export function cityTiles(data, terrain = FLAT, ages = null) {
+export function cityTiles(data, terrain = FLAT, ages = null, future = null) {
   const assumed = {}, ground = new Map();
   for (const b of data.buildings) {
     const key = b.group ?? b.id, h = terrain.lowest(b.rings[0]) - 0.3; // (a little into the ground: no gap under the walls)
@@ -48,6 +53,24 @@ export function cityTiles(data, terrain = FLAT, ages = null) {
   };
   for (const b of data.buildings) if (!b.place) tileOf(b.rings[0]).buildings.push(b);
   (ages?.lost ?? []).forEach((l, i) => tileOf(l.ring).lost.push([l, i]));
+  const planned = future?.blocks ?? [];
+  planned.forEach((p, i) => (tileOf(p.ring).planned ??= []).push([p, i]));
+  // a building of today is not there at the stop ahead if a planned block is drawn over it: its middle lies in a
+  // block, or a block's middle lies in it (an inference: the plans do not list what is pulled down)
+  const inside = (ring, x, z) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, zi] = ring[i], [xj, zj] = ring[j]; if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c; } return c; };
+  const middle = (ring) => [ring.reduce((n, p) => n + p[0], 0) / ring.length, ring.reduce((n, p) => n + p[1], 0) / ring.length];
+  const CELL = 64, grid = new Map(), mids = planned.map((p) => middle(p.ring));
+  planned.forEach((p, i) => { const xs = p.ring.map((q) => q[0]), zs = p.ring.map((q) => q[1]);
+    for (let a = Math.floor(Math.min(...xs) / CELL); a <= Math.floor(Math.max(...xs) / CELL); a++) for (let c = Math.floor(Math.min(...zs) / CELL); c <= Math.floor(Math.max(...zs) / CELL); c++) (grid.get(`${a},${c}`) ?? grid.set(`${a},${c}`, []).get(`${a},${c}`)).push(i); });
+  const builtOver = (ring) => {
+    if (!planned.length) return false;
+    const [mx, mz] = middle(ring), xs = ring.map((q) => q[0]), zs = ring.map((q) => q[1]);
+    for (let a = Math.floor(Math.min(...xs) / CELL); a <= Math.floor(Math.max(...xs) / CELL); a++) for (let c = Math.floor(Math.min(...zs) / CELL); c <= Math.floor(Math.max(...zs) / CELL); c++)
+      for (const i of grid.get(`${a},${c}`) ?? []) if (inside(planned[i].ring, mx, mz) || inside(ring, mids[i][0], mids[i][1])) return true;
+    return false;
+  };
+  const gone = new Set(); // (a building is its outline: all its parts go together)
+  for (const b of data.buildings) if (!b.place && builtOver(b.rings[0])) gone.add(b.group ?? b.id);
 
   /** adds one thing to a mesh, remembering which of its vertices are this building's and when it stands */
   const put = (part, lift, stops, add) => {
@@ -56,15 +79,16 @@ export function cityTiles(data, terrain = FLAT, ages = null) {
     part.m.when = [lift, stops]; add(part.m);
     if (part.m.vertices > from) { part.spans.push([from, part.m.vertices, lift, stops, lines, part.m.seg.length]); part.stops |= stops; }
   };
-  const stats = { tiles: tiles.size, meshes: 0, buildings: 0, lost: ages?.lost?.length ?? 0, vertices: 0, sizes: {}, assumed };
+  const stats = { tiles: tiles.size, meshes: 0, buildings: 0, lost: ages?.lost?.length ?? 0, planned: planned.length, builtOver: gone.size, vertices: 0, sizes: {}, assumed };
   // One tile at a time: its buildings are drawn into lists of numbers, the lists are packed into compact arrays,
   // and the lists are let go before the next tile begins.
   function* each() {
     for (const [key, tile] of tiles) {
-      const part = (name) => ({ name, m: new Mesher(), spans: [], stops: 0 }), parts = { city: part('city'), ruins: part('ruins'), lost: part('lost') };
+      const part = (name) => ({ name, m: new Mesher(), spans: [], stops: 0 }), parts = { city: part('city'), ruins: part('ruins'), lost: part('lost'), planned: part('planned') };
       for (const b of tile.buildings) {
         const k = b.group ?? b.id, when = ages?.standing[k], lift = ground.get(k);
-        put(parts.city, lift, when ? bits(when, '1', true) : ALWAYS, (m) => {
+        const ahead = !gone.has(k);
+        put(parts.city, lift, when ? bits(when, '1', true, ahead) : ahead ? ALWAYS : ALWAYS & ~(1 << FUTURE), (m) => {
           const r = addBuilding(m, b, { lift, chimneys: !b.group && b.type !== 'part' }); stats.buildings++;
           for (const a of r.assumed) assumed[a] = (assumed[a] ?? 0) + 1;
         });
@@ -75,6 +99,11 @@ export function cityTiles(data, terrain = FLAT, ages = null) {
         const b = { id: `lost${i}`, rings: [l.ring], type: 'yes', levels: 3, roofShape: box.hl < box.hw * 1.35 ? 'hipped' : 'gabled' };
         put(parts.lost, lift, bits(l.when, '1', false), (m) => addBuilding(m, b, { lift, chimneys: true }));
         put(parts.ruins, lift, bits(l.when, '2', false), (m) => addRuin(m, b, { lift }));
+      }
+      for (const [p, i] of tile.planned ?? []) {
+        const lift = terrain.lowest(p.ring) - 0.3;
+        const b = { id: `planned${i}`, rings: [p.ring], type: 'yes', height: p.height + 0.3, roofShape: 'flat', colour: '#f3efe6', roofColour: '#e9e4d8' };
+        put(parts.planned, lift, 1 << FUTURE, (m) => addBuilding(m, b, { lift, walls: KIND.PLAIN, roof: KIND.PLAIN }));
       }
       const out = [];
       for (const p of Object.values(parts)) {

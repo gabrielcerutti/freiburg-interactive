@@ -51,6 +51,7 @@ Do not edit `public/data/` or `public/plan/` by hand.
 | `public/data/terrain.*` | `npm run terrain` | open terrain tiles, over `BOUNDS` (`src/geo.js`) |
 | `public/plan/<year>/` (a small picture and tiles), `plans.json` | `npm run plan` | the city's historical plans (its map service), over the same area |
 | `public/data/city.json` | `npm run city` | `sources/osm/` and `src/places/osm-ids.js` |
+| `public/data/future.json` | `npm run future` | the city's open plan data for Dietenbach's first phase and Kleineschholz (`tools/future.mjs` names each source); `sources/future/` holds the downloads |
 | `public/data/ages.json` | `npm run ages` | `city.json`, the plans, and the places' `since` / `until` / `footprint` |
 | `public/tiles/` (**not in git**: about 160 MB) | `npm run tiles` — or nothing: `vite.config.mjs` runs it whenever the viewer is served or built (the tools' own servers too) and it only works when its sources changed | `city.json`, `ages.json`, the terrain, and the code that shapes a building (`src/city.js`, `src/buildings.js`) |
 | `public/photos/` | `npm run photos` | `src/places/photos.js` and Wikimedia Commons |
@@ -111,6 +112,7 @@ The old plans decide. From the measurements made while growing (how much of an a
 | East of the Oberau, towards the Waldsee | Done to 7.890 (30 November): in the strip 7.880–7.890 the plan of 1920 covers 64 % and nothing older reaches. East of 7.890 it covers 32 %, east of 7.900 4 %. |
 | Haslach, Weingarten, Betzenhausen | Done to 7.790 (30 November): past 7.820 the plans of 1903 and 1920 cover a fifth and a quarter of the first kilometre, then nothing; the sheets of 1944, of the damage map and of 1955 reach 7.787. These districts are on the timeline from 1944 on: in 1944 mostly fields. |
 | The Mooswald, Zähringen, the Waldsee, Littenweiler | Done to 48.029 north and 7.911 east (30 November): as far as the sheets of 1944, of the damage map and of 1955 go (48.030, 7.912). The plan of 1920 reaches there with its corners only. Littenweiler's southernmost streets lie below the south edge (47.971): the owner's choice. At the east edge the hills are cut off where the terrain ends. |
+| The rest of Sankt Georgen and of the Rieselfeld, the ground of Dietenbach | Done to 7.755 west and 47.964 south (30 November – 1 December): where OpenStreetMap's outlines of those districts end, and the last growth the owner asked for. The sheets of 1944 and of the damage map cover about three quarters of the area now, that of 1955 84 %, that of 1981 all of it: the far west is on the timeline from 1981. West of the frame of the 1955 sheet its margin — the index of streets — lies on the ground: the sheet as it is. |
 | Anything further | Every edge now sits where the plan of 1920 gives out. The plans of 1944, 1955 and 1981 cover all of 7.787–7.913 and 47.945–48.031: growing further means districts that appear on the timeline in 1944 at the earliest. |
 
 ### Every plan of the city's series, and how far each reaches
@@ -155,6 +157,27 @@ and the others of the series), and the city's catalogue of geodata, <https://geo
 owner and has not been read yet). The pictures come from the map service
 `https://geoportal.freiburg.de/wms/verma_stadtplan_hist/verma_stadtplan_hist`. These sites may be unreachable from
 some networks.
+
+## The stop that lies ahead (2042)
+
+The timeline has one stop after «Today», and the rule «nothing invented» holds there too — only more strictly,
+because nothing at that stop exists.
+
+- **The year is the city's**: 2042, «Fertigstellung der letzten Gebäude des neuen Stadtteils» Dietenbach. One
+  stop only (the owner's choice: the timeline is to stay short), so Kleineschholz, due in 2033, shows there too.
+  The sentences and their pages are quoted in `src/future.js`.
+- **What is drawn is planning law**, from the city's open data (Datenlizenz Deutschland – Namensnennung 2.0): the
+  largest volumes the development plan of Dietenbach's first phase allows (the city's own 3D model, 204 blocks)
+  and the areas of Kleineschholz that may be built on, at the plan's heights (30). They are drawn pale and bare,
+  like an architect's model, so nobody takes them for houses, and the note says in the same breath that they are
+  neither buildings nor designs.
+- **What is not drawn**: the later phases of Dietenbach (the city publishes them as pictures under terms that ask
+  for its consent before anything is traced: only OpenStreetMap's outline of the building site is drawn, dashed),
+  the new streets, any façade or roof form.
+- **Assumed, and said**: everything else stands as today; a building of today under a planned block is gone
+  (an inference: `src/city.js`).
+- To add a district: its geometry must be open and official, its year published by the city, and `tools/future.mjs`
+  must say where each comes from. No tracing from pictures, no blocks placed by eye.
 
 ## Before you send a change
 
@@ -251,6 +274,10 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
   and about 24 ms where it was 36–41, measured back to back; side by side, pictures from near, mid and far show
   no difference to the eye (about 2 % of pixel values change). **Not done**: a ground mesh that is coarser where
   the land is flat (the ground is 109 MB).
+  **The third growth** (west to 7.755, south to 47.964): 48,547 buildings on 84 km². 2.3–2.6 GB, 11–12 s until the
+  city is there, about 11 ms a frame in the default view (9.4 million triangles). The piece of a plan over the
+  whole map is now 320 million pixels: `tools/plan.mjs` and `tools/ages.mjs` lift sharp's limit for it, and
+  `npm run ages` takes 4 GB of memory.
   Known cost: the page fetches every tile in reach before it shows anything — about 160 MB with the map of that morning
   (the single city file was 11.7 MB). Nothing on a machine that serves itself; on a public site it would need
   compression on the server and showing the near tiles first. `city.json` is still fetched whole (the ground,
