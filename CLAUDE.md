@@ -1,6 +1,6 @@
 # Freiburg interactive — notes for Claude
 
-A three.js + Vite viewer of Freiburg im Breisgau: the old town, the Wiehre, the Stühlinger to 7.820, Herdern and the Oberau to 7.890 so far, the whole city in time (`BOUNDS` in `src/geo.js`;
+A three.js + Vite viewer of Freiburg im Breisgau: the old town, the Wiehre, the Stühlinger, Haslach, Weingarten and Betzenhausen (west edge 7.790), Herdern, Zähringen and the Mooswald (north edge 48.029), the Oberau, the Waldsee and Littenweiler (east edge 7.911) so far, the whole city in time (`BOUNDS` in `src/geo.js`;
 to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refresh`, `npm run plan`, `npm run city`, `npm run ages`). `README.md` explains the pipeline; this is what not to break.
 
     npm run dev      # the viewer
@@ -62,19 +62,21 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 
 - **Growing the map**: done so far — the Oberau (east edge 7.880), the rest of Herdern (north edge 48.017) and the
   south of the Wiehre with the Lorettoberg (south edge 47.971), 28 November; the west of the Stühlinger (west edge
-  7.820) and the east of the Oberau (east edge 7.890), 30 November. Every edge now sits where the plan of 1920
+  7.820) and the east of the Oberau (east edge 7.890), 30 November. Then west again to 7.790 (Haslach,
+  Weingarten, Betzenhausen: on the timeline from 1944 only), the same day. Then north to 48.029 and east to 7.911 (the
+  Mooswald, Zähringen, the Waldsee, Littenweiler), the same day: the map is now as large as the sheets of 1944–1955. Every edge now sits where the plan of 1920
   gives out; beyond them only the plans from 1944 on tell anything (`CONTRIBUTING.md`, «Where to grow next», with
   the measurements). Before growing again: measure how far every old plan reaches. After growing: look at the
-  woods on the Schlossberg (the tree ceiling) and at memory (2.2–2.3 GB with 23,577 buildings).
+  woods on the Schlossberg (the tree ceiling) and at memory and frame time (about 2.5 GB and 40 ms with 44,864 buildings: `CONTRIBUTING.md`, «Known limits», says what would help).
 - The city's plan service (`https://geoportal.freiburg.de/wms/verma_stadtplan_hist/verma_stadtplan_hist`) and the
   Overpass servers both drop requests now and then; the tools retry and write nothing half-done. If a download
   gives up, run it again later. The geoportal did not answer at all for some hours on 27 November.
 - **A mirror can be months behind.** On 28 November one Overpass mirror answered with the map of July 2026 and a
   landmark lost its parts. `tools/osm.mjs` now refuses any answer whose data is older than two days (every answer
   says its date: `osm3s.timestamp_osm_base`). If a check fails right after a refresh, look at those dates first.
-- **Memory**: steps 1 and 2 are done (the city is built by a tool, in tiles, and loaded by distance). At today's
-  size it is still 1.9–2.0 GB in the test browser — the map fits inside the fog's circle — but it no longer grows
-  with the map. What each part costs and what was tried is in `CONTRIBUTING.md`, «Known limits»
+- **Memory**: steps 1 and 2 are done (the city is built by a tool, in tiles, and loaded by distance). With
+  44,864 buildings it is about 2.5 GB in the test browser: from the middle of the map nearly everything is still
+  within the fog's reach, so loading by distance only helps near the edges. What each part costs and what was tried is in `CONTRIBUTING.md`, «Known limits»
   (`node tools/pace.mjs --where`, `--without city,trees,…`).
 
 ## Working habits

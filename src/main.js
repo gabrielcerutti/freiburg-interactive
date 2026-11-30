@@ -186,7 +186,8 @@ cityLook.open.shadowSide = THREE.FrontSide; // (and a single skin must not shade
 const city = await streamCity(import.meta.env.BASE_URL, cityLook, { onMesh: WITHOUT.has('outlines') ? (mesh) => { delete mesh.userData.edges; } : outlineCity }).catch((e) => { window.failed(e.message); throw e; });
 scene.add(city.group); city.showStops(TODAY, TODAY);
 if (WITHOUT.has('city')) Object.assign(city, { update: () => {}, ready: async () => {}, busy: () => false });
-const trees = WITHOUT.has('trees') ? { group: new THREE.Group(), count: 0, inWoods: 0 } : buildTrees(data, terrain); scene.add(trees.group);
+const trees = WITHOUT.has('trees') ? { group: new THREE.Group(), update: () => {}, count: 0, inWoods: 0 } : buildTrees(data, terrain); scene.add(trees.group);
+trees.update(camera.position);
 console.info('city', city.stats, 'trees', trees.count, 'of them in woods', trees.inWoods);
 
 // (a ruin's walls are a single skin: drawn from both sides, and not shading their own sunlit inside)
@@ -368,7 +369,7 @@ renderer.setAnimationLoop((time) => {
     if (flight.t === 1) flight = null;
   }
   controls.update();
-  if (frame % 10 === 0) city.update(camera.position, flight?.toP); // (which tiles of the city are in memory)
+  if (frame % 10 === 0) { city.update(camera.position, flight?.toP); trees.update(camera.position); } // (which tiles of the city are in memory)
   if (frame++ % 10 === 0 && !WITHOUT.has('sharp')) ground.update(controls.target, camera.position.distanceTo(controls.target)); // (which tiles of ground are sharp)
   sky.position.copy(camera.position);
   aimSun();

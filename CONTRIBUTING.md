@@ -109,6 +109,8 @@ The old plans decide. From the measurements made while growing (how much of an a
 | The south of the Wiehre (Lorettoberg) | Done to 47.971. Only the plan of 1920 reaches (whole to 47.975, 91 % at the edge): nothing is known there before 1920. South of 47.971 it covers 78 % and less. |
 | West of the Stühlinger, north of Haslach | Done to 7.820 (30 November): in the strip 7.820–7.830 the plan of 1903 covers 71 % (all of it between 47.979 and 48.012) and that of 1920, 58 %; 1875 does not reach. West of 7.820 the plan of 1903 covers 20 % and that of 1920 25 %: mostly no reading before 1944. |
 | East of the Oberau, towards the Waldsee | Done to 7.890 (30 November): in the strip 7.880–7.890 the plan of 1920 covers 64 % and nothing older reaches. East of 7.890 it covers 32 %, east of 7.900 4 %. |
+| Haslach, Weingarten, Betzenhausen | Done to 7.790 (30 November): past 7.820 the plans of 1903 and 1920 cover a fifth and a quarter of the first kilometre, then nothing; the sheets of 1944, of the damage map and of 1955 reach 7.787. These districts are on the timeline from 1944 on: in 1944 mostly fields. |
+| The Mooswald, Zähringen, the Waldsee, Littenweiler | Done to 48.029 north and 7.911 east (30 November): as far as the sheets of 1944, of the damage map and of 1955 go (48.030, 7.912). The plan of 1920 reaches there with its corners only. Littenweiler's southernmost streets lie below the south edge (47.971): the owner's choice. At the east edge the hills are cut off where the terrain ends. |
 | Anything further | Every edge now sits where the plan of 1920 gives out. The plans of 1944, 1955 and 1981 cover all of 7.787–7.913 and 47.945–48.031: growing further means districts that appear on the timeline in 1944 at the earliest. |
 
 ### Every plan of the city's series, and how far each reaches
@@ -186,11 +188,13 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
 - The windows the shader paints may sit wrong on a landmark that stands on a slope (drawn openings do not).
 - The Wiehre has no hand-made landmarks yet.
 - Not tested on phones since the map grew.
-- **Woods.** The viewer fills OSM's woods with trees up to a ceiling (`MAX_WOOD_TREES` in `src/trees.js`, now 250
-  thousand; the map needs about 140 thousand). Past it, the woods that come last in the data stay bare and the
-  console says so: after growing the map towards the hills, look at the Schlossberg. No tree of a wood stands within
-  4 m of a building's footprint (`CLEAR`), so none grows through a wall; a landmark drawn wider than its OSM outline
-  (the Bismarckturm) can still have a crown at its foot.
+- **Woods.** The viewer fills OSM's woods with trees (`src/trees.js`): about 290 thousand on today's map. They
+  are made tile by tile as the camera comes within the fog's reach and let go as it leaves, like the city's
+  tiles, so the hills do not cost memory from the other end of the map. A ceiling of a million (`MAX_WOOD_TREES`)
+  only guards against a mistake in the data; past it the console says so. After growing the map towards the
+  hills, look at the Schlossberg. No tree of a wood stands within 4 m of a building's footprint (`CLEAR`), so none
+  grows through a wall; a landmark drawn wider than its OSM outline (the Bismarckturm) can still have a crown at
+  its foot.
 - **Memory.** About 2.3 GB in the test browser with 11,000 buildings (`node tools/pace.mjs`, and `--plan 1920` for
   a year; a run varies by about 0.2 GB). Measured on 27 November 2026 by loading the viewer and giving parts of the
   scene back one by one: an empty browser 0.19 GB; the viewer 2.27; without the shadow map 2.07; also without the
@@ -232,7 +236,16 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
   the graphics process takes about three times the bytes: 2.2 GB); a copy of each array instead of a view on
   the file (the file lingers as garbage). A tile's file is cut in two — today's buildings, and the ruins and lost
   houses — so that what is never drawn at «Today» does not keep the rest in memory.
-  Known cost: the page fetches every tile in reach before it shows anything — about 160 MB with today's map
+  **The first growth after it** (west to 7.790, 30 November 2026): 36,225 buildings where there were 23,577, and
+  2.05 GB where there were 1.9–2.0; the city is there in 6–7 s. The tiles are 216 MB, the city file 17 MB.
+  **The second growth** (north to 48.029, east to 7.911, the same day): 44,864 buildings, 60 km². About 2.5 GB,
+  10–14 s until the city is there, and about 40 ms a frame in the default view where the map of the morning gave
+  12 to 27 (the machine's readings were uneven all day). The reason loading by distance does not help yet: from
+  the middle of the map nearly everything is still within the fog's reach (323 of 338 tiles loaded). What the
+  page holds then, not yet drawn: the city 144 MB and its outlines 80, the ground 109, the trees 40. **Next
+  levers, not done**: a plainer far version of a tile (fewer triangles past 2–3 km, where the fog already hides
+  detail) — the one thing that would speed up the frames; a ground mesh that is coarser where the land is flat.
+  Known cost: the page fetches every tile in reach before it shows anything — about 160 MB with the map of that morning
   (the single city file was 11.7 MB). Nothing on a machine that serves itself; on a public site it would need
   compression on the server and showing the near tiles first. `city.json` is still fetched whole (the ground,
   the trees, the landmarks and the address search read it).

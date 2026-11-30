@@ -1,7 +1,7 @@
 # Freiburg im Breisgau — interactive
 
 Freiburg im Breisgau in 3D, in the browser — the old town, the Wiehre south of the Dreisam, the
-Stühlinger west of the railway, Herdern to the north, the Oberau to the east and the Lorettoberg to the south: every building from OpenStreetMap with its roof, the streets, the
+Stühlinger west of the railway and beyond it Haslach, Weingarten and Betzenhausen, Herdern, Zähringen and the Mooswald to the north, the Oberau, the Waldsee and Littenweiler to the east and the Lorettoberg to the south: every building from OpenStreetMap with its roof, the streets, the
 Bächle, the tram and OSM's trees on the ground, and landmarks modelled by hand: the Münster, the Martinstor and the
 Schwabentor, the Historisches Kaufhaus, the two town halls, the Colombischlössle, the Theater, the university's
 Alte Universität, its Kollegiengebäude I, II and III and its library, the Ganter brewery, the Hauptbahnhof (its three buildings, each at its

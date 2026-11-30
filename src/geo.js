@@ -39,5 +39,11 @@ export function toLatLon(x, z) {
  * of it between 47.979 and 48.012) and that of 1920, 58 %. East to 7.890 (the east of the Oberau, towards the
  * Waldsee): the plan of 1920 covers 64 % of the strip and nothing older reaches it. Further out the plan of 1920
  * covers a quarter (west) or a third (east) and less. Measured on 30 November 2026.
+ * West again to 7.790 (Haslach, Weingarten, Betzenhausen): past 7.820 the plans of 1903 and 1920 cover a fifth and
+ * a quarter of the first kilometre and then nothing; the sheets of 1944, of the damage map and of 1955 reach 7.787,
+ * so those districts are on the timeline from 1944 on and nothing is known of them before.
+ * North to 48.029 (the rest of the Mooswald, Zähringen, the airfield) and east to 7.911 (the Waldsee, Littenweiler):
+ * as far as the sheets of 1944, of the damage map and of 1955 go (48.030 and 7.912). The plan of 1920 reaches
+ * 48.026 and 7.904 with its corners only: here too the timeline begins in 1944 for nearly everything.
  */
-export const BOUNDS = { south: 47.971, west: 7.82, north: 48.017, east: 7.89 };
+export const BOUNDS = { south: 47.971, west: 7.79, north: 48.029, east: 7.911 };
