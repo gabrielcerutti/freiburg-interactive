@@ -898,5 +898,43 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Landappbw_911797_1824_Bismarckturm_Freiburg_-_Schlo%C3%9Fberg.jpg"
   }
+ ],
+ "breisacher-tor": [
+  {
+   "src": "photos/breisacher-tor-1.webp",
+   "width": 1280,
+   "height": 735,
+   "caption": "The front on Rempartstraße in February 2018: on the left the part with the triangular gable and round window, grey corner pilasters and three rusticated arches on the ground floor; on the right the wing of four bays, its windows with grey shutters.",
+   "author": "joergens.mi",
+   "date": "2018-02-24 13:29:39",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Rempartstra%C3%9Fe_4_(Freiburg_im_Breisgau)_jm61076.jpg"
+  },
+  {
+   "src": "photos/breisacher-tor-2.webp",
+   "width": 500,
+   "height": 747,
+   "caption": "From the corner on 22 July 1965, when an insurance company had its offices here: the gable over three arches on the front, two more arches on the side, and the block’s own hipped roof.",
+   "author": "Willy Pragher",
+   "date": "22 July 1965",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_i._Br.-_Ehemaliges_Breisacher_Tor_mit_Basler_Versicherungsgesellschaft_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._074309b.jpeg"
+  },
+  {
+   "src": "photos/breisacher-tor-3.webp",
+   "width": 1280,
+   "height": 1772,
+   "caption": "The old gateway at the back in March 2016: a rusticated round arch with a keystone, glazed as the door of the restaurant, with benches on the square in front of it.",
+   "author": "Red Baron 2",
+   "date": "2016-03-21 09:49:04",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Breisacher_Tor_in_Freiburg.JPG"
+  }
  ]
 }

@@ -57,4 +57,6 @@ export const PLACE_OSM = {
   'alter-wiehrebahnhof': ['w145404229'],
   // "Bismarckturm", https://www.openstreetmap.org/way/429699075 (one outline, no building:parts)
   bismarckturm: ['w429699075'],
+  // "Breisacher Tor", https://www.openstreetmap.org/way/96787531 (one outline, no building:parts)
+  'breisacher-tor': ['w96787531'],
 };

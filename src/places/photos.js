@@ -123,4 +123,9 @@ export const PHOTOS = {
     { file: 'File:Panorama Bismarckturm Schlossberg Freiburg Breisgau Rückseite.jpg', caption: 'The back in April 2010: three steps up to the iron door, the plaque with two coats of arms over it, a pair of narrow slits in the shaft and another in the top, and the granite step round the foot. Stitched from several frames.' },
     { file: 'File:Landappbw 911797 1824 Bismarckturm Freiburg - Schloßberg.jpg', caption: 'Among the trees in December 2023: the doorway stands open, and the top steps back in stages above the cornice.' },
   ],
+  'breisacher-tor': [
+    { file: 'File:Rempartstraße 4 (Freiburg im Breisgau) jm61076.jpg', caption: 'The front on Rempartstraße in February 2018: on the left the part with the triangular gable and round window, grey corner pilasters and three rusticated arches on the ground floor; on the right the wing of four bays, its windows with grey shutters.' },
+    { file: 'File:Freiburg i. Br.- Ehemaliges Breisacher Tor mit Basler Versicherungsgesellschaft - LABW - Staatsarchiv Freiburg W 134 Nr. 074309b.jpeg', caption: 'From the corner on 22 July 1965, when an insurance company had its offices here: the gable over three arches on the front, two more arches on the side, and the block’s own hipped roof.' },
+    { file: 'File:Breisacher Tor in Freiburg.JPG', caption: 'The old gateway at the back in March 2016: a rusticated round arch with a keystone, glazed as the door of the restaurant, with benches on the square in front of it.' },
+  ],
 };

@@ -8,6 +8,7 @@
 // Manners: one request at a time, 2.6 s apart (6 s for the pictures themselves), waiting when the server asks to,
 // with a generic User-Agent and no personal data.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { PHOTOS } from '../src/places/photos.js';
 
@@ -65,8 +66,11 @@ for (const p of all) {
   const m = ii.extmetadata ?? {}, licence = strip(m.LicenseShortName?.value);
   if (!FREE.test(licence)) { console.error(`NOT FREE    ${p.file}: «${licence}»`); failed++; continue; }
   const name = `${p.key}-${p.n}`;
-  // (the download is kept under the Commons title, so reordering the list never mixes pictures up)
-  const slug = p.file.replace(/^File:/, '').replace(/\.[a-z]+$/i, '').normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+  // (the download is kept under the Commons title, so reordering the list never mixes pictures up; a title longer
+  //  than 80 characters is cut and given a short fingerprint of the whole, since the titles of a series often differ
+  //  only at the end — «…074309a», «…074309b» — and cut alone they would share one file)
+  const whole = p.file.replace(/^File:/, '').replace(/\.[a-z]+$/i, '').normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = whole.length <= 80 ? whole : `${whole.slice(0, 70)}-${createHash('sha1').update(p.file).digest('hex').slice(0, 9)}`;
   const raw = `sources/photos/${slug}.${new URL(ii.thumburl).pathname.split('.').pop().toLowerCase()}`;
   if (!existsSync(raw)) { writeFileSync(raw, Buffer.from(await (await get(ii.thumburl)).arrayBuffer())); console.log('downloaded ', raw); }
   let img = sharp(readFileSync(raw)).rotate();
