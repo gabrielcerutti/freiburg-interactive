@@ -6,7 +6,7 @@ Bächle, the tram and OSM's trees on the ground, and landmarks modelled by hand:
 Schwabentor and the Breisacher Tor, the Historisches Kaufhaus, the two town halls, the Colombischlössle, the Theater, the university's
 Alte Universität, its Kollegiengebäude I, II and III and its library, the Ganter brewery, the Hauptbahnhof (its three buildings, each at its
 years), on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
-the Alter Wiehrebahnhof and the Wasserschlössle. Two looks — colour, and an ink engraving.
+the Alter Wiehrebahnhof and the Wasserschlössle, and further out the Seeparkturm, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
 
     npm install
     npm run dev          # http://localhost:5173
@@ -45,7 +45,7 @@ accurate), the setup, what is generated from what, and what to run before sendin
 | 1d | `tools/ages.mjs` | Works out which buildings stood at each stop of the timeline, and which lay in ruins, by reading the old plans under every footprint (built-up tint, the houses the plan of 1920 draws one by one, the black of the 1944 damage map, the hatched “destroyed blocks” of 1955), plus the few construction years OpenStreetMap has. Also cuts the buildings that are gone today out of the plan of 1920: `public/data/ages.json`. An estimate, not recorded dates; the rules are at the top of the file. |
 | 3b | `tools/tiles.mjs`, `src/city.js` | The generic city as three sets of meshes (today's buildings, the lost ones, the ruins), cut into tiles of 384 m and **prepared ahead** by `tools/tiles.mjs` (`public/tiles/`, not in git: made by itself when the viewer is served or built). The page loads the tiles within the fog's reach of the camera and lets go of the others, so its memory does not grow with the map; only the part in view is drawn, with its shadows. |
 | 4b | `src/timeline.js` | The timeline: picking a year lays that year's plan on the ground (in colour as scanned; in ink redrawn with the viewer's ink and paper) and the city follows (`src/city.js`): the buildings that stood then, the lost ones and the ruins rise, the rest sink, each a moment apart (the shader in `src/look.js` does it); “Today” brings the OpenStreetMap ground and every building back. |
-| 4b | `src/trees.js` | OSM's trees and tree rows, and trees filling OSM's woods (none within 4 m of a building, so no crown grows through a wall), as instanced lumpy crowns and trunks. |
+| 4b | `src/trees.js` | OSM's trees and tree rows, and trees filling OSM's woods (none within 4 m of a building, so no crown grows through a wall), as instanced lumpy crowns and trunks, in tiles made and let go as the camera moves, drawn more plainly the further away they are. |
 | 4c | `src/look.js` | The shader: façades (windows, frames, shutters, doors), roof tiles and ridges, stone, cobbles, grass, water, foliage; the ink look (sepia paper, ink, hatching laid on the surfaces) and the highlight of a selected landmark. |
 | 4d | `tools/photos.mjs`, `src/places/photos.js`, `src/photos.js` | The photos: the list with captions, the tool that fetches them from Wikimedia Commons with author, date and licence (public domain or Creative Commons only), and the viewer. |
 | 5 | `src/places/` | The hand-made landmarks. Each file exports `PLACE` (facts, sources, assumptions, card) and `build()`. |

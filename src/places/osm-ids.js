@@ -59,4 +59,15 @@ export const PLACE_OSM = {
   bismarckturm: ['w429699075'],
   // "Breisacher Tor", https://www.openstreetmap.org/way/96787531 (one outline, no building:parts)
   'breisacher-tor': ['w96787531'],
+  // "Seeparkturm", https://www.openstreetmap.org/way/448752090 (one outline, no building:parts)
+  seeparkturm: ['w448752090'],
+  // "Europa-Park Stadion": the stands (https://www.openstreetmap.org/relation/10068163, building=grandstand) and the
+  // roof over them (https://www.openstreetmap.org/relation/13159553, building=roof), with the eight kiosks OSM maps
+  // as building:parts under the roof. The stadium itself (way 908440531, leisure=stadium) is the roof's outer ring.
+  'europa-park-stadion': ['r10068163', 'r13159553'],
+  // "Dreisamstadion": OSM maps the ground as an area (https://www.openstreetmap.org/way/116674751, leisure=stadium,
+  // not a building) and its four stands as buildings: "Haupttribüne" (https://www.openstreetmap.org/way/235371142,
+  // with the tower at its north end), "Osttribüne" (way 36857292), "Nordtribüne" (way 116674747) and "Südtribüne"
+  // (way 116674748). No building:parts.
+  dreisamstadion: ['w235371142', 'w36857292', 'w116674747', 'w116674748'],
 };

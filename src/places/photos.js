@@ -128,4 +128,19 @@ export const PHOTOS = {
     { file: 'File:Freiburg i. Br.- Ehemaliges Breisacher Tor mit Basler Versicherungsgesellschaft - LABW - Staatsarchiv Freiburg W 134 Nr. 074309b.jpeg', caption: 'From the corner on 22 July 1965, when an insurance company had its offices here: the gable over three arches on the front, two more arches on the side, and the block’s own hipped roof.' },
     { file: 'File:Breisacher Tor in Freiburg.JPG', caption: 'The old gateway at the back in March 2016: a rusticated round arch with a keystone, glazed as the door of the restaurant, with benches on the square in front of it.' },
   ],
+  seeparkturm: [
+    { file: 'File:Seeparkturm vom Forsthaus.jpg', caption: 'Across the lake in June 2013: the tower on its grassy mound, with steps leading up to it and vines on the slope. The boarded foot winds inwards; above it a slender shaft carries the roofed platform, where two people stand.' },
+    { file: 'File:Seeparkturm (Freiburg) 1.jpg', caption: 'From below in May 2009: three stepped tiers of upright boards with graffiti, the open shaft with its posts and the boarded parapet of the stair winding up, struts under the many-sided platform, and the roof.' },
+    { file: 'File:Seeparkturm (Freiburg) 2.jpg', caption: 'On the platform in May 2009: the timber roof on its posts, the plank floor, a steel railing where the stair arrives, and the lake and the city’s tall blocks beyond.' },
+  ],
+  'europa-park-stadion': [
+    { file: 'File:Aerial image of the Freiburg airfield.jpg', caption: 'From the air on 3 September 2021, a month before the opening: the stadium on the left, its white roof with a rectangular opening over the pitch and red seats inside, training pitches in front of it, and the runway of the airfield running past.' },
+    { file: 'File:Europa Park Stadion in Freiburg mit Fußgängerboulevard.jpg', caption: 'One end of the stadium on 17 October 2021: the roof reaches out over the forecourt on white struts set in V shapes, with the lettering «EUROPA PARK Stadion» on its edge; under it the sloping underside of the stand and a low ticket booth.' },
+    { file: 'File:SC-Stadion Südtribüne (enhanced).jpg', caption: 'Inside on 6 October 2021, the day before the opening, from the south stand: the pitch, two tiers of red seats along the sides with «SC FREIBURG» spelt out in white, the club’s crest on the pale stand at the far end, and the steel trusses of the roof. A wide panorama, which bends the lines.' },
+  ],
+  dreisamstadion: [
+    { file: 'File:Badenova-Stadion innen.jpg', caption: 'The empty ground on 18 October 2011, from the south-west corner: on the left the grey seats of the main stand behind a glass end wall; at the far end the north stand under a low roof with a scoreboard; on the right the east stand, one bank of seats with «SC FREIBURG» set into it, under a higher roof on slender columns; two floodlight masts, and wooded hills behind. A panorama stitched from several frames.' },
+    { file: 'File:Freiburg im Breisgau- Flutlichtmast im Stadion des SC Freiburg - LABW - Staatsarchiv Freiburg W 140 Nr. 00943.jpeg', caption: 'On 26 July 1993, across the pitch: a single bank of seats under a flat roof with lamps along its edge, a tall floodlight mast with rows of lamps beside it, and two men putting up a fence in front; on the right a column of another roof. Photograph by Marlis Decker.' },
+    { file: 'File:Freiburg- Schwarzwaldstraße, Hansjakobstraße mit Strandbad (und Dreisamstadion) und Jugendherberge - LABW - Staatsarchiv Freiburg W 134 Nr. 118363a.jpg', crop: [0.01, 0.327, 0.34, 0.289], caption: 'From the air on 3 June 1982 (a detail of a wider view): one roofed stand along the west side of the pitch, a pale open bank along the east side, clay tennis courts beyond the north end, and a row of trees between the ground and the houses on the road. Photograph by Willy Pragher.' },
+  ],
 };

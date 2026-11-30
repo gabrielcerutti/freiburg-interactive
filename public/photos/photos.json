@@ -936,5 +936,119 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Breisacher_Tor_in_Freiburg.JPG"
   }
+ ],
+ "seeparkturm": [
+  {
+   "src": "photos/seeparkturm-1.webp",
+   "width": 1280,
+   "height": 1669,
+   "caption": "Across the lake in June 2013: the tower on its grassy mound, with steps leading up to it and vines on the slope. The boarded foot winds inwards; above it a slender shaft carries the roofed platform, where two people stand.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2013-06-30 14:10:52",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Seeparkturm_vom_Forsthaus.jpg"
+  },
+  {
+   "src": "photos/seeparkturm-2.webp",
+   "width": 1280,
+   "height": 1430,
+   "caption": "From below in May 2009: three stepped tiers of upright boards with graffiti, the open shaft with its posts and the boarded parapet of the stair winding up, struts under the many-sided platform, and the roof.",
+   "author": "user:Joergens.mi",
+   "date": "2009-05-27",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Seeparkturm_(Freiburg)_1.jpg"
+  },
+  {
+   "src": "photos/seeparkturm-3.webp",
+   "width": 1280,
+   "height": 2142,
+   "caption": "On the platform in May 2009: the timber roof on its posts, the plank floor, a steel railing where the stair arrives, and the lake and the city’s tall blocks beyond.",
+   "author": "user:Joergens.mi",
+   "date": "2009-05-27",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Seeparkturm_(Freiburg)_2.jpg"
+  }
+ ],
+ "europa-park-stadion": [
+  {
+   "src": "photos/europa-park-stadion-1.webp",
+   "width": 1280,
+   "height": 853,
+   "caption": "From the air on 3 September 2021, a month before the opening: the stadium on the left, its white roof with a rectangular opening over the pitch and red seats inside, training pitches in front of it, and the runway of the airfield running past.",
+   "author": "Carsten Steger",
+   "date": "2021-09-03 12:28:40",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Freiburg_airfield.jpg"
+  },
+  {
+   "src": "photos/europa-park-stadion-2.webp",
+   "width": 1280,
+   "height": 960,
+   "caption": "One end of the stadium on 17 October 2021: the roof reaches out over the forecourt on white struts set in V shapes, with the lettering «EUROPA PARK Stadion» on its edge; under it the sloping underside of the stand and a low ticket booth.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2021-10-17 15:40:27",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Europa_Park_Stadion_in_Freiburg_mit_Fu%C3%9Fg%C3%A4ngerboulevard.jpg"
+  },
+  {
+   "src": "photos/europa-park-stadion-3.webp",
+   "width": 1280,
+   "height": 487,
+   "caption": "Inside on 6 October 2021, the day before the opening, from the south stand: the pitch, two tiers of red seats along the sides with «SC FREIBURG» spelt out in white, the club’s crest on the pale stand at the far end, and the steel trusses of the roof. A wide panorama, which bends the lines.",
+   "author": "Thorbjörn Jörger",
+   "date": "2021-10-06 17:34:51",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:SC-Stadion_S%C3%BCdtrib%C3%BCne_(enhanced).jpg"
+  }
+ ],
+ "dreisamstadion": [
+  {
+   "src": "photos/dreisamstadion-1.webp",
+   "width": 1280,
+   "height": 362,
+   "caption": "The empty ground on 18 October 2011, from the south-west corner: on the left the grey seats of the main stand behind a glass end wall; at the far end the north stand under a low roof with a scoreboard; on the right the east stand, one bank of seats with «SC FREIBURG» set into it, under a higher roof on slender columns; two floodlight masts, and wooded hills behind. A panorama stitched from several frames.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2011-10-18",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Badenova-Stadion_innen.jpg"
+  },
+  {
+   "src": "photos/dreisamstadion-2.webp",
+   "width": 960,
+   "height": 642,
+   "caption": "On 26 July 1993, across the pitch: a single bank of seats under a flat roof with lamps along its edge, a tall floodlight mast with rows of lamps beside it, and two men putting up a fence in front; on the right a column of another roof. Photograph by Marlis Decker.",
+   "author": "Marlis Decker",
+   "date": "26 July 1993",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_im_Breisgau-_Flutlichtmast_im_Stadion_des_SC_Freiburg_-_LABW_-_Staatsarchiv_Freiburg_W_140_Nr._00943.jpeg"
+  },
+  {
+   "src": "photos/dreisamstadion-3.webp",
+   "width": 435,
+   "height": 253,
+   "caption": "From the air on 3 June 1982 (a detail of a wider view): one roofed stand along the west side of the pitch, a pale open bank along the east side, clay tennis courts beyond the north end, and a row of trees between the ground and the houses on the road. Photograph by Willy Pragher.",
+   "author": "Willy Pragher",
+   "date": "3 June 1982",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "cropped": true,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg-_Schwarzwaldstra%C3%9Fe,_Hansjakobstra%C3%9Fe_mit_Strandbad_(und_Dreisamstadion)_und_Jugendherberge_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._118363a.jpg"
+  }
  ]
 }

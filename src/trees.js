@@ -1,7 +1,7 @@
 // The trees: the ones OpenStreetMap maps in the old town (natural=tree, and tree rows: see tools/city.mjs), and the
 // woods OSM maps as areas (landuse=forest, natural=wood — the Schlossberg), filled with trees. As two instanced
-// meshes, crowns and trunks, standing on the terrain; the woods, in tiles of 512 m with plainer trees, made and let go as the
-// camera moves (about 290 thousand of them on the whole map).
+// meshes, crowns and trunks, standing on the terrain, in tiles of 512 m, made and let go as the camera moves and plainer with the
+// distance (see buildTrees).
 // Data: where the mapped trees stand, and their `height` / `diameter_crown` when OSM has them; where the woods are.
 // ASSUMED: the size of trees OSM does not measure (9 to 13 m, the crown about 0.6 as wide); the lumpy shape of a crown; every tree inside a wood
 // (OSM maps the wood, not its trees: one every 80 m² or so, at random but always the same, and none within 4 m of a
@@ -66,23 +66,43 @@ function woodTrees(green, extent, buildings) {
   return out;
 }
 
+// Trees are most of what there is to draw (31 thousand mapped ones and 290 thousand in the woods: measured, 16 of
+// the 21 million triangles of a frame before this), so they are drawn as plainly as the distance allows. Both kinds
+// go in tiles of TILE metres; a tile's trees are made when the camera comes within the fog's reach, let go when it
+// leaves, and made again more plainly or more finely as it moves away or comes near:
+//   a mapped tree   up to 1,000 m: a lumpy crown of 320 faces; to 2,600 m: 80 faces; beyond: 20 — the same lumps,
+//                   sampled more coarsely (at 1,000 m a crown is a dozen pixels across; at 2,600 m, four)
+//   a wood's tree   20 faces at any distance; beyond 2,600 m, no trunk (it cannot be seen under the crowns)
+// Every tree keeps its place, its size, its turn and its green whatever the distance.
+const STEPS = [1000, 2600], SLACK = 120; // (a tile changes a little late, so one on the line does not flicker)
+const MAPPED = [{ detail: 2, plain: false, trunks: true }, { detail: 1, plain: true, trunks: true }, { detail: 0, plain: true, trunks: true }];
+const WOOD = [{ detail: 0, plain: true, trunks: true }, { detail: 0, plain: true, trunks: true }, { detail: 0, plain: true, trunks: false }];
+
 export function buildTrees(data, terrain = FLAT) {
   const wood = woodTrees(data.green, terrain.extent, data.buildings);
   const group = new THREE.Group(); group.name = 'trees';
-  group.add(...instanced(data.trees, terrain, 2, 0));
-  // The woods go in tiles, so the ones out of view are not drawn — and, like the city's (src/city.js), a tile's
-  // trees are only made when the camera comes within the fog's reach of it and are let go when it leaves: the
-  // whole map has about 290 thousand of them, most of them on hills the camera is far from.
-  const tiles = new Map();
-  for (const t of wood) { const k = `${Math.floor(t[0] / TILE)},${Math.floor(t[1] / TILE)}`; (tiles.get(k) ?? tiles.set(k, []).get(k)).push(t); }
-  const list = [...tiles].map(([k, trees], n) => { const [i, j] = k.split(',').map(Number); return { trees, seed: 1e5 + 977 * n, x: (i + 0.5) * TILE, z: (j + 0.5) * TILE, meshes: null }; });
+  const tiles = [];
+  const cut = (trees, levels, seedOf, crownOf) => {
+    const by = new Map();
+    trees.forEach((t, n) => { const k = `${Math.floor(t[0] / TILE)},${Math.floor(t[1] / TILE)}`; (by.get(k) ?? by.set(k, []).get(k)).push(levels === MAPPED ? [...t.slice(0, 4), n] : t); });
+    [...by].forEach(([k, list], n) => { const [i, j] = k.split(',').map(Number), x = (i + 0.5) * TILE, z = (j + 0.5) * TILE;
+      tiles.push({ trees: list, levels, seed: seedOf(n), crown: crownOf(n), x, y: terrain.heightAt(x, z), z, level: -1, meshes: null }); });
+  };
+  // (a mapped tree is told apart by its number in the whole list — the last of its five numbers — so it is the same
+  //  tree whichever tile it falls in; a wood's tree by its number in its tile, as the tiles of the woods always were)
+  cut(data.trees, MAPPED, () => 0, () => 0);
+  cut(wood, WOOD, (n) => 1e5 + 977 * n, (n) => (1e5 + 977 * n) % 7);
   const IN = 4600 + 300 + TILE * 0.71, OUT = IN + 700;
-  /** call now and then with the camera's position: makes the woods near it and lets go of the far ones */
+  const drop = (t) => { for (const m of t.meshes ?? []) { group.remove(m); m.dispose(); } t.meshes = null; t.level = -1; };
+  /** call now and then with the camera's position: makes the trees near it, as fine as the distance asks, and lets go of the far ones */
   const update = (position) => {
-    for (const t of list) {
-      const d = Math.hypot(position.x - t.x, position.z - t.z);
-      if (!t.meshes && d < IN) { t.meshes = instanced(t.trees, terrain, 0, t.seed); group.add(...t.meshes); }
-      else if (t.meshes && d > OUT) { for (const m of t.meshes) { group.remove(m); m.geometry.dispose(); m.material.dispose(); m.dispose(); } t.meshes = null; }
+    for (const t of tiles) {
+      const d = Math.hypot(position.x - t.x, position.y - t.y, position.z - t.z);
+      if (d > OUT) { if (t.meshes) drop(t); continue; }
+      if (!t.meshes && d > IN) continue;
+      let level = 0; STEPS.forEach((step, k) => { if (d > step + (t.level > k ? -SLACK : SLACK)) level = k + 1; });
+      if (level === t.level) continue;
+      drop(t); t.level = level; t.meshes = instanced(t.trees, terrain, { ...t.levels[level], seed: t.seed, crown: t.crown }); group.add(...t.meshes);
     }
   };
   return { group, update, count: data.trees.length + wood.length, inWoods: wood.length };
@@ -106,20 +126,29 @@ function crownGeometry(detail, seed) {
   return g;
 }
 
-/** crowns and trunks for a list of trees; `detail` 2 for the mapped trees, 0 (a quarter of the faces of 1, and a
- * plainer trunk) for the woods, which are many and seen as a mass */
-function instanced(trees, terrain, detail, seed) {
+// (the shapes and the two materials are shared by every tile: made once, never let go)
+const shapes = new Map(), shape = (key, make) => shapes.get(key) ?? shapes.set(key, make()).get(key);
+let leaf = null, bark = null;
+
+/**
+ * Crowns and trunks for a list of trees [x, z, height, crown's width, number]: `detail` of the crown (2: 320 faces,
+ * 1: 80, 0: 20), `plain` trunks (four sides, no ends) or not (five, closed), `trunks` or none; `seed` and the tree's
+ * number give it its size, its turn and its green; `crown`: which of the seven lumpy shapes.
+ */
+function instanced(trees, terrain, { detail, plain, trunks, seed, crown }) {
   const rand = (i, k) => { const x = Math.sin((i + seed) * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
-  const crowns = new THREE.InstancedMesh(crownGeometry(detail, seed % 7), lookMaterial({ vertexColors: false }), trees.length);
-  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.26, 1, detail ? 5 : 4, 1, !detail).translate(0, 0.5, 0), lookMaterial({ vertexColors: false }), trees.length);
+  leaf ??= lookMaterial({ vertexColors: false }); bark ??= lookMaterial({ vertexColors: false });
+  const crowns = new THREE.InstancedMesh(shape(`crown ${detail} ${crown}`, () => crownGeometry(detail, crown)), leaf, trees.length);
+  const stems = trunks ? new THREE.InstancedMesh(shape(`trunk ${plain}`, () => new THREE.CylinderGeometry(0.16, 0.26, 1, plain ? 4 : 5, 1, plain).translate(0, 0.5, 0)), bark, trees.length) : null;
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), trunk = new THREE.Color('#5d4a38');
-  trees.forEach(([x, z, h, d], i) => {
-    const H = h ?? 9 + rand(i, 1) * 4, R = (d ?? H * 0.62) / 2, crownBase = H * 0.3, y = terrain.heightAt(x, z);
+  trees.forEach(([x, z, h, d, number], n) => {
+    const i = number ?? n, H = h ?? 9 + rand(i, 1) * 4, R = (d ?? H * 0.62) / 2, crownBase = H * 0.3, y = terrain.heightAt(x, z);
     q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rand(i, 2) * 6.3);
-    m.compose(p.set(x, y + crownBase + (H - crownBase) * 0.5, z), q, s.set(R, (H - crownBase) / 2, R)); crowns.setMatrixAt(i, m);
-    crowns.setColorAt(i, GREENS[Math.floor(rand(i, 3) * GREENS.length)]);
-    m.compose(p.set(x, y - 0.5, z), q, s.set(1, crownBase + 1.2, 1)); trunks.setMatrixAt(i, m); trunks.setColorAt(i, trunk);
+    m.compose(p.set(x, y + crownBase + (H - crownBase) * 0.5, z), q, s.set(R, (H - crownBase) / 2, R)); crowns.setMatrixAt(n, m);
+    crowns.setColorAt(n, GREENS[Math.floor(rand(i, 3) * GREENS.length)]);
+    if (stems) { m.compose(p.set(x, y - 0.5, z), q, s.set(1, crownBase + 1.2, 1)); stems.setMatrixAt(n, m); stems.setColorAt(n, trunk); }
   });
-  for (const t of [crowns, trunks]) { t.castShadow = true; t.receiveShadow = true; t.instanceMatrix.needsUpdate = true; t.computeBoundingSphere(); }
-  return [crowns, trunks];
+  const made = stems ? [crowns, stems] : [crowns];
+  for (const t of made) { t.castShadow = true; t.receiveShadow = true; t.instanceMatrix.needsUpdate = true; t.computeBoundingSphere(); }
+  return made;
 }

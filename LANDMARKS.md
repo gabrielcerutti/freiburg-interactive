@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 14 of them made.
+districts, 16 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -23,7 +23,13 @@ the two «by hand» marks below is kept.
 Places someone asked for, or that turned up while working, that the list below does not have (no Wikidata item, not
 a building, not in OpenStreetMap). One line each: what, where, who asked.
 
-- (none yet)
+- **Made, though the list below still shows them open**: the Europa-Park Stadion (`europa-park-stadion`) and the
+  Dreisamstadion (`dreisamstadion`). OpenStreetMap's entry with the Wikidata item is the stadium's area, not a
+  building; the models stand on the outlines of the stands.
+- The Gaskugel (Betzenhausen): chosen with the other landmarks of the new districts on 30 November 2026, not made
+  yet.
+- A future stop for Kleineschholz (the city gives 2033) and Dietenbach (2042): asked for by the owner. The city
+  publishes open geometry for Kleineschholz and for Dietenbach's first phase; to be decided.
 <!-- by hand: to here -->
 
 ## By district
@@ -42,7 +48,7 @@ On the map.
 | ⬜ | Basler Hof | public |  | [r1440149](https://www.openstreetmap.org/relation/1440149) | [Q810403](https://www.wikidata.org/wiki/Q810403) |
 | ⬜ | Berthold-Schwarz-Brunnen | attraction |  | [w42021058](https://www.openstreetmap.org/way/42021058) | [Q113140735](https://www.wikidata.org/wiki/Q113140735) |
 | ⬜ | Bertoldsbrunnen | attraction |  | [r1721741](https://www.openstreetmap.org/relation/1721741) | [Q828351](https://www.wikidata.org/wiki/Q828351) |
-| ⬜ | Breisacher Tor | building |  | [w96787531](https://www.openstreetmap.org/way/96787531) | [Q905663](https://www.wikidata.org/wiki/Q905663) |
+| ✅ | Breisacher Tor (`breisacher-tor`) | building |  | [w96787531](https://www.openstreetmap.org/way/96787531) | [Q905663](https://www.wikidata.org/wiki/Q905663) |
 | ⬜ | Breuninger | retail | 1975 | [w100887723](https://www.openstreetmap.org/way/100887723) | [Q111549474](https://www.wikidata.org/wiki/Q111549474) |
 | ⬜ | c-punkt MÜNSTERFORUM | house | 2020 | [w307318453](https://www.openstreetmap.org/way/307318453) | [Q15621326](https://www.wikidata.org/wiki/Q15621326) |
 | ⬜ | Colombi-Hotel | hotel |  | [w154712132](https://www.openstreetmap.org/way/154712132) | [Q1110371](https://www.wikidata.org/wiki/Q1110371) |
@@ -94,7 +100,7 @@ On the map.
 | ⬜ | Hallenbad Westbad | building |  | [w112644166](https://www.openstreetmap.org/way/112644166) | [Q66057675](https://www.wikidata.org/wiki/Q66057675) |
 | ⬜ | Ökostation Freiburg | community_centre |  | [w33910780](https://www.openstreetmap.org/way/33910780) | [Q295741](https://www.wikidata.org/wiki/Q295741) |
 | ⬜ | Polizeipräsidium Freiburg | police |  | [w88855840](https://www.openstreetmap.org/way/88855840) | [Q15638593](https://www.wikidata.org/wiki/Q15638593) |
-| ⬜ | Seeparkturm | tower |  | [w448752090](https://www.openstreetmap.org/way/448752090) | [Q1440410](https://www.wikidata.org/wiki/Q1440410) |
+| ✅ | Seeparkturm (`seeparkturm`) | tower |  | [w448752090](https://www.openstreetmap.org/way/448752090) | [Q1440410](https://www.wikidata.org/wiki/Q1440410) |
 
 ### Brühl
 

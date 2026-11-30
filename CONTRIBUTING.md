@@ -242,9 +242,15 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
   10–14 s until the city is there, and about 40 ms a frame in the default view where the map of the morning gave
   12 to 27 (the machine's readings were uneven all day). The reason loading by distance does not help yet: from
   the middle of the map nearly everything is still within the fog's reach (323 of 338 tiles loaded). What the
-  page holds then, not yet drawn: the city 144 MB and its outlines 80, the ground 109, the trees 40. **Next
-  levers, not done**: a plainer far version of a tile (fewer triangles past 2–3 km, where the fog already hides
-  detail) — the one thing that would speed up the frames; a ground mesh that is coarser where the land is flat.
+  page holds then, not yet drawn: the city 144 MB and its outlines 80, the ground 109, the trees 40.
+  **What made the frames slow was the trees, not the city** (`node tools/pace.mjs --without trees`, and the others):
+  of 21.5 million triangles a frame, 16 were trees — above all the 31 thousand mapped ones, each a crown of 320
+  faces, all drawn wherever the camera looked — and 2.5 the city. The mapped trees now go in tiles like the woods
+  (those out of view are skipped), and every tree is drawn more plainly with the distance (`src/trees.js`: 320
+  faces to 1,000 m, 80 to 2,600 m, 20 beyond; the woods lose their trunks beyond 2,600 m). 9.3 million triangles
+  and about 24 ms where it was 36–41, measured back to back; side by side, pictures from near, mid and far show
+  no difference to the eye (about 2 % of pixel values change). **Not done**: a ground mesh that is coarser where
+  the land is flat (the ground is 109 MB).
   Known cost: the page fetches every tile in reach before it shows anything — about 160 MB with the map of that morning
   (the single city file was 11.7 MB). Nothing on a machine that serves itself; on a public site it would need
   compression on the server and showing the near tiles first. `city.json` is still fetched whole (the ground,

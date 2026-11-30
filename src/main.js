@@ -112,7 +112,9 @@ function select(entry) {
   showCard(card, entry.place);
   card.querySelector('.close').onclick = () => select(null);
   const [x, y, z] = entry.labelAt, g = terrain.heightAt(x, z);
-  flyTo(x, g + Math.min((y - g) * 0.4, 45), z, Math.max(160, (y - g) * 2.4));
+  // (far enough to see all of it: a tower is tall, a stadium is wide)
+  entry.mesh.geometry.boundingSphere ?? entry.mesh.geometry.computeBoundingSphere();
+  flyTo(x, g + Math.min((y - g) * 0.4, 45), z, Math.max(160, (y - g) * 2.4, entry.mesh.geometry.boundingSphere.radius * 2.2));
 }
 /** the camera goes to look at a point from `distance` metres, keeping the side it is looking from */
 function flyTo(x, y, z, distance) {
