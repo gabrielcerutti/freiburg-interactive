@@ -11,6 +11,10 @@
 // Each of the three is cut into tiles of TILE metres (a building goes to the tile its first corner is in), so that
 // only the part of the city in view is drawn — and its shadows only where the sun's view reaches: the city can
 // grow without every frame paying for all of it.
+// The tiles are not made in the page. A tool makes them ahead (tools/tiles.mjs -> public/tiles/, with `cityTiles`
+// below) and the page loads the ones the camera can see and lets go of the ones it cannot (`streamCity`): past
+// the fog nothing is ever seen, so a tile further away than the fog's end need not be in memory — the map can grow
+// and the page holds no more than the fog's circle of it.
 // Every vertex carries the ground under its building and its stops (`aWhen`: one bit per stop, bit 8 for today),
 // and the shader raises and lowers each building as the timeline moves (src/look.js). Each mesh also hands over
 // its outlines (`userData.edges`: the segments and the same two numbers for each), which rise with it.
@@ -25,10 +29,11 @@ const ALWAYS = 511;
 const bits = (when, state, today) => { let n = today ? 1 << TODAY : 0; for (let i = 0; i < when.length; i++) if (when[i] === state) n |= 1 << i; return n; };
 
 /**
- * `materials`: { solid, open, depth } — the look for the buildings, the same drawn from both sides for the ruins
- * (their walls are a single skin) and the one for the shadows (src/look.js: lookMaterial({ rise }), riseDepthMaterial).
+ * The city, tile by tile, as plain numbers ready to be written to a file (tools/tiles.mjs): for each tile its meshes
+ * (`name`: city, ruins or lost; `stops`: the stops at which any of its buildings stands; `geometry`: compact, see
+ * below; `edges`: the outlines). `stats` fills in as the tiles are made.
  */
-export function buildCity(data, materials, terrain = FLAT, ages = null) {
+export function cityTiles(data, terrain = FLAT, ages = null) {
   const assumed = {}, ground = new Map();
   for (const b of data.buildings) {
     const key = b.group ?? b.id, h = terrain.lowest(b.rings[0]) - 0.3; // (a little into the ground: no gap under the walls)
@@ -51,43 +56,165 @@ export function buildCity(data, materials, terrain = FLAT, ages = null) {
     part.m.when = [lift, stops]; add(part.m);
     if (part.m.vertices > from) { part.spans.push([from, part.m.vertices, lift, stops, lines, part.m.seg.length]); part.stops |= stops; }
   };
-  // One tile at a time: its buildings are drawn into lists of numbers, the lists are packed into the mesh's compact
-  // arrays, and the lists are let go before the next tile begins — so the page never holds the whole city twice.
-  const group = new THREE.Group(); group.name = 'city';
-  let n = 0, vertices = 0; const sizes = {}, meshes = [];
-  for (const tile of tiles.values()) {
-    const part = (name) => ({ name, m: new Mesher(), spans: [], stops: 0 }), parts = { city: part('city'), ruins: part('ruins'), lost: part('lost') };
-    for (const b of tile.buildings) {
-      const key = b.group ?? b.id, when = ages?.standing[key], lift = ground.get(key);
-      put(parts.city, lift, when ? bits(when, '1', true) : ALWAYS, (m) => {
-        const r = addBuilding(m, b, { lift, chimneys: !b.group && b.type !== 'part' }); n++;
-        for (const a of r.assumed) assumed[a] = (assumed[a] ?? 0) + 1;
-      });
-      if (when) put(parts.ruins, lift, bits(when, '2', false), (m) => addRuin(m, b, { lift }));
-    }
-    for (const [l, i] of tile.lost) {
-      const box = orientedBox(l.ring), lift = terrain.lowest(l.ring) - 0.3;
-      const b = { id: `lost${i}`, rings: [l.ring], type: 'yes', levels: 3, roofShape: box.hl < box.hw * 1.35 ? 'hipped' : 'gabled' };
-      put(parts.lost, lift, bits(l.when, '1', false), (m) => addBuilding(m, b, { lift, chimneys: true }));
-      put(parts.ruins, lift, bits(l.when, '2', false), (m) => addRuin(m, b, { lift }));
-    }
-    for (const p of Object.values(parts)) {
-      if (!p.m.vertices) continue;
-      const name = p.name, mesh = new THREE.Mesh(p.m.toGeometry(), name === 'ruins' ? materials.open : materials.solid);
-      mesh.customDepthMaterial = materials.depth; mesh.castShadow = mesh.receiveShadow = true; mesh.name = name;
-      // (drawn only when in view. The shader only ever lowers a building — it sinks, or is put away far below — so the
-      // sphere around the buildings as they stand always holds what is drawn of them)
-      mesh.geometry.computeBoundingSphere();
-      mesh.userData.edges = edgesOf(mesh.geometry, p.spans, p.m.seg); mesh.userData.stops = p.stops;
-      lighten(mesh.geometry);
-      vertices += p.m.vertices; group.add(mesh); meshes.push(mesh);
-      const s = (sizes[name] ??= { vertices: 0, edges: 0 }); s.vertices += p.m.vertices; s.edges += mesh.userData.edges.whens.length / 2;
+  const stats = { tiles: tiles.size, meshes: 0, buildings: 0, lost: ages?.lost?.length ?? 0, vertices: 0, sizes: {}, assumed };
+  // One tile at a time: its buildings are drawn into lists of numbers, the lists are packed into compact arrays,
+  // and the lists are let go before the next tile begins.
+  function* each() {
+    for (const [key, tile] of tiles) {
+      const part = (name) => ({ name, m: new Mesher(), spans: [], stops: 0 }), parts = { city: part('city'), ruins: part('ruins'), lost: part('lost') };
+      for (const b of tile.buildings) {
+        const k = b.group ?? b.id, when = ages?.standing[k], lift = ground.get(k);
+        put(parts.city, lift, when ? bits(when, '1', true) : ALWAYS, (m) => {
+          const r = addBuilding(m, b, { lift, chimneys: !b.group && b.type !== 'part' }); stats.buildings++;
+          for (const a of r.assumed) assumed[a] = (assumed[a] ?? 0) + 1;
+        });
+        if (when) put(parts.ruins, lift, bits(when, '2', false), (m) => addRuin(m, b, { lift }));
+      }
+      for (const [l, i] of tile.lost) {
+        const box = orientedBox(l.ring), lift = terrain.lowest(l.ring) - 0.3;
+        const b = { id: `lost${i}`, rings: [l.ring], type: 'yes', levels: 3, roofShape: box.hl < box.hw * 1.35 ? 'hipped' : 'gabled' };
+        put(parts.lost, lift, bits(l.when, '1', false), (m) => addBuilding(m, b, { lift, chimneys: true }));
+        put(parts.ruins, lift, bits(l.when, '2', false), (m) => addRuin(m, b, { lift }));
+      }
+      const out = [];
+      for (const p of Object.values(parts)) {
+        if (!p.m.vertices) continue;
+        const loose = p.m.toGeometry(); loose.computeBoundingSphere(); loose.computeBoundingBox();
+        const edges = edgesOf(loose, p.spans, p.m.seg), geometry = compact(loose); loose.dispose();
+        stats.vertices += p.m.vertices; stats.meshes++;
+        const s = (stats.sizes[p.name] ??= { vertices: 0, edges: 0 }); s.vertices += p.m.vertices; s.edges += edges.whens.length / 2;
+        out.push({ name: p.name, stops: p.stops, geometry, edges });
+      }
+      if (out.length) yield { key, parts: out };
     }
   }
-  const lostCount = ages?.lost?.length ?? 0;
+  return { tiles: each(), stats };
+}
+
+// How far the page keeps the city: a tile is loaded when it comes within IN metres of the camera and let go when it
+// is further than OUT. The fog closes at 4,600 m (src/main.js): a tile is fetched before any of it can show.
+const IN = 4600 + 300, OUT = 4600 + 1000, AT_ONCE = 6;
+const KINDS = { f32: Float32Array, u16: Uint16Array, u32: Uint32Array };
+
+/**
+ * The city as the page shows it: the tiles made by tools/tiles.mjs (public/tiles/), loaded as the camera comes near
+ * and let go as it leaves. `materials`: { solid, open, depth } — the look for the buildings, the same drawn from
+ * both sides for the ruins (their walls are a single skin) and the one for the shadows (src/look.js:
+ * lookMaterial({ rise }), riseDepthMaterial). `onMesh(mesh)`: called for each mesh as it arrives, with its outlines
+ * in `mesh.userData.edges` (src/main.js draws them).
+ *   update(position, also)  call now and then with the camera's position (and where it is flying to, if anywhere)
+ *   busy(position)          whether a tile the camera can see is still on its way
+ *   ready(position)         resolves once none is
+ *   showStops(from, to)     a mesh is only drawn while one of its buildings stands at one of the two stops
+ */
+export async function streamCity(base, materials, { onMesh = () => {} } = {}) {
+  const res = await fetch(`${base}tiles/index.json`).catch(() => null);
+  if (!res?.ok) throw new Error('The city’s tiles are missing (public/tiles/): run `npm run tiles`.');
+  const index = await res.json();
+  const group = new THREE.Group(); group.name = 'city';
+  const tiles = index.tiles.map((t) => ({ ...t, center: new THREE.Vector3(...t.sphere), radius: t.sphere[3], state: 'out', meshes: [] }));
+  let stops = (1 << TODAY), loading = 0;
+  const reach = (t, points) => Math.min(...points.map((p) => p.distanceTo(t.center))) - t.radius;
+
+  // The arrays are views on the file as it was fetched — nothing is copied — and each goes to the graphics card the
+  // first time its mesh is drawn, when the page lets it go (lighten). A file is only let go whole, so it is cut in
+  // two first: today's buildings, which are drawn as soon as they are in view, and the ruins and the lost houses
+  // of other years, which at «Today» are never drawn and would otherwise keep the whole file in memory.
+  const piece = (buffer, kind, offset, n) => new KINDS[kind](buffer, offset, n);
+  const attribute = (buffer, [kind, offset, count, size, normalized], shift) => new THREE.BufferAttribute(piece(buffer, kind, offset - shift, count * size), size, Boolean(normalized));
+  function build(t, whole) {
+    const later = t.split < whole.byteLength ? whole.slice(t.split) : null, first = later ? whole.transferToFixedLength?.(t.split) ?? whole.slice(0, t.split) : whole;
+    for (const p of t.parts) {
+      const buffer = p.name === 'city' ? first : later ?? first, shift = buffer === later ? t.split : 0;
+      const g = new THREE.BufferGeometry();
+      for (const [name, spec] of Object.entries(p.attributes)) g.setAttribute(name, attribute(buffer, spec, shift));
+      g.setIndex(attribute(buffer, p.index, shift));
+      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(...p.sphere), p.sphere[3]);
+      g.boundingBox = new THREE.Box3(new THREE.Vector3(...p.box.slice(0, 3)), new THREE.Vector3(...p.box.slice(3)));
+      const mesh = new THREE.Mesh(g, p.name === 'ruins' ? materials.open : materials.solid);
+      mesh.customDepthMaterial = materials.depth; mesh.castShadow = mesh.receiveShadow = true; mesh.name = p.name;
+      mesh.userData.stops = p.stops; mesh.visible = Boolean(p.stops & stops);
+      mesh.userData.edges = { positions: piece(buffer, 'f32', p.edges[0] - shift, p.edges[1] * 6), whens: piece(buffer, 'f32', p.edges[2] - shift, p.edges[1] * 2) };
+      onMesh(mesh); lighten(g);
+      group.add(mesh); t.meshes.push(mesh);
+    }
+  }
+  function drop(t) {
+    for (const mesh of t.meshes) { group.remove(mesh); mesh.traverse((o) => o.geometry?.dispose()); }
+    t.meshes = []; t.state = 'out';
+  }
+  async function load(t) {
+    t.state = 'loading'; loading++;
+    try {
+      const r = await fetch(`${base}tiles/${t.file}`); if (!r.ok) throw new Error(`${t.file}: HTTP ${r.status}`);
+      const buffer = await r.arrayBuffer();
+      if (t.state === 'loading') { build(t, buffer); t.state = 'in'; } else t.state = 'out'; // (the camera left meanwhile)
+    } catch (e) { console.warn('city tile', e.message); t.state = 'out'; }
+    loading--;
+  }
+  let last = [new THREE.Vector3()];
+  function update(position, also) {
+    const points = also ? [position, also] : [position]; last = points.map((p) => p.clone());
+    const wanted = [];
+    for (const t of tiles) {
+      const d = reach(t, points);
+      if (t.state === 'out' && d < IN) wanted.push([d, t]);
+      else if (t.state !== 'out' && d > OUT) { if (t.state === 'in') drop(t); else t.state = 'left'; }
+      else if (t.state === 'left' && d < IN) t.state = 'loading';
+    }
+    wanted.sort((a, b) => a[0] - b[0]); // (the nearest first)
+    for (const [, t] of wanted) { if (loading >= AT_ONCE) break; load(t); }
+  }
+  const busy = (position) => loading > 0 || tiles.some((t) => t.state !== 'in' && reach(t, position ? [position] : last) < IN);
+  const ready = async (position) => { while (busy(position)) { update(position); await new Promise((r) => setTimeout(r, 30)); } };
   /** a mesh is only drawn while one of its buildings stands: at the stop the timeline comes from, or the one it goes to */
-  const showStops = (from, to) => { for (const mesh of meshes) mesh.visible = Boolean(mesh.userData.stops & ((1 << from) | (1 << to))); };
-  return { group, meshes, showStops, stats: { tiles: tiles.size, meshes: meshes.length, buildings: n, lost: lostCount, vertices, sizes, assumed } };
+  const showStops = (from, to) => { stops = (1 << from) | (1 << to); for (const t of tiles) for (const mesh of t.meshes) mesh.visible = Boolean(mesh.userData.stops & stops); };
+  return { group, update, busy, ready, showStops, stats: index.stats, loaded: () => tiles.filter((t) => t.state === 'in').length };
+}
+
+/**
+ * The same geometry in fewer bytes, and the picture the same to the pixel: every corner that several triangles
+ * share is kept once (about a third of the city's corners are repeats: the two triangles of a wall share two), the
+ * triangles name their corners by number, and each corner's colour is stored as three 16-bit whole numbers (one
+ * part in 65 thousand) instead of three 32-bit decimals. Positions, normals, what the shader paints (aFacade) and
+ * the stops (aWhen) stay exactly as they were — normals too: stored coarser, the tiles the shader paints on the
+ * roofs moved by a hair (tried on 30 November 2026: one pixel value in a thousand changed with 16-bit normals, one
+ * in twelve with 8-bit ones; with this, none by more than 1 of 255).
+ * About 60 % of the bytes: the city's geometry is what the memory of the page and of the graphics card goes on
+ * (`node tools/pace.mjs --where`), and it grows with the map.
+ */
+const WORDS = [['position', 3], ['normal', 3], ['color', 3], ['aFacade', 4], ['aWhen', 2]];
+export function compact(geometry) {
+  const from = WORDS.filter(([name]) => geometry.attributes[name]).map(([name, size]) => ({ name, size, f: geometry.attributes[name].array }));
+  const n = geometry.attributes.position.count;
+  // each corner as its raw bits, to tell two that are exactly alike
+  const bits = from.map((a) => new Uint32Array(a.f.buffer, a.f.byteOffset, a.f.length));
+  let size = 1; while (size < n * 2) size <<= 1;
+  const table = new Int32Array(size).fill(-1), first = new Uint32Array(n), index = new Uint32Array(n);
+  let unique = 0;
+  for (let i = 0; i < n; i++) {
+    let h = 0x9e3779b9;
+    for (let j = 0; j < bits.length; j++) { const b = bits[j], s = from[j].size; for (let c = 0; c < s; c++) h = Math.imul(h ^ b[i * s + c], 0x85ebca6b) ^ (h >>> 13); }
+    let slot = (h >>> 0) & (size - 1);
+    for (;;) {
+      const u = table[slot];
+      if (u < 0) { table[slot] = unique; first[unique] = i; index[i] = unique++; break; }
+      const k = first[u]; let same = true;
+      for (let j = 0; same && j < bits.length; j++) { const b = bits[j], s = from[j].size; for (let c = 0; c < s; c++) if (b[i * s + c] !== b[k * s + c]) { same = false; break; } }
+      if (same) { index[i] = u; break; }
+      slot = (slot + 1) & (size - 1);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  for (const { name, size: s, f } of from) {
+    const Kind = name === 'normal' ? Float32Array : name === 'color' ? Uint16Array : Float32Array, scale = name === 'color' ? 65535 : 0;
+    const out = new Kind(unique * s);
+    for (let u = 0; u < unique; u++) { const k = first[u] * s; for (let c = 0; c < s; c++) out[u * s + c] = scale ? Math.round(Math.max(-1, Math.min(1, f[k + c])) * scale) : f[k + c]; }
+    g.setAttribute(name, new THREE.BufferAttribute(out, s, scale > 0));
+  }
+  g.setIndex(new THREE.BufferAttribute(unique > 65535 ? index : Uint16Array.from(index), 1));
+  g.boundingSphere = geometry.boundingSphere; g.boundingBox = geometry.boundingBox;
+  return g;
 }
 
 /**

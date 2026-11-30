@@ -6,3 +6,4 @@ sources/osm/*.json
 sources/terrain/*.png
 sources/photos/
 sources/plan/
+public/tiles/

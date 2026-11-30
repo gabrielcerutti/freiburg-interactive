@@ -42,6 +42,7 @@ try {
   if (opt('--scroll')) { await page.waitForSelector('#card .photo .open', { timeout: 10_000 }); await page.evaluate((y) => { document.querySelector('#card .body').scrollTop = y; }, Number(opt('--scroll'))); }
   if (view && (opt('--select') || args.includes('--card'))) await page.waitForTimeout(1600); // (let the flight finish)
   if (view && opt('--select')) await page.evaluate(([x, y, z, tx, ty, tz]) => { lab.camera.position.set(x, y, z); lab.controls.target.set(tx, ty, tz); lab.controls.update(); }, view);
+  await page.waitForFunction(() => !lab.busy(), null, { timeout: 30_000, polling: 200 }); // (every tile of the city in sight has arrived)
   await page.waitForTimeout(args.includes('--card') || opt('--select') || args.includes('--ink') ? 1800 : 1200);
   if (opt('--eval')) console.log(JSON.stringify(await page.evaluate(opt('--eval'))));
   if (opt('--then')) { await page.evaluate((k) => lab.plan(k), opt('--then')); await page.waitForTimeout(900); }

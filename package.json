@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "osm": "node tools/osm.mjs",
     "city": "node tools/city.mjs",
+    "tiles": "node tools/tiles.mjs",
     "check": "node tools/check-place.mjs",
     "terrain": "node tools/terrain.mjs",
     "photos": "node tools/photos.mjs",

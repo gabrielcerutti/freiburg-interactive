@@ -52,6 +52,7 @@ Do not edit `public/data/` or `public/plan/` by hand.
 | `public/plan/<year>/` (a small picture and tiles), `plans.json` | `npm run plan` | the city's historical plans (its map service), over the same area |
 | `public/data/city.json` | `npm run city` | `sources/osm/` and `src/places/osm-ids.js` |
 | `public/data/ages.json` | `npm run ages` | `city.json`, the plans, and the places' `since` / `until` / `footprint` |
+| `public/tiles/` (**not in git**: about 160 MB) | `npm run tiles` — or nothing: `vite.config.mjs` runs it whenever the viewer is served or built (the tools' own servers too) and it only works when its sources changed | `city.json`, `ages.json`, the terrain, and the code that shapes a building (`src/city.js`, `src/buildings.js`) |
 | `public/photos/` | `npm run photos` | `src/places/photos.js` and Wikimedia Commons |
 
 After `npm run city`, run `npm run ages`. After either, run the checks below and look at what changed.
@@ -109,6 +110,40 @@ The old plans decide. From the measurements made while growing (how much of an a
 | West of the Stühlinger, north of Haslach | Done to 7.820 (30 November): in the strip 7.820–7.830 the plan of 1903 covers 71 % (all of it between 47.979 and 48.012) and that of 1920, 58 %; 1875 does not reach. West of 7.820 the plan of 1903 covers 20 % and that of 1920 25 %: mostly no reading before 1944. |
 | East of the Oberau, towards the Waldsee | Done to 7.890 (30 November): in the strip 7.880–7.890 the plan of 1920 covers 64 % and nothing older reaches. East of 7.890 it covers 32 %, east of 7.900 4 %. |
 | Anything further | Every edge now sits where the plan of 1920 gives out. The plans of 1944, 1955 and 1981 cover all of 7.787–7.913 and 47.945–48.031: growing further means districts that appear on the timeline in 1944 at the earliest. |
+
+### Every plan of the city's series, and how far each reaches
+
+The service offers 20 plans (`stadtplan_<year>`; the viewer uses eight). Measured on 30 November 2026 on small
+pictures of each sheet (1 pixel about 23 m), so the figures are rough; a sheet's margin and title count as covered
+(on the plan of 1914 the lettering «STADT FREIBURG» lies over the north of Herdern, from about 48.014). Today's map
+is 27 km².
+
+| Plan | Longitude | Latitude | Area | Of today's map | Used |
+|---|---|---|---|---|---|
+| 1838 | 7.833–7.867 | 47.985–48.008 | 3 km² | 13 % | yes |
+| 1875 | 7.830–7.877 | 47.979–48.014 | 13 km² | 50 % | yes |
+| 1903 | 7.817–7.881 | 47.979–48.012 | 17 km² | 62 % | yes |
+| 1914 | 7.818–7.892 | 47.975–48.017 | 26 km² | 91 % (margin included) | no |
+| 1920 | 7.807–7.904 | 47.959–48.026 | 29 km² | 86 % | yes |
+| 1937 | 7.785–7.915 | 47.946–48.030 | 89 km² | 100 % | no |
+| 1944 | 7.787–7.913 | 47.945–48.031 | 90 km² | 100 % | yes |
+| Nov 1944 (damage) | 7.787–7.912 | 47.955–48.030 | 75 km² | 100 % | yes |
+| 1953 (field names) | 7.768–7.912 | 47.954–48.030 | 89 km² | 100 % | no |
+| 1955 | 7.769–7.912 | 47.954–48.030 | 88 km² | 100 % | yes |
+| 1965 | 7.747–7.926 | 47.954–48.048 | 140 km² | 100 % | no |
+| 1973 | 7.746–7.927 | 47.953–48.042 | 132 km² | 100 % | no |
+| 1981 | 7.676–7.956 | 47.929–48.068 | 317 km² | 100 % | yes |
+| 1984 | 7.786–7.899 | 47.954–48.031 | 71 km² | 100 % | no |
+| 1989, 1992, 2000, 2010, 2015 | not measured | | | | no |
+| 2020 | 7.645–7.947 | 47.895–48.078 | 445 km² | 100 % | no |
+
+What the unused ones could give (seen on one sample of each in Herdern, not yet read by `tools/ages.mjs`):
+the plan of 1937 is the same drawing as that of 1944 in an earlier state — the same blocks tinted tan, the same
+public buildings in red, a few blocks fewer — and reaches as far, so it would add little: only what was built
+between 1937 and 1944. The plan of 1914 draws buildings in olive on a plain sheet and would give a stop between
+1903 and 1920. Those of 1965 and 1973 would fill the gap between 1955 and 1981. A new stop needs its own reading
+rule in `tools/ages.mjs`, set by eye on the `--debug` pictures, its record in `tools/plan.mjs`, and a note for the
+timeline.
 
 The sources, to look at a plan before deciding: the city's viewer with the historical plans switched on,
 <https://geoportal.freiburg.de/freigis/> (layers «hist_1838», «hist_1875», «hist_1903», «hist_1944», «hist_1981»
@@ -172,5 +207,34 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
   loading fell from about 3.0 to about 1.8–2.0 GB. Frame time unchanged. Step 2 is still to be decided.
   On 30 November 2026, with the map from 7.820 to 7.890 (23,577 buildings, a city file of 11.7 MB): 2.2–2.3 GB
   and about 12 ms a frame on the same machine. Memory grows with the map: step 2 is what would stop that.
+  **Where it sits** (`node tools/pace.mjs --where`, 30 November 2026, 23,577 buildings): the graphics process about
+  1.1 GB, the page 0.7–0.8 GB, everything else 0.15. What the page itself keeps alive is small (35 MB of objects
+  in a snapshot); the rest is geometry — the city 207 MB, its outlines 56, the ground 84, the street lines 16 —
+  held about three times over (in the page until a tile is first drawn, and it seems twice by the graphics
+  process: an inference from the totals), plus what building it leaves behind. From the readings as the map grew,
+  each thousand buildings costs about 40 MB.
+  **The city's geometry is now stored compactly** (`compact` in `src/city.js`: shared corners kept once, colours in
+  16 bits): about 60 % of the bytes, the picture the same to the pixel (compared before and after, in colour and
+  in ink). Back to back on the same machine: 1.8 GB where the old version gave 1.9–2.15.
+  **Step 2 is done** (30 November 2026): the city's tiles are prepared ahead (`tools/tiles.mjs` -> `public/tiles/`)
+  and the page loads the ones within the fog's reach of the camera (4,600 m, plus a margin) and lets go of the
+  others (`streamCity` in `src/city.js`). Nothing past the fog is ever seen, so nothing on screen is lost, and the
+  page never holds more of the city than the fog's circle, however large the map. What it gave, measured:
+  the city is there in about 4.7 s instead of 7.5 s; **memory at today's size is unchanged** (1.9–2.0 GB; the
+  map still fits inside the fog's circle almost whole); close up the picture is the same to the pixel, and in the
+  far distance one pixel value in a thousand differs (the tool and the browser do not round a number alike).
+  **What each part costs** (`node tools/pace.mjs --without …`, which opens the page without a part — memory
+  given back later is not returned, so a part has to be left out from the start): the page with its 3D surface
+  and nothing drawn 0.8 GB; the ground, the landmarks and the sky +0.2; the shadows +0.1; the sharp ground near
+  the camera +0.2; the trees +0.2; the city with its outlines +0.5 to 0.6. A reading of the graphics process
+  jumps by 0.3 GB from one run to the next: compare several.
+  Tried and dropped: sending every tile to the graphics card the moment it arrives (the page's copy goes, but
+  the graphics process takes about three times the bytes: 2.2 GB); a copy of each array instead of a view on
+  the file (the file lingers as garbage). A tile's file is cut in two — today's buildings, and the ruins and lost
+  houses — so that what is never drawn at «Today» does not keep the rest in memory.
+  Known cost: the page fetches every tile in reach before it shows anything — about 160 MB with today's map
+  (the single city file was 11.7 MB). Nothing on a machine that serves itself; on a public site it would need
+  compression on the server and showing the near tiles first. `city.json` is still fetched whole (the ground,
+  the trees, the landmarks and the address search read it).
 - Where the plan of 1920 does not reach (the two northern corners of the map) the years of the buildings are read
   from the other plans only.

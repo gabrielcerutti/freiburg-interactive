@@ -7,7 +7,7 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
     npm run build    # must always build
     npm run check -- <key>   # a hand-made place must pass every check
     node tools/shot.mjs shots/x.png [--view x,y,z,tx,ty,tz] [--ink] [--select key] [--viewer]   # headless screenshot
-    node tools/pace.mjs      # frame time and memory, with a watchdog
+    node tools/pace.mjs      # frame time and memory, with a watchdog (--where: which process and which part of the scene holds the memory)
 
 - Everything in English: code, comments, texts, commit messages. Plain JavaScript, no framework.
 - **No invented facts.** Every year, height, name or measurement in a place carries its source in the file (which
@@ -26,6 +26,9 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 - Photos: add the Commons file and a caption to `src/places/photos.js`, run `npm run photos`, and LOOK at the picture
   before writing the caption: a title can be wrong about what it shows.
 - `public/data/` and `public/plan/` are generated (`npm run osm`, `npm run city`, `npm run plan`, `npm run ages`): don't edit them by hand.
+- `public/tiles/` (the city's geometry, prepared ahead: `tools/tiles.mjs`) is generated too and **not in git**: each
+  machine makes its own, by itself, when the viewer is served or built or a tool starts its server (4 s, 160 MB).
+  The page loads the tiles near the camera (`streamCity`, `src/city.js`); nothing builds the city in the browser.
 - Which buildings stood in which year (`tools/ages.mjs`) is an inference from the old plans, never a record: keep saying so wherever it is shown.
   The same goes for the buildings that are gone (cut out of the plan of 1920: only where they stood is read, the rest is assumed) and for the ruins of November 1944 (which houses: the damage map; what was left of each: assumed).
 - What the raid of 27 November 1944 did to a landmark (`PLACE.war`) needs a source like any other fact; when sources are vague, take the
@@ -69,9 +72,10 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 - **A mirror can be months behind.** On 28 November one Overpass mirror answered with the map of July 2026 and a
   landmark lost its parts. `tools/osm.mjs` now refuses any answer whose data is older than two days (every answer
   says its date: `osm3s.timestamp_osm_base`). If a check fails right after a refresh, look at those dates first.
-- **Memory**: step 1 (build the city tile by tile, let the raw data go) is done and took it from about 2.3 GB to
-  1.5–1.8 GB in the test browser. Step 2 (geometry prepared ahead, loaded by tile) is the owner's to decide; what
-  was measured is in `CONTRIBUTING.md`, «Known limits».
+- **Memory**: steps 1 and 2 are done (the city is built by a tool, in tiles, and loaded by distance). At today's
+  size it is still 1.9–2.0 GB in the test browser — the map fits inside the fog's circle — but it no longer grows
+  with the map. What each part costs and what was tried is in `CONTRIBUTING.md`, «Known limits»
+  (`node tools/pace.mjs --where`, `--without city,trees,…`).
 
 ## Working habits
 

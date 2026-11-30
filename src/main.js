@@ -7,7 +7,7 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { buildGround } from './ground.js';
 import { createTimeline } from './timeline.js';
-import { buildCity, lighten, TODAY } from './city.js';
+import { streamCity, lighten, TODAY } from './city.js';
 import { Mesher, addRuin } from './buildings.js';
 import { buildTrees } from './trees.js';
 import { startPlace } from './kit.js';
@@ -27,13 +27,17 @@ if (!document.createElement('canvas').getContext('webgl2')) {
   window.failed('This browser could not start 3D graphics (WebGL), so the city cannot be drawn. That usually happens after the browser’s graphics process has crashed: quit the browser completely and open it again. If it still fails, check that hardware acceleration is on in the browser’s settings.');
   throw new Error('WebGL 2 is not available');
 }
+// For measuring (tools/pace.mjs --without): the page can be opened without some of its parts — ?without=city,
+// outlines,trees,shadows,sharp (the sharp tiles of ground near the camera) — to see what each costs in memory;
+// memory given back later is not returned to the system, so a part has to be left out from the start.
+const WITHOUT = new Set((new URLSearchParams(location.search).get('without') ?? '').split(',').filter(Boolean));
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.domElement.addEventListener('webglcontextlost', () => {
   status.hidden = false; status.classList.remove('failed');
   window.failed('The browser took the 3D graphics away from this page (the graphics context was lost). Reload the page.');
 });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.enabled = !WITHOUT.has('shadows'); renderer.shadowMap.type = THREE.PCFShadowMap;
 app.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -178,10 +182,11 @@ under.material.color.set('#e3dccb'); scene.add(under);
 const cityLook = { solid: lookMaterial({ rise: true }), open: lookMaterial({ rise: true }), depth: riseDepthMaterial() };
 cityLook.open.side = THREE.DoubleSide; // (the ruins: walls with no roof, seen from inside too)
 cityLook.open.shadowSide = THREE.FrontSide; // (and a single skin must not shade its own sunlit inside: it came out speckled)
-const city = buildCity(data, cityLook, terrain, ages);
-city.meshes.forEach(outlineCity); scene.add(city.group);
-city.showStops(TODAY, TODAY);
-const trees = buildTrees(data, terrain); scene.add(trees.group);
+// the city comes in tiles prepared ahead (tools/tiles.mjs), the ones the camera can see: src/city.js
+const city = await streamCity(import.meta.env.BASE_URL, cityLook, { onMesh: WITHOUT.has('outlines') ? (mesh) => { delete mesh.userData.edges; } : outlineCity }).catch((e) => { window.failed(e.message); throw e; });
+scene.add(city.group); city.showStops(TODAY, TODAY);
+if (WITHOUT.has('city')) Object.assign(city, { update: () => {}, ready: async () => {}, busy: () => false });
+const trees = WITHOUT.has('trees') ? { group: new THREE.Group(), count: 0, inWoods: 0 } : buildTrees(data, terrain); scene.add(trees.group);
 console.info('city', city.stats, 'trees', trees.count, 'of them in woods', trees.inWoods);
 
 // (a ruin's walls are a single skin: drawn from both sides, and not shading their own sunlit inside)
@@ -223,6 +228,7 @@ for (const place of PLACES) {
 // its tiles.
 data.buildings = data.buildings.map((b) => ({ id: b.id, group: b.group, place: b.place, type: b.type, rings: [b.rings[0]] }));
 data.trees = null; if (ages) ages.lost = null;
+await city.ready(camera.position); // (nothing is shown before every tile in sight is there)
 status.hidden = true;
 
 // --------------------------------------------------------------------------------------- clicking on a landmark
@@ -318,7 +324,7 @@ addEventListener('keydown', (ev) => {
 });
 setLook(false);
 
-window.lab = { setNames, search: (text) => search.search(text), scene, camera, controls, renderer, city: city.stats, setLook, plan: (key) => timeline.then((t) => t?.show(key)), select: (key) => select(placeMeshes.find((p) => p.place.key === key) ?? null) };
+window.lab = { busy: () => city.busy(camera.position), tiles: () => city.loaded(), setNames, search: (text) => search.search(text), scene, camera, controls, renderer, city: city.stats, setLook, plan: (key) => timeline.then((t) => t?.show(key)), select: (key) => select(placeMeshes.find((p) => p.place.key === key) ?? null) };
 
 // ---------------------------------------------------------------------------------------------------- the main loop
 function resize() {
@@ -362,7 +368,8 @@ renderer.setAnimationLoop((time) => {
     if (flight.t === 1) flight = null;
   }
   controls.update();
-  if (frame++ % 10 === 0) ground.update(controls.target, camera.position.distanceTo(controls.target)); // (which tiles of ground are sharp)
+  if (frame % 10 === 0) city.update(camera.position, flight?.toP); // (which tiles of the city are in memory)
+  if (frame++ % 10 === 0 && !WITHOUT.has('sharp')) ground.update(controls.target, camera.position.distanceTo(controls.target)); // (which tiles of ground are sharp)
   sky.position.copy(camera.position);
   aimSun();
   renderer.render(scene, camera);
