@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 13 of them made.
+districts, 14 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -107,7 +107,7 @@ On the map.
 
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
-| ⬜ | Bismarckturm | tower | 1900-07-28 | [w429699075](https://www.openstreetmap.org/way/429699075) | [Q335847](https://www.wikidata.org/wiki/Q335847) |
+| ✅ | Bismarckturm (`bismarckturm`) | tower | 1900-07-28 | [w429699075](https://www.openstreetmap.org/way/429699075) | [Q335847](https://www.wikidata.org/wiki/Q335847) |
 | ⬜ | Corps Rhenania Freiburg | apartments |  | [w131451031](https://www.openstreetmap.org/way/131451031) | [Q1135003](https://www.wikidata.org/wiki/Q1135003) |
 | ⬜ | Erlöserkirche | church |  | [w154623203](https://www.openstreetmap.org/way/154623203) | [Q105954825](https://www.wikidata.org/wiki/Q105954825) |
 | ⬜ | Fraunhofer-Institut für Kurzzeitdynamik, Ernst-Mach-Institut, EMI | office |  | [w808109258](https://www.openstreetmap.org/way/808109258) | [Q438787](https://www.wikidata.org/wiki/Q438787) |

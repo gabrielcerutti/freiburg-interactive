@@ -118,4 +118,9 @@ export const PHOTOS = {
     { file: 'File:Christuskirche (Freiburg im Breisgau) jm26448.jpg', caption: 'The entrance front in February 2017, after the renovation: steps up to the arched door, the statue of Christ in its niche, the gallery, the blue clock, the open belfry and the green spire.' },
     { file: 'File:Freiburg- Christuskirche - LABW - Staatsarchiv Freiburg W 134 Nr. 118372.jpg', caption: 'From the air on 3 June 1982: the church among the houses of the Wiehre, with trees around it — the tower with its green spire at one end, the grey roof of the many-sided choir at the other.' },
   ],
+  bismarckturm: [
+    { file: 'File:Panorama Bismarckturm Schlossberg Freiburg Breisgau.jpg', caption: 'The front in April 2010, from below: the eagle relief in the recessed face under the cornice, the rough-faced corner piers, the plinth, and the narrower top. Stitched from several frames, which bends the lines.' },
+    { file: 'File:Panorama Bismarckturm Schlossberg Freiburg Breisgau Rückseite.jpg', caption: 'The back in April 2010: three steps up to the iron door, the plaque with two coats of arms over it, a pair of narrow slits in the shaft and another in the top, and the granite step round the foot. Stitched from several frames.' },
+    { file: 'File:Landappbw 911797 1824 Bismarckturm Freiburg - Schloßberg.jpg', caption: 'Among the trees in December 2023: the doorway stands open, and the top steps back in stages above the cornice.' },
+  ],
 };

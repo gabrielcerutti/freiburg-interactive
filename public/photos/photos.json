@@ -860,5 +860,43 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Freiburg-_Christuskirche_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._118372.jpg"
   }
+ ],
+ "bismarckturm": [
+  {
+   "src": "photos/bismarckturm-1.webp",
+   "width": 1280,
+   "height": 1745,
+   "caption": "The front in April 2010, from below: the eagle relief in the recessed face under the cornice, the rough-faced corner piers, the plinth, and the narrower top. Stitched from several frames, which bends the lines.",
+   "author": "Dr. med. Mabuse",
+   "date": "2010-04-10",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Panorama_Bismarckturm_Schlossberg_Freiburg_Breisgau.jpg"
+  },
+  {
+   "src": "photos/bismarckturm-2.webp",
+   "width": 1280,
+   "height": 2552,
+   "caption": "The back in April 2010: three steps up to the iron door, the plaque with two coats of arms over it, a pair of narrow slits in the shaft and another in the top, and the granite step round the foot. Stitched from several frames.",
+   "author": "Dr. med. Mabuse",
+   "date": "2010-04-10",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Panorama_Bismarckturm_Schlossberg_Freiburg_Breisgau_R%C3%BCckseite.jpg"
+  },
+  {
+   "src": "photos/bismarckturm-3.webp",
+   "width": 1280,
+   "height": 1707,
+   "caption": "Among the trees in December 2023: the doorway stands open, and the top steps back in stages above the cornice.",
+   "author": "Klemens Maier",
+   "date": "7 December 2023, 16:04:15 (original upload date)",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Landappbw_911797_1824_Bismarckturm_Freiburg_-_Schlo%C3%9Fberg.jpg"
+  }
  ]
 }

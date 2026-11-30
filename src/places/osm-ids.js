@@ -55,4 +55,6 @@ export const PLACE_OSM = {
   wasserschloessle: ['r18949359'],
   // "Alter Wiehrebahnhof", https://www.openstreetmap.org/way/145404229
   'alter-wiehrebahnhof': ['w145404229'],
+  // "Bismarckturm", https://www.openstreetmap.org/way/429699075 (one outline, no building:parts)
+  bismarckturm: ['w429699075'],
 };
