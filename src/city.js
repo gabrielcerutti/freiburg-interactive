@@ -26,6 +26,7 @@
 import * as THREE from 'three';
 import { Mesher, addBuilding, addRuin, orientedBox, KIND } from './buildings.js';
 import { FLAT } from './terrain.js';
+import { FOG } from './geo.js';
 
 export const TODAY = 8, FUTURE = 9;
 const TILE = 384;
@@ -121,8 +122,8 @@ export function cityTiles(data, terrain = FLAT, ages = null, future = null) {
 }
 
 // How far the page keeps the city: a tile is loaded when it comes within IN metres of the camera and let go when it
-// is further than OUT. The fog closes at 4,600 m (src/main.js): a tile is fetched before any of it can show.
-const IN = 4600 + 300, OUT = 4600 + 1000, AT_ONCE = 6;
+// is further than OUT. The fog closes at FOG.far metres (src/geo.js): a tile is fetched before any of it can show.
+const IN = FOG.far + 300, OUT = FOG.far + 1000, AT_ONCE = 6;
 const KINDS = { f32: Float32Array, u16: Uint16Array, u32: Uint32Array };
 
 /**

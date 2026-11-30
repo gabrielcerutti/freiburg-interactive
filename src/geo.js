@@ -50,4 +50,8 @@ export function toLatLon(x, z) {
  * The sheet of 1955 reaches 7.769 and 47.954, those of 1944 and of the damage map 7.787: west of 7.769 only the plan
  * of 1981 tells anything. About 700 buildings stand west of 7.770 (counted on 30 November 2026).
  */
+// How far one sees: the haze begins at FOG.near metres from the camera and closes at FOG.far. The city's tiles and the
+// trees are loaded as far as it closes and no further (src/city.js, src/trees.js).
+export const FOG = { near: 1900, far: 5600 };
+
 export const BOUNDS = { south: 47.964, west: 7.755, north: 48.029, east: 7.911 };

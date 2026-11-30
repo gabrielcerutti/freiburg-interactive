@@ -8,7 +8,8 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { buildGround } from './ground.js';
 import { createTimeline } from './timeline.js';
 import { streamCity, lighten, TODAY, FUTURE } from './city.js';
-import { AHEAD, aheadNote, buildOutline } from './future.js';
+import { FOG } from './geo.js';
+import { AHEAD, aheadNote, buildOutline, buildStreets } from './future.js';
 import { Mesher, addRuin } from './buildings.js';
 import { buildTrees } from './trees.js';
 import { startPlace } from './kit.js';
@@ -43,7 +44,7 @@ app.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 // the sky (src/sky.js): blue overhead, haze at the horizon; the fog is that haze, so the far city fades into it
-scene.background = SKY.haze.clone(); scene.fog = new THREE.Fog(SKY.haze.clone(), 1500, 4600); // (far enough to see across the whole map from its other end)
+scene.background = SKY.haze.clone(); scene.fog = new THREE.Fog(SKY.haze.clone(), FOG.near, FOG.far); // (the map is 11.6 km wide: far enough to see most of it at once, not all)
 const sky = buildSky(); scene.add(sky);
 
 const camera = new THREE.PerspectiveCamera(40, 1, 2, 8000);
@@ -167,7 +168,7 @@ function yearNote(plan) {
 const timeline = createTimeline(document.getElementById('timeline'), ground, import.meta.env.BASE_URL, {
   onChange: (plan) => {
     ground.lines.visible = !plan || Boolean(plan.ahead);
-    if (aheadOutline) aheadOutline.visible = Boolean(plan?.ahead);
+    for (const o of [aheadOutline, aheadStreets]) if (o) o.visible = Boolean(plan?.ahead);
     const i = plan && ages ? ages.stops.indexOf(plan.key) : -1, to = plan?.ahead ? FUTURE : i < 0 ? TODAY : i, s = STOP.uStop.value;
     if (to !== s.y) s.set(s.z >= 0.5 ? s.y : s.x, to, 0); // (from where it is — or was, if it had barely started — to the new stop)
     city.showStops(s.x, s.y);
@@ -181,7 +182,8 @@ const timeline = createTimeline(document.getElementById('timeline'), ground, imp
   about: yearNote,
   ahead: future ? [AHEAD] : [],
 });
-const aheadOutline = buildOutline(future, terrain); if (aheadOutline) scene.add(aheadOutline);
+const aheadOutline = buildOutline(future, terrain), aheadStreets = buildStreets(future, terrain);
+for (const o of [aheadOutline, aheadStreets]) if (o) scene.add(o);
 // the paper beyond the map, well below the lowest ground so the two never fight over the same pixels
 const low = terrain.min;
 const under = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000).rotateX(-Math.PI / 2).translate(0, low - 6, 0), lookMaterial({ vertexColors: false }));

@@ -4,7 +4,8 @@
 // in 2033: «2033 – Die Arbeiten am neuen Quartier sind abgeschlossen», https://www.freiburg.de/pb/,Lde/1417623.html).
 //   node tools/future.mjs  -> sources/future/…             (what was downloaded, once; --refresh asks again)
 //                             public/data/future.json      { year, blocks: [{ of, ring: [[x, z], …], height }],
-//                                                            outline: [[x, z], …], counts, sources }
+//                                                            outline: [[x, z], …], streets: [{ width, pts }],
+//                                                            counts, source }
 // NOTHING HERE IS A BUILDING THAT EXISTS, and none is a design. What is drawn is planning law:
 //   * Dietenbach, first phase («Am Frohnholz», development plan 6-175): the city's own 3D model of the largest
 //     volumes that plan allows — 204 flat-roofed blocks, each with its height above the ground (`GBH_abs`). The city:
@@ -86,8 +87,21 @@ for (const f of areas) {
 const site = existsSync(`${DIR}/${SOURCES.outline.file}`) ? JSON.parse(readFileSync(`${DIR}/${SOURCES.outline.file}`, 'utf8')).elements.find((e) => e.id === 1415204558) : null;
 const outline = site?.geometry ? ringOf(site.geometry.map((p) => [p.lat, p.lon])) : [];
 
+// The streets of the two districts: the ones OpenStreetMap maps as under construction (highway=construction, in the
+// extract tools/osm.mjs keeps: sources/osm/streets.json) inside the outline of Dietenbach's site or within 80 m of
+// a block of Kleineschholz. They are where the streets are being laid out today, not a plan of all of them.
+const WIDTH = { residential: 7, living_street: 6, pedestrian: 6, footway: 2.5, path: 2.5, steps: 2 }; // (metres: ASSUMED, as for the city's streets)
+const within = (ring, x, z) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, zi] = ring[i], [xj, zj] = ring[j]; if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c; } return c; };
+const near = blocks.filter((b) => b.of === 'kleineschholz').flatMap((b) => b.ring);
+const streets = [];
+if (existsSync('sources/osm/streets.json')) for (const e of JSON.parse(readFileSync('sources/osm/streets.json', 'utf8')).elements) {
+  if (e.tags?.highway !== 'construction' || !e.geometry?.length) continue;
+  const pts = e.geometry.map((p) => toWorld(p.lat, p.lon).map(cm)), [mx, mz] = pts[Math.floor(pts.length / 2)];
+  if ((outline.length > 3 && within(outline, mx, mz)) || near.some(([x, z]) => Math.hypot(x - mx, z - mz) < 80)) streets.push({ width: WIDTH[e.tags.construction] ?? 6, pts });
+}
+
 const counts = { dietenbach: blocks.filter((b) => b.of === 'dietenbach').length, kleineschholz: blocks.filter((b) => b.of === 'kleineschholz').length };
 if (counts.dietenbach < 100 || counts.kleineschholz < 20) { console.error('too little came out of the downloads — nothing was written', counts, outline.length); process.exit(1); }
-writeFileSync('public/data/future.json', JSON.stringify({ year: 2042, source: 'Datengrundlage: Stadt Freiburg, www.freiburg.de (Datenlizenz Deutschland – Namensnennung – Version 2.0); outline © OpenStreetMap contributors, ODbL', counts, blocks, outline }));
+writeFileSync('public/data/future.json', JSON.stringify({ year: 2042, source: 'Datengrundlage: Stadt Freiburg, www.freiburg.de (Datenlizenz Deutschland – Namensnennung – Version 2.0); outline © OpenStreetMap contributors, ODbL', counts: { ...counts, streets: streets.length }, blocks, outline, streets }));
 const xs = blocks.flatMap((b) => b.ring.map((p) => p[0]));
-console.log(`public/data/future.json: ${counts.dietenbach} blocks of Dietenbach's first phase, ${counts.kleineschholz} of Kleineschholz${left.length ? `; left out: ${left.join(', ')}` : ''}; heights ${Math.min(...blocks.map((b) => b.height))}–${Math.max(...blocks.map((b) => b.height))} m; x from ${Math.round(Math.min(...xs))} to ${Math.round(Math.max(...xs))} m; site outline ${outline.length} points`);
+console.log(`public/data/future.json: ${counts.dietenbach} blocks of Dietenbach's first phase, ${counts.kleineschholz} of Kleineschholz${left.length ? `; left out: ${left.join(', ')}` : ''}; heights ${Math.min(...blocks.map((b) => b.height))}–${Math.max(...blocks.map((b) => b.height))} m; x from ${Math.round(Math.min(...xs))} to ${Math.round(Math.max(...xs))} m; site outline ${outline.length} points; ${streets.length} streets under construction`);

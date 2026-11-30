@@ -176,6 +176,8 @@ because nothing at that stop exists.
   the new streets, any façade or roof form.
 - **Assumed, and said**: everything else stands as today; a building of today under a planned block is gone
   (an inference: `src/city.js`).
+- **Its streets** are the ones OpenStreetMap maps as under construction today inside the two districts (54 on 1
+  December 2026), as plain ribbons: where streets are being laid out, not a plan of all of them.
 - To add a district: its geometry must be open and official, its year published by the city, and `tools/future.mjs`
   must say where each comes from. No tracing from pictures, no blocks placed by eye.
 
@@ -244,7 +246,7 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
   16 bits): about 60 % of the bytes, the picture the same to the pixel (compared before and after, in colour and
   in ink). Back to back on the same machine: 1.8 GB where the old version gave 1.9–2.15.
   **Step 2 is done** (30 November 2026): the city's tiles are prepared ahead (`tools/tiles.mjs` -> `public/tiles/`)
-  and the page loads the ones within the fog's reach of the camera (4,600 m, plus a margin) and lets go of the
+  and the page loads the ones within the fog's reach of the camera (`FOG.far` in `src/geo.js`: 5,600 m since 1 December 2026, 4,600 m before; plus a margin) and lets go of the
   others (`streamCity` in `src/city.js`). Nothing past the fog is ever seen, so nothing on screen is lost, and the
   page never holds more of the city than the fog's circle, however large the map. What it gave, measured:
   the city is there in about 4.7 s instead of 7.5 s; **memory at today's size is unchanged** (1.9–2.0 GB; the

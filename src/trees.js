@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { lookMaterial } from './look.js';
 import { KIND } from './buildings.js';
 import { FLAT } from './terrain.js';
+import { FOG } from './geo.js';
 
 const GREENS = ['#5f8a3e', '#6e9a47', '#517a38', '#7aa550', '#5a8444'].map((c) => new THREE.Color(c));
 const WOODS = new Set(['forest', 'wood']), PER_TREE = 80, MAX_WOOD_TREES = 1_000_000, TILE = 512;
@@ -92,7 +93,7 @@ export function buildTrees(data, terrain = FLAT) {
   //  tree whichever tile it falls in; a wood's tree by its number in its tile, as the tiles of the woods always were)
   cut(data.trees, MAPPED, () => 0, () => 0);
   cut(wood, WOOD, (n) => 1e5 + 977 * n, (n) => (1e5 + 977 * n) % 7);
-  const IN = 4600 + 300 + TILE * 0.71, OUT = IN + 700;
+  const IN = FOG.far + 300 + TILE * 0.71, OUT = IN + 700;
   const drop = (t) => { for (const m of t.meshes ?? []) { group.remove(m); m.dispose(); } t.meshes = null; t.level = -1; };
   /** call now and then with the camera's position: makes the trees near it, as fine as the distance asks, and lets go of the far ones */
   const update = (position) => {
