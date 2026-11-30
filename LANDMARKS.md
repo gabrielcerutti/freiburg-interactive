@@ -80,6 +80,31 @@ On the map.
 | ⬜ | Universitätskirche | church |  | [w106950622](https://www.openstreetmap.org/way/106950622) | [Q2496372](https://www.wikidata.org/wiki/Q2496372) |
 | ⬜ | Zum Roten Bären | hotel | 1120 | [r1548463](https://www.openstreetmap.org/relation/1548463) | [Q229591](https://www.wikidata.org/wiki/Q229591) |
 
+### Brühl
+
+Partly on the map.
+
+| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
+|---|---|---|---|---|---|
+| ⬜ | RAlpin Deutschland GmbH Terminal Freiburg | office |  | [w457649095](https://www.openstreetmap.org/way/457649095) | [Q60607339](https://www.wikidata.org/wiki/Q60607339) |
+| · | Europa-Park Stadion | attraction |  | [w908440531](https://www.openstreetmap.org/way/908440531) | [Q64586775](https://www.wikidata.org/wiki/Q64586775) |
+| · | Fraunhofer-Institut für Physikalische Messtechnik IPM | office | 2020 | [r17087468](https://www.openstreetmap.org/relation/17087468) | [Q1118809](https://www.wikidata.org/wiki/Q1118809) |
+| · | Fraunhofer-Institut für Werkstoffmechanik | building |  | [w149209635](https://www.openstreetmap.org/way/149209635) | [Q1452044](https://www.wikidata.org/wiki/Q1452044) |
+| · | Freiburger Innovationszentrum | building |  | [r17087469](https://www.openstreetmap.org/relation/17087469) | [Q115942856](https://www.wikidata.org/wiki/Q115942856) |
+| · | Institut für Sonnenphysik | office | 2024-04 | [w1126080649](https://www.openstreetmap.org/way/1126080649) | [Q835416](https://www.wikidata.org/wiki/Q835416) |
+
+### Günterstal
+
+Partly on the map.
+
+| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
+|---|---|---|---|---|---|
+| ⬜ | Skulpturenpfad WaldMenschen | attraction |  | [n1398483013](https://www.openstreetmap.org/node/1398483013) | [Q14912511](https://www.wikidata.org/wiki/Q14912511) |
+| · | Kloster Sankt Lioba | monastery |  | [w61752144](https://www.openstreetmap.org/way/61752144) | [Q61946561](https://www.wikidata.org/wiki/Q61946561) |
+| · | Liebfrauenkirche | church |  | [w289490032](https://www.openstreetmap.org/way/289490032) | [Q107509267](https://www.wikidata.org/wiki/Q107509267) |
+| · | Schauinslandbahn | attraction |  | [w4040490](https://www.openstreetmap.org/way/4040490) | [Q880133](https://www.wikidata.org/wiki/Q880133) |
+| · | Waldtraut vom Mühlwald | attraction | 1913 | [n1139634565](https://www.openstreetmap.org/node/1139634565) | [Q112057419](https://www.wikidata.org/wiki/Q112057419) |
+
 ### Herdern
 
 Partly on the map.
@@ -157,7 +182,7 @@ Partly on the map.
 
 ### Wiehre
 
-Partly on the map.
+On the map.
 
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
@@ -167,6 +192,8 @@ Partly on the map.
 | ⬜ | Collegium Sapientiae | office |  | [w110946570](https://www.openstreetmap.org/way/110946570) | [Q1109284](https://www.wikidata.org/wiki/Q1109284) |
 | ⬜ | Corps Hubertia | building |  | [w1297322680](https://www.openstreetmap.org/way/1297322680) | [Q1134919](https://www.wikidata.org/wiki/Q1134919) |
 | ⬜ | DR 85 007 | locomotive |  | [n1641538021](https://www.openstreetmap.org/node/1641538021) | [Q260674](https://www.wikidata.org/wiki/Q260674) |
+| ⬜ | Drehsolarhaus Heliotrop | detached | 1994 | [w193811808](https://www.openstreetmap.org/way/193811808) | [Q325460](https://www.wikidata.org/wiki/Q325460) |
+| ⬜ | Forstliche Versuchs- und Forschungsanstalt Baden-Württemberg | building |  | [w696708074](https://www.openstreetmap.org/way/696708074) | [Q28737838](https://www.wikidata.org/wiki/Q28737838) |
 | ⬜ | Hildaturm | tower | 1886 | [w194516198](https://www.openstreetmap.org/way/194516198) | [Q67772790](https://www.wikidata.org/wiki/Q67772790) |
 | ⬜ | informationszentrum 3.welt | office |  | [w101223072](https://www.openstreetmap.org/way/101223072) | [Q28737856](https://www.wikidata.org/wiki/Q28737856) |
 | ✅ | Johanneskirche (`johanneskirche`) | church |  | [w643437367](https://www.openstreetmap.org/way/643437367) | [Q2319056](https://www.wikidata.org/wiki/Q2319056) |
@@ -176,8 +203,6 @@ Partly on the map.
 | ⬜ | Max-Planck-Institut zur Erforschung von Kriminalität, Sicherheit und Recht | research_institute |  | [r2806671](https://www.openstreetmap.org/relation/2806671) | [Q832780](https://www.wikidata.org/wiki/Q832780) |
 | ⬜ | PSD Bank Geschäftsstelle Freiburg | office |  | [w165998769](https://www.openstreetmap.org/way/165998769) | [Q1568800](https://www.wikidata.org/wiki/Q1568800) |
 | ⬜ | Stadthalle Freiburg | civic | 1954 | [w37641393](https://www.openstreetmap.org/way/37641393) | [Q22672198](https://www.wikidata.org/wiki/Q22672198) |
-| · | Drehsolarhaus Heliotrop | detached | 1994 | [w193811808](https://www.openstreetmap.org/way/193811808) | [Q325460](https://www.wikidata.org/wiki/Q325460) |
-| · | Forstliche Versuchs- und Forschungsanstalt Baden-Württemberg | building |  | [w696708074](https://www.openstreetmap.org/way/696708074) | [Q28737838](https://www.wikidata.org/wiki/Q28737838) |
 
 ### Betzenhausen
 
@@ -195,19 +220,6 @@ Not on the map yet.
 | · | Polizeipräsidium Freiburg | police |  | [w88855840](https://www.openstreetmap.org/way/88855840) | [Q15638593](https://www.wikidata.org/wiki/Q15638593) |
 | · | Seeparkturm | tower |  | [w448752090](https://www.openstreetmap.org/way/448752090) | [Q1440410](https://www.wikidata.org/wiki/Q1440410) |
 
-### Brühl
-
-Not on the map yet.
-
-| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
-|---|---|---|---|---|---|
-| · | Europa-Park Stadion | attraction |  | [w908440531](https://www.openstreetmap.org/way/908440531) | [Q64586775](https://www.wikidata.org/wiki/Q64586775) |
-| · | Fraunhofer-Institut für Physikalische Messtechnik IPM | office | 2020 | [r17087468](https://www.openstreetmap.org/relation/17087468) | [Q1118809](https://www.wikidata.org/wiki/Q1118809) |
-| · | Fraunhofer-Institut für Werkstoffmechanik | building |  | [w149209635](https://www.openstreetmap.org/way/149209635) | [Q1452044](https://www.wikidata.org/wiki/Q1452044) |
-| · | Freiburger Innovationszentrum | building |  | [r17087469](https://www.openstreetmap.org/relation/17087469) | [Q115942856](https://www.wikidata.org/wiki/Q115942856) |
-| · | Institut für Sonnenphysik | office | 2024-04 | [w1126080649](https://www.openstreetmap.org/way/1126080649) | [Q835416](https://www.wikidata.org/wiki/Q835416) |
-| · | RAlpin Deutschland GmbH Terminal Freiburg | office |  | [w457649095](https://www.openstreetmap.org/way/457649095) | [Q60607339](https://www.wikidata.org/wiki/Q60607339) |
-
 ### Ebnet
 
 Not on the map yet.
@@ -217,18 +229,6 @@ Not on the map yet.
 | · | Annakapelle | church |  | [w244708002](https://www.openstreetmap.org/way/244708002) | [Q558958](https://www.wikidata.org/wiki/Q558958) |
 | · | Schloß Ebnet | castle | 1750 | [w144935215](https://www.openstreetmap.org/way/144935215) | [Q2240738](https://www.wikidata.org/wiki/Q2240738) |
 | · | St. Hilarius | church |  | [w87450171](https://www.openstreetmap.org/way/87450171) | [Q2318750](https://www.wikidata.org/wiki/Q2318750) |
-
-### Günterstal
-
-Not on the map yet.
-
-| | Place | What | Year in OSM | OpenStreetMap | Wikidata |
-|---|---|---|---|---|---|
-| · | Kloster Sankt Lioba | monastery |  | [w61752144](https://www.openstreetmap.org/way/61752144) | [Q61946561](https://www.wikidata.org/wiki/Q61946561) |
-| · | Liebfrauenkirche | church |  | [w289490032](https://www.openstreetmap.org/way/289490032) | [Q107509267](https://www.wikidata.org/wiki/Q107509267) |
-| · | Schauinslandbahn | attraction |  | [w4040490](https://www.openstreetmap.org/way/4040490) | [Q880133](https://www.wikidata.org/wiki/Q880133) |
-| · | Skulpturenpfad WaldMenschen | attraction |  | [n1398483013](https://www.openstreetmap.org/node/1398483013) | [Q14912511](https://www.wikidata.org/wiki/Q14912511) |
-| · | Waldtraut vom Mühlwald | attraction | 1913 | [n1139634565](https://www.openstreetmap.org/node/1139634565) | [Q112057419](https://www.wikidata.org/wiki/Q112057419) |
 
 ### Haslach
 

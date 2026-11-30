@@ -57,13 +57,16 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 
 ## Next steps (as of 27 November 2026)
 
-- **Growing the map**: the Oberau is done (east edge 7.880, 27 November). Next, in this order: more of Herdern
-  (north of 48.011), then the south of the Wiehre (the Lorettoberg, to about 47.970). Before each: measure how far every old plan reaches over
-  the new area and set the edge where the plan of 1920 still covers it; then the steps at the top of this file.
-  What earlier measurements say about each is in `CONTRIBUTING.md`, «Where to grow next».
+- **Growing the map**: done so far — the Oberau (east edge 7.880), the rest of Herdern (north edge 48.017) and the
+  south of the Wiehre with the Lorettoberg (south edge 47.971), 28 November. The edges now sit where the plan of
+  1920 stops covering most of the ground; beyond them only the plans from 1944 on tell anything
+  (`CONTRIBUTING.md`, «Where to grow next»). Before growing again: measure how far every old plan reaches.
 - The city's plan service (`https://geoportal.freiburg.de/wms/verma_stadtplan_hist/verma_stadtplan_hist`) and the
   Overpass servers both drop requests now and then; the tools retry and write nothing half-done. If a download
   gives up, run it again later. The geoportal did not answer at all for some hours on 27 November.
+- **A mirror can be months behind.** On 28 November one Overpass mirror answered with the map of July 2026 and a
+  landmark lost its parts. `tools/osm.mjs` now refuses any answer whose data is older than two days (every answer
+  says its date: `osm3s.timestamp_osm_base`). If a check fails right after a refresh, look at those dates first.
 - **Memory**: step 1 (build the city tile by tile, let the raw data go) is done and took it from about 2.3 GB to
   1.5–1.8 GB in the test browser. Step 2 (geometry prepared ahead, loaded by tile) is the owner's to decide; what
   was measured is in `CONTRIBUTING.md`, «Known limits».

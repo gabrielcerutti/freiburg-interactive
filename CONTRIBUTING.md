@@ -93,7 +93,8 @@ the places people ask for that it cannot know. The map grows first; landmarks fo
   drawn in tiles (`src/city.js`), and so are the ground and the plans (`src/ground.js`, `tools/plan.mjs`): a coarse
   picture of the whole is always there, and only the tiles looked at from near are held sharp. So what a larger
   map costs is the buildings (memory and download of `city.json`), not the pictures.
-- `tools/osm.mjs` asks the public Overpass server and two public mirrors in turn, and writes nothing unless every
+- `tools/osm.mjs` asks the public Overpass server and two public mirrors in turn, refuses an answer whose data is
+  more than two days old (a mirror once served the map of four months before), and writes nothing unless every
   layer arrived; when all are busy, try again later.
 
 ## Where to grow next
@@ -103,8 +104,8 @@ The old plans decide. From the measurements made while growing (how much of an a
 | Area | What the plans cover |
 |---|---|
 | Oberau | Done: the east edge is 7.880, where the plan of 1903 ends (1920 goes on whole to 7.883; 1875 ends at 7.8765). Further east only the plans from 1920 on reach. |
-| More of Herdern (north of 48.011) | 1903 ends at 48.011 and 1875 at about 48.013: the early years would be empty. 1920 misses the two northern corners. About 6,850 buildings between 48.001 and 48.021, of which 3,800 are already in. |
-| The south of the Wiehre (Lorettoberg, to about 47.970) | 1920 and later cover it; 1875 and 1903 do not reach. Brings the Lorettokapelle and the Hildaturm onto the map. |
+| More of Herdern | Done to 48.017. Between 48.011 and 48.017 only the plan of 1920 reaches (91 % of the first 200 m, 67 % at the edge): nothing is known there before 1920. North of 48.017 it covers about half and less: about 1,000 buildings to 48.021 with no reading before 1944. |
+| The south of the Wiehre (Lorettoberg) | Done to 47.971. Only the plan of 1920 reaches (whole to 47.975, 91 % at the edge): nothing is known there before 1920. South of 47.971 it covers 78 % and less. |
 | Haslach (south-west) | The weakest: the plan of 1920 thins out west of 7.830 and that of 1875 ends at 7.832, so most of it would have no reading before 1944. |
 
 The sources, to look at a plan before deciding: the city's viewer with the historical plans switched on,

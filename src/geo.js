@@ -31,5 +31,9 @@ export function toLatLon(x, z) {
  * 48.013, and that of 1920 misses the two northern corners, its sheet lying askew).
  * To the east the Oberau, as far as the plan of 1903 reaches (7.880; that of 1920 goes on whole to 7.883, that of 1875
  * ends at 7.8765).
+ * Beyond those lines only the plan of 1920 and the later ones tell anything, and the map follows that of 1920 as far
+ * as it still covers most of the ground: north to 48.017 (the rest of Herdern; there it covers two thirds of the
+ * northernmost strip) and south to 47.971 (the Lorettoberg; nine tenths of the southernmost strip). In those two
+ * strips nothing is known before 1920.
  */
-export const BOUNDS = { south: 47.979, west: 7.83, north: 48.011, east: 7.88 };
+export const BOUNDS = { south: 47.971, west: 7.83, north: 48.017, east: 7.88 };
