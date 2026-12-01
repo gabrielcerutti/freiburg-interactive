@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 16 of them made.
+districts, 17 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -94,7 +94,7 @@ On the map.
 | ⬜ | Bischofskreuz | shrine |  | [w505215886](https://www.openstreetmap.org/way/505215886) | [Q112690811](https://www.wikidata.org/wiki/Q112690811) |
 | ⬜ | DRK-Landesverband Badisches Rotes Kreuz | office |  | [w200983683](https://www.openstreetmap.org/way/200983683) | [Q799169](https://www.wikidata.org/wiki/Q799169) |
 | ⬜ | Echte Helden Arena | sports_centre |  | [w34021804](https://www.openstreetmap.org/way/34021804) | [Q1445915](https://www.wikidata.org/wiki/Q1445915) |
-| ⬜ | Gaskugel | building |  | [w487845255](https://www.openstreetmap.org/way/487845255) | [Q104161867](https://www.wikidata.org/wiki/Q104161867) |
+| ✅ | Gaskugel (`gaskugel`) | building |  | [w487845255](https://www.openstreetmap.org/way/487845255) | [Q104161867](https://www.wikidata.org/wiki/Q104161867) |
 | ⬜ | Hallenbad Westbad | building |  | [w112644166](https://www.openstreetmap.org/way/112644166) | [Q66057675](https://www.wikidata.org/wiki/Q66057675) |
 | ⬜ | Ökostation Freiburg | community_centre |  | [w33910780](https://www.openstreetmap.org/way/33910780) | [Q295741](https://www.wikidata.org/wiki/Q295741) |
 | ⬜ | Polizeipräsidium Freiburg | police |  | [w88855840](https://www.openstreetmap.org/way/88855840) | [Q15638593](https://www.wikidata.org/wiki/Q15638593) |
