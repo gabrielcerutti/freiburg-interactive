@@ -61,9 +61,13 @@ accurate), the setup, what is generated from what, and what to run before sendin
 | 6b | `src/sky.js` | The sky: a dome around the camera, pale blue overhead and haze at the horizon (the fog's colour); all paper in the ink look. An illustration choice. |
 | 6c | `src/search.js` | The address search: an address of today, turned into coordinates by Nominatim only when the form is sent. The viewer flies there, marks it, and says since which plan a building stands on that spot (the same estimate as the timeline); outside the area drawn, how far from the Münster it lies. |
 
-The page (`index.html`, `src/style.css`): the title and the search on the left, the years with their note (what
-changed by then, in a visitor's words; it can be put away) in the middle, a landmark's card on the right, and a «?»
-in the bottom corner that opens how to move, what is shown and the credits.
+The page (`index.html`, `src/style.css`): the title, the search and the list of landmarks on the left, the years
+with their note (what changed by then, in a visitor's words; it can be put away, and starts put away on a screen
+1000 px wide or less) in the middle, a landmark's card on the right, and a «?» in the bottom corner that opens how to
+move, what is shown and the credits. Below 1440 px the years move down beside the buttons, below 1000 px into a row
+of their own above them; the panels end above them. No label sits half under a panel: it is left out, or, if it is
+the selected one, moved out from under it (`src/labels.js`, with the panels' places measured in `src/main.js` only
+when one changes). A panel that scrolls fades out at its foot while there is more below.
 
 Coordinates (`src/geo.js`): metres from the Münster; x east, y up, z south.
 

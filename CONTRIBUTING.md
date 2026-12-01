@@ -238,6 +238,12 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
   hills, look at the Schlossberg. No tree of a wood stands within 4 m of a building's footprint (`CLEAR`), so none
   grows through a wall; a landmark drawn wider than its OSM outline (the Bismarckturm) can still have a crown at
   its foot.
+- **Phones.** The page lays itself out for a phone (the buttons, the years, the list and the card fit a screen 360 px
+  wide), but the viewer itself has not been tried on one. With the map at full size it peaks at about 3.5–4 GB in
+  the desktop test browser, more than a phone's browser gives a page (often 1–2 GB; on an iPhone the page is closed
+  when it asks for too much): expect it to reload or stop there. What would help: fewer tiles and trees and no
+  shadows on a small screen, measured on a real phone. Later, if phones matter: the card as a sheet that slides up
+  from the bottom, half the screen tall, instead of a panel over the whole map.
 - **Memory.** About 2.3 GB in the test browser with 11,000 buildings (`node tools/pace.mjs`, and `--plan 1920` for
   a year; a run varies by about 0.2 GB). Measured on 27 November 2026 by loading the viewer and giving parts of the
   scene back one by one: an empty browser 0.19 GB; the viewer 2.27; without the shadow map 2.07; also without the

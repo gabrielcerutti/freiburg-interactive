@@ -51,6 +51,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #e2e8e2; }
 #card .local { margin: 0; font-style: italic; }
 #card .close { position: absolute; top: 8px; right: 12px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink); }
 #card .body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 20px 16px; }
+/* (where there is more below, the text fades out at the bottom edge — the panel scrolls; gone at the end: src/main.js) */
+#card .body.more, #places.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 46px), transparent); }
 #card .body > p { margin: 0 0 10px; }
 #card .years { font-size: 14px; color: var(--edge); }
 #card details { margin-top: 8px; font-size: 13px; }

@@ -23,8 +23,10 @@ export function createLabels(root, camera, { onPick }) {
      *   overlap, only the one nearer to that point;
      * - with the labels off, none;
      * - always: the place that is selected, the one under the pointer, and the address that was searched for.
+     * None goes half under a panel (`panels`: their rectangles on screen): one that would is left out, or, if it must
+     * show, moved sideways out from under it.
      */
-    update(width, height, { all = true, focus = null, reach = Infinity } = {}) {
+    update(width, height, { all = true, focus = null, reach = Infinity, panels = [] } = {}) {
       const shown = [];
       for (const it of items) {
         v.copy(it.position).project(camera);
@@ -32,8 +34,18 @@ export function createLabels(root, camera, { onPick }) {
         it.el.style.display = there ? '' : 'none';
         if (!there) continue;
         it.x = ((v.x + 1) / 2) * width; it.y = ((1 - v.y) / 2) * height;
-        it.el.style.transform = `translate(${it.x}px, ${it.y}px) translate(-50%, -100%)`;
         it.must = !it.data || it.data.target === 1 || Boolean(it.data.hover);
+        // (the tag's box: its middle at x, its foot — the end of its stalk — at y)
+        const under = (x, y = it.y) => panels.find((p) => x + it.w / 2 > p.left - 6 && x - it.w / 2 < p.right + 6 && y > p.top - 6 && y - it.h < p.bottom + 6);
+        let p = under(it.x);
+        if (p && it.must) { // (out to the side the label is nearer, if there is room there; else down, below the panel)
+          const left = p.left - 8 - it.w / 2, right = p.right + 8 + it.w / 2;
+          const x = Math.abs(it.x - left) < Math.abs(it.x - right) && left > it.w / 2 ? left : right < width - it.w / 2 ? right : left;
+          const y = p.bottom + 8 + it.h;
+          if (!under(x)) { it.x = x; p = null; } else if (y < height && !under(it.x, y)) { it.y = y; p = null; }
+        }
+        it.covered = Boolean(p);
+        it.el.style.transform = `translate(${it.x}px, ${it.y}px) translate(-50%, -100%)`;
         it.far = focus ? Math.hypot(it.position.x - focus.x, it.position.z - focus.z) : 0;
         shown.push(it);
       }
@@ -41,7 +53,7 @@ export function createLabels(root, camera, { onPick }) {
       const kept = [];
       for (const it of shown) {
         const clear = !kept.some((k) => Math.abs(k.x - it.x) < (k.w + it.w) / 2 + 8 && k.y - k.h < it.y + 4 && it.y - it.h < k.y + 4);
-        const on = it.must || (all && it.far <= reach && clear);
+        const on = !it.covered && (it.must || (all && it.far <= reach && clear));
         it.el.classList.toggle('off', !on);
         if (on) kept.push(it);
       }

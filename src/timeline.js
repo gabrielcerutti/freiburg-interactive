@@ -34,7 +34,9 @@ export async function createTimeline(el, ground, base, { onChange = () => {}, ab
   let current = null, asked = 0;
 
   let open = true;
-  try { open = localStorage.getItem('year-note') !== '0'; } catch { /* no storage: open */ }
+  // (open the first time on a wide screen; on a narrow one, where it would cover the map, folded — one click away.
+  // What the visitor chose last is kept)
+  try { const kept = localStorage.getItem('year-note'); open = kept ? kept !== '0' : !matchMedia('(max-width: 1000px)').matches; } catch { /* no storage: open */ }
   const fold = () => {
     el.classList.toggle('open', open); more.setAttribute('aria-expanded', String(open));
     more.textContent = open ? 'hide the note ▴' : 'what changed ▾';

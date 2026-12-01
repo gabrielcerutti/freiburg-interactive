@@ -109,12 +109,23 @@ const outlineCity = (mesh) => {
 const card = document.getElementById('card');
 const placeMeshes = []; let selected = null, flight = null;
 let landmarkList = null; // (the «Landmarks» list: made once the places are built, see below)
+const panelRects = { list: [], stale: true }; // (where the panels are on screen: see measurePanels)
+/** a panel that scrolls fades out at its foot while there is more below (class `more`, src/style.css) */
+function fadeWhenMore(el) {
+  if (!el) return;
+  const check = () => el.classList.toggle('more', el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+  el.addEventListener('scroll', check, { passive: true });
+  el.addEventListener('load', check, true); // (a photo arrived: the text grew)
+  new ResizeObserver(check).observe(el);
+  check();
+}
 function select(entry) {
   for (const p of placeMeshes) p.target = p === entry ? 1 : 0;
   selected = entry;
   landmarkList?.mark(entry);
   if (!entry) { card.hidden = true; return; }
   showCard(card, entry.place);
+  fadeWhenMore(card.querySelector('.body'));
   card.querySelector('.close').onclick = () => select(null);
   const [x, y, z] = entry.labelAt, g = terrain.heightAt(x, z);
   // (far enough to see all of it: a tower is tall, a stadium is wide)
@@ -277,9 +288,24 @@ landmarkList = createLandmarkList(document.getElementById('places'), document.ge
   onOpen: () => { if (!panelsOn) setPanels(true); }, // (the list is one of the panels)
 });
 landmarkList.update('today'); landmarkList.mark(selected);
+fadeWhenMore(document.getElementById('places'));
 // (how tall the years are, note and all: where they sit at the bottom, the left column ends above them — src/style.css)
 const timelineEl = document.getElementById('timeline');
 new ResizeObserver(() => document.documentElement.style.setProperty('--timeline-h', `${Math.ceil(timelineEl.getBoundingClientRect().height)}px`)).observe(timelineEl);
+// (where the panels are on screen, for the labels to keep out from under them: measured again only when one moves,
+// opens or closes — not every frame)
+const PANELS = ['.head', '#search-note', '#places', '#timeline', '#card', '#about', '#about-button', '#year-tag', '.tools'].map((q) => document.querySelector(q)).filter(Boolean);
+function measurePanels() {
+  panelRects.stale = false;
+  panelRects.list = PANELS.filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden') // (shown: offsetParent will not do, they are fixed)
+    .map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
+}
+const stalePanels = () => { panelRects.stale = true; };
+const panelWatch = new ResizeObserver(stalePanels); for (const el of PANELS) panelWatch.observe(el);
+const panelFlags = new MutationObserver(stalePanels); // (a panel shown or hidden; the body's looks: «Panels», the list)
+for (const el of [document.body, ...PANELS]) panelFlags.observe(el, { attributes: true, attributeFilter: ['hidden', 'class'] });
+addEventListener('resize', stalePanels);
+document.body.addEventListener('transitionend', stalePanels); // (the panels fade away: «Panels»)
 // (and how wide the buttons are: where the years share their row, they stop short of them — src/style.css)
 const toolsEl = document.querySelector('.tools');
 new ResizeObserver(() => document.documentElement.style.setProperty('--tools-w', `${Math.ceil(toolsEl.getBoundingClientRect().width)}px`)).observe(toolsEl);
@@ -404,7 +430,7 @@ addEventListener('keydown', (ev) => {
 });
 setLook(false);
 
-window.lab = { busy: () => city.busy(camera.position), tiles: () => city.loaded(), setNames, setPanels, search: (text) => search.search(text), scene, camera, controls, renderer, city: city.stats, setLook, plan: (key) => timeline.then((t) => t?.show(key)), select: (key) => select(placeMeshes.find((p) => p.place.key === key) ?? null) };
+window.lab = { panels: () => panelRects.list, busy: () => city.busy(camera.position), tiles: () => city.loaded(), setNames, setPanels, search: (text) => search.search(text), scene, camera, controls, renderer, city: city.stats, setLook, plan: (key) => timeline.then((t) => t?.show(key)), select: (key) => select(placeMeshes.find((p) => p.place.key === key) ?? null) };
 
 // ---------------------------------------------------------------------------------------------------- the main loop
 function resize() {
@@ -454,5 +480,6 @@ renderer.setAnimationLoop((time) => {
   sky.position.copy(camera.position);
   aimSun();
   renderer.render(scene, camera);
-  labels.update(app.clientWidth, app.clientHeight, { all: namesOn, focus: controls.target, reach: 150 + 0.6 * camera.position.distanceTo(controls.target) });
+  if (panelRects.stale) measurePanels();
+  labels.update(app.clientWidth, app.clientHeight, { all: namesOn, focus: controls.target, reach: 150 + 0.6 * camera.position.distanceTo(controls.target), panels: panelRects.list });
 });
