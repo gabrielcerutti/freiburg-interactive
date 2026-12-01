@@ -153,4 +153,9 @@ export const PHOTOS = {
     { file: 'File:Freiburg Bauten b 496 2.jpg', caption: '«Hildathurm auf dem Lorettoberg», the plate in the book on Freiburg’s buildings of 1898: the stair turret still carries a tall pointed spire, the balcony is already there, and the curved building in front has an open terrace behind its battlements.' },
     { file: 'File:PK1 1667.jpg', caption: 'A postcard of 1906 (so dated on Commons, the photographer unknown): the tower over the vineyards and trees on the Lorettoberg, its stair turret with a pointed spire, houses on the slope below and the city beyond.' },
   ],
+  kornhaus: [
+    { file: 'File:Freiburg Kornhaus 20230106.jpg', caption: 'The front on the Münsterplatz in January 2023: three pointed arches with a café, three cross-mullioned windows under the sign «Kornhaus», and the stepped gable with its windows, trimmed in pink sandstone, the pinnacle on top. On the left the west side: plain white walls over a ground floor of piers, and the roof windows under green copper.' },
+    { file: 'File:Kornhaus Freiburg.jpg', caption: 'From the tower of the Minster in 2015, through its tracery: the front gable and its steps, and along the roof the bands of windows up both slopes under green copper, a metal strip on the ridge and, at the far end, the pinnacle of the back gable.' },
+    { file: 'File:Freiburg Bauten b 438.jpg', caption: '«Kornhaus», the plate in the book on Freiburg’s buildings of 1898: the gable before the war, its plaster flaking, a wide door between two narrower pointed arches; along the side a plain tiled roof with chimneys, and windows over narrow arched openings.' },
+  ],
 };

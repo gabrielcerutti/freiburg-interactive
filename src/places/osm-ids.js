@@ -79,4 +79,6 @@ export const PLACE_OSM = {
   // north face (https://www.openstreetmap.org/way/126094819, building=yes, no name), drawn with it. The low building to
   // the west (way 194516222) stays an ordinary house.
   hildaturm: ['w194516198', 'w126094819'],
+  // "Kornhaus" (https://www.openstreetmap.org/way/32657103, building=yes, roof:shape=gabled), on the Münsterplatz.
+  kornhaus: ['w32657103'],
 };

@@ -1126,5 +1126,43 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:PK1_1667.jpg"
   }
+ ],
+ "kornhaus": [
+  {
+   "src": "photos/kornhaus-1.webp",
+   "width": 1280,
+   "height": 1489,
+   "caption": "The front on the Münsterplatz in January 2023: three pointed arches with a café, three cross-mullioned windows under the sign «Kornhaus», and the stepped gable with its windows, trimmed in pink sandstone, the pinnacle on top. On the left the west side: plain white walls over a ground floor of piers, and the roof windows under green copper.",
+   "author": "FbrG",
+   "date": "2023-01-06 16:18:01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Kornhaus_20230106.jpg"
+  },
+  {
+   "src": "photos/kornhaus-2.webp",
+   "width": 1280,
+   "height": 1831,
+   "caption": "From the tower of the Minster in 2015, through its tracery: the front gable and its steps, and along the roof the bands of windows up both slopes under green copper, a metal strip on the ridge and, at the far end, the pinnacle of the back gable.",
+   "author": "Ice Boy Tell",
+   "date": "2015-09-05 15:20:09",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Kornhaus_Freiburg.jpg"
+  },
+  {
+   "src": "photos/kornhaus-3.webp",
+   "width": 1280,
+   "height": 1651,
+   "caption": "«Kornhaus», the plate in the book on Freiburg’s buildings of 1898: the gable before the war, its plaster flaking, a wide door between two narrower pointed arches; along the side a plain tiled roof with chimneys, and windows over narrow arched openings.",
+   "author": "Various authors",
+   "date": "",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Bauten_b_438.jpg"
+  }
  ]
 }
