@@ -176,6 +176,7 @@ const timeline = createTimeline(document.getElementById('timeline'), ground, imp
     const year = plan?.ahead ? plan.year : plan ? Number(plan.key) || 1944.9 : Number.MAX_VALUE; // (today: after any year, but before the «never» — Infinity — of a place that still stands)
     // (the damage map, "bomben", is of November 1944: 1944.9)
     for (const p of placeMeshes) { p.hidden = year < p.since || year >= p.until; // (not there yet, or gone by then)
+      for (const q of p.periods ?? []) q.hidden = year < q.since || year >= q.until; // (and so each of its pieces of some years)
       if (p.ruin) p.ruined = year >= 1944.9 && year < p.ruinUntil; }
     if (selected?.hidden) select(null);
     document.getElementById('year-tag').textContent = plan?.label ?? 'Today'; // (what the panels, put away, leave in sight)
@@ -218,6 +219,13 @@ for (const place of PLACES) {
     outline(mesh); scene.add(mesh);
     const entry = { place: place.PLACE, mesh, labelAt: [anchor[0], lift + top + 6, anchor[1]], target: 0, since: place.PLACE.since ?? -Infinity, until: place.PLACE.until ?? Infinity, hidden: place.PLACE.until != null, rise: place.PLACE.until != null ? 0 : 1 };
     mesh.userData.entry = entry; placeMeshes.push(entry);
+    // the pieces that stood only in some years (kit.during): inside the place, sharing its lift and its look, each
+    // coming and going with the year as a whole place does (at first: today)
+    entry.periods = kit.periods.map(({ since, until, mesher }) => {
+      const m = new THREE.Mesh(mesher.toGeometry(), mesh.material); m.castShadow = m.receiveShadow = true;
+      outline(m); m.userData.entry = entry; mesh.add(m);
+      const hidden = Number.MAX_VALUE >= until; return { since, until, mesh: m, hidden, rise: hidden ? 0 : 1 };
+    });
     // A place the raid of 27 November 1944 left in ruins (PLACE.war, sourced in its file) has a second shape: the
     // shell of its outline, made like the city's ruins. It takes the place's place from that stop until the year it
     // stood again (`rebuilt`; where no source gives one, only at the stop of November 1944).
@@ -232,7 +240,7 @@ for (const place of PLACES) {
       Object.assign(entry, { ruin, ruinRise: 0, ruined: false, ruinUntil: war.rebuilt ?? 1945 });
     }
     labels.add(place.PLACE.name, entry.labelAt, entry);
-    console.info(place.PLACE.key, kit.mesher.vertices, 'vertices');
+    console.info(place.PLACE.key, kit.mesher.vertices + kit.periods.reduce((n, p) => n + p.mesher.vertices, 0), 'vertices');
   } catch (e) { console.warn(`could not build ${place.PLACE.key}:`, e); }
 }
 // Everything is built: what was only needed for building is let go. Of the buildings, the search still needs
@@ -249,7 +257,7 @@ const pickAt = (ev) => {
   const r = renderer.domElement.getBoundingClientRect();
   mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(mouse, camera);
-  const hit = ray.intersectObjects(placeMeshes.filter((p) => !p.hidden).map((p) => (p.ruined ? p.ruin : p.mesh)), false)[0];
+  const hit = ray.intersectObjects(placeMeshes.filter((p) => !p.hidden).flatMap((p) => (p.ruined ? [p.ruin] : [p.mesh, ...(p.periods ?? []).filter((q) => q.mesh.visible).map((q) => q.mesh)])), false)[0];
   return hit?.object.userData.entry ?? null;
 };
 let down = null;
@@ -394,6 +402,7 @@ renderer.setAnimationLoop((time) => {
     const ease = (v) => Math.max(v * v * (3 - 2 * v), 0.002), towards = (v, want) => v + Math.sign(want - v) * Math.min(Math.abs(want - v), dt / 1.2);
     p.rise = towards(p.rise, p.hidden || p.ruined ? 0 : 1);
     p.mesh.visible = p.rise > 0.002; p.mesh.scale.y = ease(p.rise);
+    for (const q of p.periods ?? []) { q.rise = towards(q.rise, q.hidden ? 0 : 1); q.mesh.visible = q.rise > 0.002; q.mesh.scale.y = ease(q.rise); }
     if (p.ruin) { // (its ruin comes up as the place goes down, and the other way round)
       p.ruinRise = towards(p.ruinRise, p.ruined && !p.hidden ? 1 : 0);
       p.ruin.visible = p.ruinRise > 0.002; p.ruin.scale.y = ease(p.ruinRise); p.ruin.material.userData.highlight.value = h.value;

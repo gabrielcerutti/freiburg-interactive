@@ -13,7 +13,8 @@ this page is what you need to work on it.
 2. **Historically accurate at every year.** The timeline shows the city of each year, so a building appears from the
    year it stood (`since`), disappears from the year it was gone (`until`), and lies in ruins after the raid of
    27 November 1944 if a source says it did (`war`). A place that was rebuilt differently is several places, one per
-   building (see the Hauptbahnhof: three files).
+   building (see the Hauptbahnhof: three files); a part of it that came or went (a tower, a spire) is drawn only in
+   its years (`kit.during`, «Adding or changing a landmark»).
 3. **Positions come from data**, never from memory: OpenStreetMap outlines, coordinates from a second source, or a
    footprint traced from one of the city's georeferenced plans (and the file says which plan and how exact it is).
 4. **What the plans tell is an estimate.** Which ordinary buildings stood in which year, the buildings that are gone
@@ -75,6 +76,13 @@ the details):
 | `until` | the year it was gone; hidden from then on, and today |
 | `war` | what the raid of 27 November 1944 did: `'ruin'`, `'damaged'` or `'spared'`, the year it stood again, the source |
 | `footprint` | for a place that is gone and has no outline in OpenStreetMap: its outline, traced from an old plan |
+
+When only part of a building changed — a tower added later, a spire lost in 1944, a roof rebuilt otherwise — the
+place stays one place, with one label: in `build()`, `kit.during({ since, until })` gives a builder like `kit`
+(`frame`, `osm`) for the pieces that stood only in those years, read as `since` and `until` are for a whole place.
+They come and go with the timeline inside the place (Sankt Martin: no tower before 1893, the spire of 1893 until
+1944, today's tower after). A building rebuilt as a different building is still several places (the Hauptbahnhof).
+`npm run check` counts every period in the budget and takes the tallest for the height.
 
 Budget: a single building under 25,000 vertices, a group under 90,000. Model what a draughtsman would draw from a
 distance — volumes, roofs, towers, rows of openings — not interiors or mouldings.

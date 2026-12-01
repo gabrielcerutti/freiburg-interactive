@@ -22,7 +22,9 @@ Read `CLAUDE.md` and the "Adding a landmark" part of `README.md` first. Models t
    localName, kind, built, `since` if it was completed after 1838, `war` if it stood in 1944 and a source says what
    the raid of 27 November 1944 did to it, coordinates from a non-OSM source, osm, sources, assumptions, card) and
    `build(kit, parts, city)`. Model what is seen from above and from the street at a distance: volumes, roofs,
-   towers, rows of openings. Under 25,000 vertices for a building, 90,000 for a group.
+   towers, rows of openings. Under 25,000 vertices for a building, 90,000 for a group. A piece that stood only in
+   some years (a tower added later, a spire lost in 1944) goes in `kit.during({ since, until })`, so the place is
+   right at every stop of the timeline; a building replaced by a different one is a separate place.
 4. **Register it**: import and LAST entry in `PLACES` (`src/places/index.js`); its OSM outlines in
    `src/places/osm-ids.js`; 2–3 photos in `src/places/photos.js` (public domain or Creative Commons only;
    `node tools/photo-search.mjs "…"` lists candidates). Then `npm run city`, `npm run photos`, and look at each

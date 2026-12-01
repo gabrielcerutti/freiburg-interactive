@@ -1,9 +1,10 @@
 // Checks a hand-made place against what it says about itself (its PLACE, in src/places/<key>.js):
 //   npm run check -- muenster
 // - it builds without errors, in Node, from public/data/city.json;
-// - its size is within budget (25,000 vertices for a building, 90,000 for a group: src/kit.js);
+// - its size is within budget (25,000 vertices for a building, 90,000 for a group: src/kit.js), its pieces of some
+//   years (kit.during) counted with it;
 // - its coordinates (from a source other than OSM) fall within 90 m of the OSM footprint it draws on;
-// - if it lists `checks`: the built height, the longest span of the footprint and the size of one OSM part agree
+// - if it lists `checks`: the built height (the tallest it stands in any year), the longest span of the footprint and the size of one OSM part agree
 //   with the sourced figures (within 1 m, 1 % and 10 %).
 import { readFileSync } from 'node:fs';
 import { toWorld } from '../src/geo.js';
@@ -26,7 +27,8 @@ try { kit = startPlace(); place.build(kit, parts, city); check('builds', true, `
 catch (e) { check('builds', false, e.message); }
 
 if (kit) {
-  const n = kit.mesher.vertices, max = BUDGET[PLACE.kind] ?? BUDGET.building;
+  const meshers = [kit.mesher, ...kit.periods.map((p) => p.mesher)];
+  const n = meshers.reduce((s, m) => s + m.vertices, 0), max = BUDGET[PLACE.kind] ?? BUDGET.building;
   check('budget', n <= max, `${n.toLocaleString('en')} of ${max.toLocaleString('en')} vertices`);
 
   const pts = parts.flatMap((b) => b.rings[0]);
@@ -37,7 +39,7 @@ if (kit) {
     check('location', inside || nearest <= 90, inside ? 'the coordinates fall inside the footprint' : `${nearest.toFixed(1)} m from the footprint`);
   }
   if (PLACE.checks?.height) {
-    const pos = kit.mesher.pos; let top = 0; for (let i = 1; i < pos.length; i += 3) top = Math.max(top, pos[i]);
+    let top = 0; for (const { pos } of meshers) for (let i = 1; i < pos.length; i += 3) top = Math.max(top, pos[i]);
     check('height', Math.abs(top - PLACE.checks.height) <= 1, `built ${top.toFixed(1)} m, source ${PLACE.checks.height} m`);
   }
   if (PLACE.checks?.footprint) {

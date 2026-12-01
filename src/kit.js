@@ -100,14 +100,24 @@ export function frame(mesher, { x: ox, z: oz, angle = 0, kind = KIND.STONE }) {
   };
 }
 
-/** A new place builder: a Mesher plus helpers to add OSM buildings (world coordinates) and to finish the mesh. */
+/**
+ * A new place builder: a Mesher plus helpers to add OSM buildings (world coordinates) and to finish the mesh.
+ * `during({ since, until })` gives a builder like this one for pieces that stood only in those years (a tower added
+ * later, a spire lost in 1944): they come and go with the timeline inside the place, which keeps one label. The years
+ * are read as `since` and `until` are for a whole place (src/main.js); each period is in `periods`.
+ */
 export function startPlace() {
-  const mesher = new Mesher();
-  return {
-    mesher,
-    frame: (o) => frame(mesher, o),
+  const mesher = new Mesher(), periods = [];
+  const builder = (m) => ({
+    frame: (o) => frame(m, o),
     /** draws OSM buildings from city.json as they are (see src/buildings.js for the assumptions); `{ walls: KIND.STONE }`
      *  for stone buildings whose windows should not be painted on */
-    osm(buildings, options) { for (const b of buildings) addBuilding(mesher, b, options); },
+    osm(buildings, options) { for (const b of buildings) addBuilding(m, b, options); },
+  });
+  return {
+    mesher,
+    periods,
+    ...builder(mesher),
+    during({ since = -Infinity, until = Infinity } = {}) { const m = new Mesher(); periods.push({ since, until, mesher: m }); return builder(m); },
   };
 }
