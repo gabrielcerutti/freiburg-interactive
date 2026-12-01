@@ -1240,5 +1240,43 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Freiburg-_Martinskirche_und_Rathaus,_von_der_Kreuzblume_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._049961.jpg"
   }
+ ],
+ "universitaetskirche": [
+  {
+   "src": "photos/universitaetskirche-1.webp",
+   "width": 1280,
+   "height": 1928,
+   "caption": "The front on Bertoldstraße in August 2009: red and buff sandstone and yellow plaster, four great pilasters below, the door with an oval window over it and the tall window above; in the side niches the Jesuit saints Aloysius Gonzaga and Stanislaus Kostka; above the cornice the gable storey with its curved sides, two urns and a pediment.",
+   "author": "user:Joergens.mi",
+   "date": "2009-08-22",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Jesuitenkirche_(Freiburg).jpg"
+  },
+  {
+   "src": "photos/universitaetskirche-2.webp",
+   "width": 1280,
+   "height": 2355,
+   "caption": "The tower behind the choir in October 2014: the plastered stone shaft with sandstone corners, and on it the eight-sided timber belfry of 1725–27, clad in green copper with tall louvred openings, under its onion dome and cross.",
+   "author": "joergens.mi",
+   "date": "2014-10-11 12:56:41",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4tskirche_(Freiburg)_26674.jpg"
+  },
+  {
+   "src": "photos/universitaetskirche-3.webp",
+   "width": 1280,
+   "height": 1530,
+   "caption": "Bertoldstraße from the west, about 1860, in a photograph by Gottlieb Theodor Hase: on the left the front of the church with its gable storey, the street then narrow, and the Minster’s spire at the end.",
+   "author": "Unknown author",
+   "date": "1860",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Bertoldstra%C3%9Fe_mit_Universit%C3%A4tskirche_von_Westen_-_Gottlieb_Theodor_Hase_-_Augustiner_M_Freiburg.png"
+  }
  ]
 }

@@ -27,8 +27,8 @@ a building, not in OpenStreetMap). One line each: what, where, who asked.
   Dreisamstadion (`dreisamstadion`). OpenStreetMap's entry with the Wikidata item is the stadium's area, not a
   building; the models stand on the outlines of the stands.
 - The Hildaturm (`hildaturm`) includes the curved building against it (OSM way 126094819), which the list does not name.
-- The Kornhaus (`kornhaus`), the Lorettokapelle (`lorettokapelle`) and Sankt Martin (`sankt-martin`) are made; they
-  show as made here once `npm run city` has run with them (1 December 2026, made on the second machine, which leaves regenerating the city to the
+- The Kornhaus (`kornhaus`), the Lorettokapelle (`lorettokapelle`), Sankt Martin (`sankt-martin`) and the
+  Universitätskirche (`universitaetskirche`) are made; they show as made here once `npm run city` has run with them (1 December 2026, made on the second machine, which leaves regenerating the city to the
   first).
 <!-- by hand: to here -->
 

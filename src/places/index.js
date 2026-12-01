@@ -45,4 +45,5 @@ import * as hildaturm from './hildaturm.js';
 import * as kornhaus from './kornhaus.js';
 import * as lorettokapelle from './lorettokapelle.js';
 import * as sanktMartin from './sankt-martin.js';
-export const PLACES = [muenster, martinstor, schwabentor, kaufhaus, altesRathaus, neuesRathaus, schlossbergturm, colombischloessle, universitaetsbibliothek, kollegiengebaeude1, theater, kollegiengebaeude2, alteUniversitaet, kollegiengebaeude3, brauereiGanter, kastaniengarten, alterHauptbahnhof, hauptbahnhof1949, hauptbahnhof, johanneskirche, wasserschloessle, alterWiehrebahnhof, christuskirche, bismarckturm, breisacherTor, seeparkturm, europaParkStadion, dreisamstadion, gaskugel, hildaturm, kornhaus, lorettokapelle, sanktMartin];
+import * as universitaetskirche from './universitaetskirche.js';
+export const PLACES = [muenster, martinstor, schwabentor, kaufhaus, altesRathaus, neuesRathaus, schlossbergturm, colombischloessle, universitaetsbibliothek, kollegiengebaeude1, theater, kollegiengebaeude2, alteUniversitaet, kollegiengebaeude3, brauereiGanter, kastaniengarten, alterHauptbahnhof, hauptbahnhof1949, hauptbahnhof, johanneskirche, wasserschloessle, alterWiehrebahnhof, christuskirche, bismarckturm, breisacherTor, seeparkturm, europaParkStadion, dreisamstadion, gaskugel, hildaturm, kornhaus, lorettokapelle, sanktMartin, universitaetskirche];

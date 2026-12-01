@@ -87,4 +87,7 @@ export const PLACE_OSM = {
   // choir, the tower, the two aisles, the stair turret, nine buttresses and the two low buildings against the choir.
   'sankt-martin': ['w550988481', 'w251679089', 'w1534650827', 'w1534650828', 'w551122512', 'w551104990', 'w551175512',
     'w951576330', 'w951576331', 'w951576332', 'w951576333', 'w951576334', 'w951576335', 'w951576336', 'w951576337', 'w951576338'],
+  // "Universitätskirche" (https://www.openstreetmap.org/way/106950622, building=church): its building:parts — the nave,
+  // the choir and its rounded end, and the tower's two parts (its stone shaft and its onion).
+  universitaetskirche: ['w550739050', 'w550739049', 'w550739048', 'w550742107', 'w550742108'],
 };

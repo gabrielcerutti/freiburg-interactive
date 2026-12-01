@@ -168,4 +168,9 @@ export const PHOTOS = {
     { file: 'File:Freiburg Bauten b 345.jpg', caption: '«St. Martins-Kirche», the plate in the book on Freiburg’s buildings of 1898: the church from the south-west a few years after its tower was built — the tower with its twin belfry openings, its four gables and the tall eight-sided spire broken by a lantern, all lost in 1944.' },
     { file: 'File:Freiburg- Martinskirche und Rathaus, von der Kreuzblume - LABW - Staatsarchiv Freiburg W 134 Nr. 049961.jpg', caption: 'From the top of the Minster’s spire on 10 August 1963: the rebuilt church with its long roof and its choir, the tower with the flat pyramid roof it had from the rebuilding until 1975, and beyond it the Rathausplatz and the town halls. Photograph by Willy Pragher.' },
   ],
+  universitaetskirche: [
+    { file: 'File:Jesuitenkirche (Freiburg).jpg', caption: 'The front on Bertoldstraße in August 2009: red and buff sandstone and yellow plaster, four great pilasters below, the door with an oval window over it and the tall window above; in the side niches the Jesuit saints Aloysius Gonzaga and Stanislaus Kostka; above the cornice the gable storey with its curved sides, two urns and a pediment.' },
+    { file: 'File:Universitätskirche (Freiburg) 26674.jpg', caption: 'The tower behind the choir in October 2014: the plastered stone shaft with sandstone corners, and on it the eight-sided timber belfry of 1725–27, clad in green copper with tall louvred openings, under its onion dome and cross.' },
+    { file: 'File:Bertoldstraße mit Universitätskirche von Westen - Gottlieb Theodor Hase - Augustiner M Freiburg.png', caption: 'Bertoldstraße from the west, about 1860, in a photograph by Gottlieb Theodor Hase: on the left the front of the church with its gable storey, the street then narrow, and the Minster’s spire at the end.' },
+  ],
 };
