@@ -10,7 +10,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #e2e8e2; }
 #app { position: fixed; inset: 0; }
 #app canvas { display: block; }
 
-.head, #card, .label, #status, #search-note, #about, #about-button, #timeline {
+.head, #card, .label, #status, #search-note, #about, #about-button, #timeline, #year-tag {
   background: var(--paper);
   border: 1px solid var(--edge);
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--edge), 0 6px 18px rgb(0 0 0 / 0.18);
@@ -120,7 +120,19 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #e2e8e2; }
 }
 .tools button:hover { background: #fffaf0; }
 .tools button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-body.ink .head, body.ink #card, body.ink #timeline, body.ink .label:not(.found), body.ink #search-note, body.ink #about, body.ink #about-button, body.ink .tools button:not([aria-pressed='true']) { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--edge); }
+/* «Panels» off: the title, the search, the years and the «?» fade away, for a clear view (a landmark's card still opens) */
+.left, #timeline, #about-button { transition: opacity 0.25s, visibility 0.25s; }
+body.clean .left, body.clean #timeline, body.clean #about-button, body.clean #about { opacity: 0; visibility: hidden; }
+/* …and in their place, the year shown: a small tag where the title was */
+#year-tag { position: fixed; top: 18px; left: 18px; padding: 6px 14px; font: inherit; font-size: 17px; color: var(--ink); /* (no small caps: they shrink the figures) */ cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+#year-tag:hover { background: #fffaf0; }
+body.clean #year-tag { opacity: 1; visibility: visible; }
+.tools button[hidden] { display: none; }
+.tools button { white-space: nowrap; }
+/* (on a phone: four buttons between the «?» and the edge) */
+@media (max-width: 700px) { .tools { gap: 8px; } .tools button { font-size: 15px; padding: 7px 10px; } }
+@media (max-width: 400px) { .tools { right: 12px; gap: 7px; } .tools button { font-size: 14px; padding: 7px 7px; } }
+body.ink .head, body.ink #card, body.ink #timeline, body.ink #year-tag, body.ink .label:not(.found), body.ink #search-note, body.ink #about, body.ink #about-button, body.ink .tools button:not([aria-pressed='true']) { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--edge); }
 
 /* the photos on a card: each one whole, with its caption under it */
 #card .photo { margin: 4px 0 14px; }

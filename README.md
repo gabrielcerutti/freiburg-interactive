@@ -24,6 +24,10 @@ each house was left is assumed). **Today** brings everything back.
 **C** (or the button) switches between colour and ink; **Esc** closes the card.
 **L** (or the «Names» button) shows or hides the landmarks' names. Shown, only those of the part of the city in view
 appear, and of two that would overlap, the nearer one; hidden, a landmark shows its name under the pointer.
+**H** (or the «Panels» button) puts away the title, the search, the years and the «?» for a clear view of the city;
+a landmark's card still opens, and a small tag in the corner says which year is shown (a click on it brings the
+panels back). It is not remembered: a reload brings the panels back. **F** (or «Full screen») fills the whole
+screen, without the browser's bars; **Esc** leaves it. Where the browser cannot (the iPhone), the button is not shown.
 
 Inspired by [«Buenos Aires, de 1867 a 1950»](https://github.com/mormonnegro/baires-interactivo) by @mormonnegro
 (<https://baires.mormon.garden>). The code here is new, written from scratch in English, but the ideas are theirs:

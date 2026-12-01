@@ -178,6 +178,7 @@ const timeline = createTimeline(document.getElementById('timeline'), ground, imp
     for (const p of placeMeshes) { p.hidden = year < p.since || year >= p.until; // (not there yet, or gone by then)
       if (p.ruin) p.ruined = year >= 1944.9 && year < p.ruinUntil; }
     if (selected?.hidden) select(null);
+    document.getElementById('year-tag').textContent = plan?.label ?? 'Today'; // (what the panels, put away, leave in sight)
   },
   about: yearNote,
   ahead: future ? [AHEAD] : [],
@@ -327,15 +328,41 @@ try { namesOn = localStorage.getItem('names') !== '0'; } catch { /* no storage: 
 function setNames(on) { namesOn = on; namesButton.setAttribute('aria-pressed', String(on)); try { localStorage.setItem('names', on ? '1' : '0'); } catch { /* never mind */ } }
 namesButton.addEventListener('click', () => setNames(!namesOn));
 setNames(namesOn);
+// the panels (the title and the search, the years, the «?»): shown, or put away for a clear view. Not remembered:
+// whoever comes back finds the years where they were
+const panelsButton = document.getElementById('panels');
+let panelsOn = true;
+function setPanels(on) {
+  panelsOn = on;
+  panelsButton.setAttribute('aria-pressed', String(on));
+  document.body.classList.toggle('clean', !on);
+  if (on) return;
+  showAbout(false);
+  if (document.activeElement?.closest('.left, #timeline')) document.activeElement.blur(); // (no typing into a hidden search)
+}
+panelsButton.addEventListener('click', () => setPanels(!panelsOn));
+document.getElementById('year-tag').addEventListener('click', () => setPanels(true));
+// the whole screen, without the browser's bars (where the browser allows it: not on the iPhone, so no button there)
+const fullButton = document.getElementById('fullscreen');
+const fullscreen = () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen().catch(() => {}); // (refused, say in a frame: nothing happens)
+};
+fullButton.hidden = !document.fullscreenEnabled;
+fullButton.addEventListener('click', fullscreen);
+document.addEventListener('fullscreenchange', () => fullButton.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement))));
 addEventListener('keydown', (ev) => {
   if (ev.target instanceof HTMLInputElement) return;
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return; // (the browser's own shortcuts: Ctrl+L, Ctrl+F…)
   if (ev.key === 'c' || ev.key === 'C') setLook(!inkTarget);
   if (ev.key === 'l' || ev.key === 'L') setNames(!namesOn);
+  if (ev.key === 'h' || ev.key === 'H') setPanels(!panelsOn);
+  if ((ev.key === 'f' || ev.key === 'F') && document.fullscreenEnabled) fullscreen();
   if (ev.key === 'Escape') { select(null); showAbout(false); }
 });
 setLook(false);
 
-window.lab = { busy: () => city.busy(camera.position), tiles: () => city.loaded(), setNames, search: (text) => search.search(text), scene, camera, controls, renderer, city: city.stats, setLook, plan: (key) => timeline.then((t) => t?.show(key)), select: (key) => select(placeMeshes.find((p) => p.place.key === key) ?? null) };
+window.lab = { busy: () => city.busy(camera.position), tiles: () => city.loaded(), setNames, setPanels, search: (text) => search.search(text), scene, camera, controls, renderer, city: city.stats, setLook, plan: (key) => timeline.then((t) => t?.show(key)), select: (key) => select(placeMeshes.find((p) => p.place.key === key) ?? null) };
 
 // ---------------------------------------------------------------------------------------------------- the main loop
 function resize() {
