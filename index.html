@@ -24,6 +24,8 @@
       </form>
       </div>
       <div id="search-note" aria-live="polite" hidden></div>
+      <!-- the landmarks, by district: a click flies to one (and to a year it stood in, if it does not stand in this one) -->
+      <nav id="places" aria-label="The landmarks, by district" hidden></nav>
     </div>
 
     <p id="status">Loading…</p>
@@ -35,6 +37,7 @@
     <button id="year-tag" type="button" title="The year shown. Click (or H) to bring back the title, the search and the years">Today</button>
 
     <nav class="tools">
+      <button id="places-button" title="The landmarks, by district: pick one to fly to it (K)" aria-pressed="false" aria-controls="places">Landmarks</button>
       <button id="panels" title="Show or hide the title, the search, the years and the «?», for a clear view of the city (H)" aria-pressed="true">Panels</button>
       <button id="names" title="Show or hide the names of the landmarks (L). Hidden, a landmark shows its name under the pointer" aria-pressed="true">Names</button>
       <button id="look" title="Switch between colour and ink (C)" aria-pressed="false">Ink</button>
@@ -45,7 +48,7 @@
     <button id="about-button" title="How to move, what you are looking at, and credits" aria-label="About this map" aria-expanded="false" aria-controls="about">?</button>
     <aside id="about" hidden>
       <h2>How to move</h2>
-      <p>Drag to move, scroll to zoom, right-drag (or two fingers) to turn. Click a label, or a building that lights up, for its story and photos. <b>C</b> switches between colour and ink, <b>L</b> shows or hides the names of the landmarks; with the names hidden, pointing at a landmark shows its name. <b>H</b> (or «Panels») puts away the title, the search and the years for a clear view, and brings them back; <b>F</b> fills the whole screen.</p>
+      <p>Drag to move, scroll to zoom, right-drag (or two fingers) to turn. Click a label, or a building that lights up, for its story and photos. <b>C</b> switches between colour and ink, <b>L</b> shows or hides the names of the landmarks; with the names hidden, pointing at a landmark shows its name. <b>H</b> (or «Panels») puts away the title, the search and the years for a clear view, and brings them back; <b>F</b> fills the whole screen. <b>K</b> (or «Landmarks») lists the landmarks by district: pick one to fly to it.</p>
       <h2>What you are looking at</h2>
       <p>«Today» is the city as OpenStreetMap maps it. Each year lays an old plan of the city on the ground and shows the buildings that stood then. Which ones stood is read off those plans: an estimate, not recorded dates. The buildings that are gone and the ruins of November 1944 are drawn where the plans show them; their shapes are assumed.</p>
       <h2>Credits</h2>

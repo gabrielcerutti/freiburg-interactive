@@ -59,7 +59,8 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
   regenerated data with the refresh, so the other machine gets the same city by pulling (and refreshes its own
   `sources/osm/` before it next regenerates).
 - `LANDMARKS.md` is the list of landmarks still to make, by district (`node tools/landmark-candidates.mjs` rewrites it;
-  what is between its «by hand» marks is kept). The owner's order of work: grow the map first, landmarks little by little.
+  what is between its «by hand» marks is kept; it also writes `public/data/districts.json`, the district each landmark
+  is listed under in the viewer's «Landmarks» list — run it after adding one, or it is listed under «Elsewhere»). The owner's order of work: grow the map first, landmarks little by little.
 - To add a landmark, use the skill `add-landmark` (`.claude/skills/add-landmark/SKILL.md`).
 
 ## Next steps (as of 27 November 2026)

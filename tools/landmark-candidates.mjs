@@ -116,3 +116,17 @@ ${kept}
 ${body}
 `);
 console.log(`LANDMARKS.md: ${total} places in ${order.length} districts, ${made} made`);
+
+// The district of each hand-made place, for the viewer's list of landmarks (src/main.js): read from the same OSM
+// boundaries at the place's own coordinates (PLACE.coordinates, from a source that is not OSM).
+// public/data/districts.json: { key: name }, the name as the headings of LANDMARKS.md give it.
+const { PLACES } = await import('../src/places/index.js');
+const where = {};
+for (const { PLACE: p } of PLACES) {
+  if (!p.coordinates) { console.warn(`${p.key}: no coordinates, no district`); continue; }
+  const [lat, lon] = p.coordinates, district = at(lon, lat, 9), quarter = at(lon, lat, 10);
+  if (!district && !quarter) { console.warn(`${p.key}: in no district`); continue; }
+  where[p.key] = district && quarter && quarter !== district ? `${district} — ${quarter}` : district ?? quarter;
+}
+writeFileSync('public/data/districts.json', JSON.stringify(where, null, 1) + '\n');
+console.log(`public/data/districts.json: ${Object.keys(where).length} places`);

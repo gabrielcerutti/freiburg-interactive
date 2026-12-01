@@ -27,7 +27,10 @@ appear, and of two that would overlap, the nearer one; hidden, a landmark shows 
 **H** (or the «Panels» button) puts away the title, the search, the years and the «?» for a clear view of the city;
 a landmark's card still opens, and a small tag in the corner says which year is shown (a click on it brings the
 panels back). It is not remembered: a reload brings the panels back. **F** (or «Full screen») fills the whole
-screen, without the browser's bars; **Esc** leaves it. Where the browser cannot (the iPhone), the button is not shown.
+screen, without the browser's bars; **Esc** leaves it. Where the browser cannot (the iPhone), the button is not shown,
+nor on a phone's narrow screen (F still works). **K** (or «Landmarks») opens the list of landmarks on the left, by
+district: a click flies to one and opens its card; one that does not stand in the year shown is dimmed, and a click on
+it moves the timeline to a year it stood in.
 
 Inspired by [«Buenos Aires, de 1867 a 1950»](https://github.com/mormonnegro/baires-interactivo) by @mormonnegro
 (<https://baires.mormon.garden>). The code here is new, written from scratch in English, but the ideas are theirs:

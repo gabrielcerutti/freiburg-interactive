@@ -19,6 +19,7 @@ import { LOOK, STOP, INK, lookMaterial, riseDepthMaterial, riseLines, setLightFu
 import { loadTerrain } from './terrain.js';
 import { buildSky, SKY } from './sky.js';
 import { createSearch } from './search.js';
+import { createLandmarkList } from './landmarks.js';
 
 const app = document.getElementById('app'), status = document.getElementById('status');
 
@@ -107,9 +108,11 @@ const outlineCity = (mesh) => {
 // ----------------------------------------------------------------------------------------------- the card and labels
 const card = document.getElementById('card');
 const placeMeshes = []; let selected = null, flight = null;
+let landmarkList = null; // (the «Landmarks» list: made once the places are built, see below)
 function select(entry) {
   for (const p of placeMeshes) p.target = p === entry ? 1 : 0;
   selected = entry;
+  landmarkList?.mark(entry);
   if (!entry) { card.hidden = true; return; }
   showCard(card, entry.place);
   card.querySelector('.close').onclick = () => select(null);
@@ -180,6 +183,7 @@ const timeline = createTimeline(document.getElementById('timeline'), ground, imp
       if (p.ruin) p.ruined = year >= 1944.9 && year < p.ruinUntil; }
     if (selected?.hidden) select(null);
     document.getElementById('year-tag').textContent = plan?.label ?? 'Today'; // (what the panels, put away, leave in sight)
+    landmarkList?.update(plan?.label ?? 'today');
   },
   about: yearNote,
   ahead: future ? [AHEAD] : [],
@@ -250,6 +254,35 @@ data.buildings = data.buildings.map((b) => ({ id: b.id, group: b.group, place: b
 data.trees = null; if (ages) ages.lost = null;
 await city.ready(camera.position); // (nothing is shown before every tile in sight is there)
 status.hidden = true;
+
+// ------------------------------------------------------------------------------------- the list of landmarks
+// Every place built, by district (public/data/districts.json: tools/landmark-candidates.mjs). A place that does not
+// stand in the year shown takes the timeline to a year it did: today if it stands today, otherwise the latest stop it
+// stands at whole (not in ruins), otherwise the latest at all.
+const districts = await fetch(`${import.meta.env.BASE_URL}data/districts.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+async function goToPlace(entry) {
+  const t = await timeline;
+  if (entry.hidden && t) {
+    const stops = [...t.plans.map((p) => ({ key: p.key, year: Number(p.key) || 1944.9 })), ...(future ? [{ key: AHEAD.key, year: AHEAD.year }] : [])];
+    const stands = (y) => y >= entry.since && y < entry.until, whole = (y) => !(entry.ruin && y >= 1944.9 && y < entry.ruinUntil);
+    const ok = stops.filter((s) => stands(s.year)).sort((a, b) => b.year - a.year);
+    const stop = stands(Number.MAX_VALUE) ? { key: '' } : ok.find((s) => whole(s.year)) ?? ok[0];
+    if (stop) t.show(stop.key); // (the places rise and sink as it changes: src/main.js, onChange)
+  }
+  select(entry);
+  if (matchMedia('(max-width: 700px)').matches) landmarkList.open(false); // (on a phone the list covers the map)
+}
+landmarkList = createLandmarkList(document.getElementById('places'), document.getElementById('places-button'), placeMeshes, districts, {
+  onPick: goToPlace,
+  onOpen: () => { if (!panelsOn) setPanels(true); }, // (the list is one of the panels)
+});
+landmarkList.update('today'); landmarkList.mark(selected);
+// (how tall the years are, note and all: where they sit at the bottom, the left column ends above them — src/style.css)
+const timelineEl = document.getElementById('timeline');
+new ResizeObserver(() => document.documentElement.style.setProperty('--timeline-h', `${Math.ceil(timelineEl.getBoundingClientRect().height)}px`)).observe(timelineEl);
+// (and how wide the buttons are: where the years share their row, they stop short of them — src/style.css)
+const toolsEl = document.querySelector('.tools');
+new ResizeObserver(() => document.documentElement.style.setProperty('--tools-w', `${Math.ceil(toolsEl.getBoundingClientRect().width)}px`)).observe(toolsEl);
 
 // --------------------------------------------------------------------------------------- clicking on a landmark
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
@@ -365,6 +398,7 @@ addEventListener('keydown', (ev) => {
   if (ev.key === 'c' || ev.key === 'C') setLook(!inkTarget);
   if (ev.key === 'l' || ev.key === 'L') setNames(!namesOn);
   if (ev.key === 'h' || ev.key === 'H') setPanels(!panelsOn);
+  if (ev.key === 'k' || ev.key === 'K') landmarkList.toggle();
   if ((ev.key === 'f' || ev.key === 'F') && document.fullscreenEnabled) fullscreen();
   if (ev.key === 'Escape') { select(null); showAbout(false); }
 });

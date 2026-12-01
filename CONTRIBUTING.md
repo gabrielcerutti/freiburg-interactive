@@ -56,6 +56,7 @@ Do not edit `public/data/` or `public/plan/` by hand.
 | `public/data/ages.json` | `npm run ages` | `city.json`, the plans, and the places' `since` / `until` / `footprint` |
 | `public/tiles/` (**not in git**: about 160 MB) | `npm run tiles` — or nothing: `vite.config.mjs` runs it whenever the viewer is served or built (the tools' own servers too) and it only works when its sources changed | `city.json`, `ages.json`, the terrain, and the code that shapes a building (`src/city.js`, `src/buildings.js`) |
 | `public/photos/` | `npm run photos` | `src/places/photos.js` and Wikimedia Commons |
+| `public/data/districts.json` (the district of each landmark, for the «Landmarks» list) and `LANDMARKS.md` | `node tools/landmark-candidates.mjs` | OpenStreetMap's district boundaries (`sources/osm/candidates-*.json`) at each place's `coordinates` |
 
 After `npm run city`, run `npm run ages`. After either, run the checks below and look at what changed.
 
@@ -89,7 +90,9 @@ distance — volumes, roofs, towers, rows of openings — not interiors or mould
 
 Which landmark to make next: [`LANDMARKS.md`](LANDMARKS.md) lists the candidates district by district — what is made,
 what is on the map and waiting, what waits for the map to reach it. `node tools/landmark-candidates.mjs` writes it
-from OpenStreetMap (run it again after making one or moving the map's edge); add by hand, between its two marks,
+from OpenStreetMap (run it again after making one or moving the map's edge: it also writes the district each landmark
+is listed under in the viewer, `public/data/districts.json`; a new landmark not run through it is listed under
+«Elsewhere»); add by hand, between its two marks,
 the places people ask for that it cannot know. The map grows first; landmarks follow little by little.
 
 ## Keeping the map data fresh, and growing the map

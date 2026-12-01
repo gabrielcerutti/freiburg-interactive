@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 18 of them made.
+districts, 20 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -25,11 +25,11 @@ a building, not in OpenStreetMap). One line each: what, where, who asked.
 
 - **Made, though the list below still shows them open**: the Europa-Park Stadion (`europa-park-stadion`) and the
   Dreisamstadion (`dreisamstadion`). OpenStreetMap's entry with the Wikidata item is the stadium's area, not a
-  building; the models stand on the outlines of the stands.
+  building; the models stand on the outlines of the stands. So are Sankt Martin (`sankt-martin`) and the
+  Universitätskirche (`universitaetskirche`): the list has each church's outline, the models stand on its parts.
 - The Hildaturm (`hildaturm`) includes the curved building against it (OSM way 126094819), which the list does not name.
-- The Kornhaus (`kornhaus`), the Lorettokapelle (`lorettokapelle`), Sankt Martin (`sankt-martin`) and the
-  Universitätskirche (`universitaetskirche`) are made; they show as made here once `npm run city` has run with them (1 December 2026, made on the second machine, which leaves regenerating the city to the
-  first).
+- The Kornhaus, the Lorettokapelle, Sankt Martin and the Universitätskirche were made on the second machine
+  (1 December 2026): they appear in the viewer once `npm run city` has run with them.
 <!-- by hand: to here -->
 
 ## By district
@@ -63,7 +63,7 @@ On the map.
 | ✅ | Kollegiengebäude II (`kollegiengebaeude-2`) | university | 1961 | [w273332423](https://www.openstreetmap.org/way/273332423) | [Q119444544](https://www.wikidata.org/wiki/Q119444544) |
 | ⬜ | Konviktskirche | church |  | [w100669477](https://www.openstreetmap.org/way/100669477) | [Q107509263](https://www.wikidata.org/wiki/Q107509263) |
 | ⬜ | Konzerthaus Freiburg | theatre | 1996 | [w17062362](https://www.openstreetmap.org/way/17062362) | [Q1783684](https://www.wikidata.org/wiki/Q1783684) |
-| ⬜ | Kornhaus | building |  | [w32657103](https://www.openstreetmap.org/way/32657103) | [Q1784546](https://www.wikidata.org/wiki/Q1784546) |
+| ✅ | Kornhaus (`kornhaus`) | building |  | [w32657103](https://www.openstreetmap.org/way/32657103) | [Q1784546](https://www.wikidata.org/wiki/Q1784546) |
 | ⬜ | Kronenbrücke | bridge |  | [r7398280](https://www.openstreetmap.org/relation/7398280) | [Q19288376](https://www.wikidata.org/wiki/Q19288376) |
 | ⬜ | Kunstverein Freiburg | apartments |  | [w98941977](https://www.openstreetmap.org/way/98941977) | [Q1792667](https://www.wikidata.org/wiki/Q1792667) |
 | ⬜ | Landgericht Freiburg | courthouse |  | [w100323605](https://www.openstreetmap.org/way/100323605) | [Q1444000](https://www.wikidata.org/wiki/Q1444000) |
@@ -304,7 +304,7 @@ On the map.
 | ✅ | Hildaturm (`hildaturm`) | tower | 1886 | [w194516198](https://www.openstreetmap.org/way/194516198) | [Q67772790](https://www.wikidata.org/wiki/Q67772790) |
 | ⬜ | informationszentrum 3.welt | office |  | [w101223072](https://www.openstreetmap.org/way/101223072) | [Q28737856](https://www.wikidata.org/wiki/Q28737856) |
 | ✅ | Johanneskirche (`johanneskirche`) | church |  | [w643437367](https://www.openstreetmap.org/way/643437367) | [Q2319056](https://www.wikidata.org/wiki/Q2319056) |
-| ⬜ | Lorettokapelle | church |  | [w126094789](https://www.openstreetmap.org/way/126094789) | [Q1870292](https://www.wikidata.org/wiki/Q1870292) |
+| ✅ | Lorettokapelle (`lorettokapelle`) | church |  | [w126094789](https://www.openstreetmap.org/way/126094789) | [Q1870292](https://www.wikidata.org/wiki/Q1870292) |
 | ⬜ | Maria-Hilf | church |  | [w92419522](https://www.openstreetmap.org/way/92419522) | [Q19546230](https://www.wikidata.org/wiki/Q19546230) |
 | ⬜ | Maria-Schutz | church |  | [w766734867](https://www.openstreetmap.org/way/766734867) | [Q92768857](https://www.wikidata.org/wiki/Q92768857) |
 | ⬜ | Max-Planck-Institut zur Erforschung von Kriminalität, Sicherheit und Recht | research_institute |  | [r2806671](https://www.openstreetmap.org/relation/2806671) | [Q832780](https://www.wikidata.org/wiki/Q832780) |
