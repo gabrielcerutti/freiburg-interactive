@@ -39,4 +39,5 @@ import * as seeparkturm from './seeparkturm.js';
 import * as europaParkStadion from './europa-park-stadion.js';
 import * as dreisamstadion from './dreisamstadion.js';
 import * as gaskugel from './gaskugel.js';
-export const PLACES = [muenster, martinstor, schwabentor, kaufhaus, altesRathaus, neuesRathaus, schlossbergturm, colombischloessle, universitaetsbibliothek, kollegiengebaeude1, theater, kollegiengebaeude2, alteUniversitaet, kollegiengebaeude3, brauereiGanter, kastaniengarten, alterHauptbahnhof, hauptbahnhof1949, hauptbahnhof, johanneskirche, wasserschloessle, alterWiehrebahnhof, christuskirche, bismarckturm, breisacherTor, seeparkturm, europaParkStadion, dreisamstadion, gaskugel];
+import * as hildaturm from './hildaturm.js';
+export const PLACES = [muenster, martinstor, schwabentor, kaufhaus, altesRathaus, neuesRathaus, schlossbergturm, colombischloessle, universitaetsbibliothek, kollegiengebaeude1, theater, kollegiengebaeude2, alteUniversitaet, kollegiengebaeude3, brauereiGanter, kastaniengarten, alterHauptbahnhof, hauptbahnhof1949, hauptbahnhof, johanneskirche, wasserschloessle, alterWiehrebahnhof, christuskirche, bismarckturm, breisacherTor, seeparkturm, europaParkStadion, dreisamstadion, gaskugel, hildaturm];

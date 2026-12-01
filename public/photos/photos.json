@@ -1088,5 +1088,43 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Freiburg-_Gaskugel,_Vordergrund_alte_Eisenbahnbr%C3%BCcke_mit_Fuhrwerk_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._095976.jpg"
   }
+ ],
+ "hildaturm": [
+  {
+   "src": "photos/hildaturm-1.webp",
+   "width": 1280,
+   "height": 1865,
+   "caption": "From the north in June 2009: in front the curved building, with a door, windows with brown shutters and battlements, and a glazed veranda on its roof; behind it the tower of red sandstone, a wooden balcony on its east side, a triple window under a frieze of small arches, battlements with pinnacles at the corners, and on the right the stair turret’s lantern.",
+   "author": "user:Joergens.mi",
+   "date": "2009-06-06",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Hildaturm_(Freiburg).jpg"
+  },
+  {
+   "src": "photos/hildaturm-2.webp",
+   "width": 960,
+   "height": 1513,
+   "caption": "«Hildathurm auf dem Lorettoberg», the plate in the book on Freiburg’s buildings of 1898: the stair turret still carries a tall pointed spire, the balcony is already there, and the curved building in front has an open terrace behind its battlements.",
+   "author": "Various authors",
+   "date": "",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Bauten_b_496_2.jpg"
+  },
+  {
+   "src": "photos/hildaturm-3.webp",
+   "width": 1280,
+   "height": 892,
+   "caption": "A postcard of 1906 (so dated on Commons, the photographer unknown): the tower over the vineyards and trees on the Lorettoberg, its stair turret with a pointed spire, houses on the slope below and the city beyond.",
+   "author": "joergens.mi",
+   "date": "2017-06-16",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:PK1_1667.jpg"
+  }
  ]
 }

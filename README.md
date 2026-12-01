@@ -6,7 +6,7 @@ Bächle, the tram and OSM's trees on the ground, and landmarks modelled by hand:
 Schwabentor and the Breisacher Tor, the Historisches Kaufhaus, the two town halls, the Colombischlössle, the Theater, the university's
 Alte Universität, its Kollegiengebäude I, II and III and its library, the Ganter brewery, the Hauptbahnhof (its three buildings, each at its
 years), on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
-the Alter Wiehrebahnhof and the Wasserschlössle, and further out the Seeparkturm, the Gaskugel, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
+the Alter Wiehrebahnhof, the Wasserschlössle and the Hildaturm, and further out the Seeparkturm, the Gaskugel, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
 
     npm install
     npm run dev          # http://localhost:5173

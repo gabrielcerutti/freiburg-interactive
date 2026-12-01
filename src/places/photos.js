@@ -148,4 +148,9 @@ export const PHOTOS = {
     { file: 'File:Gaskugel Freiburg-Betzenhausen, Ansicht von Südost 2.jpg', caption: 'From the south-east the same day, over the trees and a tennis court: the letters SO and O — «Ost», east — the seams of the steel plates, and the small railed platform on the top.' },
     { file: 'File:Freiburg- Gaskugel, Vordergrund alte Eisenbahnbrücke mit Fuhrwerk - LABW - Staatsarchiv Freiburg W 134 Nr. 095976.jpg', caption: 'On 12 November 1972, seven years after it was built: the ball behind bare trees, an old iron truss bridge in front with a horse and cart crossing it. Photograph by Willy Pragher.' },
   ],
+  hildaturm: [
+    { file: 'File:Hildaturm (Freiburg).jpg', caption: 'From the north in June 2009: in front the curved building, with a door, windows with brown shutters and battlements, and a glazed veranda on its roof; behind it the tower of red sandstone, a wooden balcony on its east side, a triple window under a frieze of small arches, battlements with pinnacles at the corners, and on the right the stair turret’s lantern.' },
+    { file: 'File:Freiburg Bauten b 496 2.jpg', caption: '«Hildathurm auf dem Lorettoberg», the plate in the book on Freiburg’s buildings of 1898: the stair turret still carries a tall pointed spire, the balcony is already there, and the curved building in front has an open terrace behind its battlements.' },
+    { file: 'File:PK1 1667.jpg', caption: 'A postcard of 1906 (so dated on Commons, the photographer unknown): the tower over the vineyards and trees on the Lorettoberg, its stair turret with a pointed spire, houses on the slope below and the city beyond.' },
+  ],
 };

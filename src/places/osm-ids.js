@@ -75,4 +75,8 @@ export const PLACE_OSM = {
   // (https://www.openstreetmap.org/way/488353507, building=service, min_height=16.5, roof:height=-15). Both are the
   // ball. The buildings round it stay ordinary houses.
   gaskugel: ['w487845255', 'w488353507'],
+  // "Hildaturm" (https://www.openstreetmap.org/way/194516198, man_made=tower), and the curved building against its
+  // north face (https://www.openstreetmap.org/way/126094819, building=yes, no name), drawn with it. The low building to
+  // the west (way 194516222) stays an ordinary house.
+  hildaturm: ['w194516198', 'w126094819'],
 };
