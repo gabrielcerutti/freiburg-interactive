@@ -3,10 +3,10 @@
 Freiburg im Breisgau in 3D, in the browser — the old town, the Wiehre south of the Dreisam, the
 Stühlinger west of the railway and beyond it Haslach, Weingarten, Betzenhausen, the Rieselfeld and Sankt Georgen, Herdern, Zähringen and the Mooswald to the north, the Oberau, the Waldsee and Littenweiler to the east and the Lorettoberg to the south: every building from OpenStreetMap with its roof, the streets, the
 Bächle, the tram and OSM's trees on the ground, and landmarks modelled by hand: the Münster, the Martinstor, the
-Schwabentor and the Breisacher Tor, the Historisches Kaufhaus and the Kornhaus, the two town halls, the Colombischlössle, the Theater, the university's
+Schwabentor and the Breisacher Tor, the Historisches Kaufhaus and the Kornhaus, the two town halls and Sankt Martin, the Colombischlössle, the Theater, the university's
 Alte Universität, its Kollegiengebäude I, II and III and its library, the Ganter brewery, the Hauptbahnhof (its three buildings, each at its
 years), on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
-the Alter Wiehrebahnhof, the Wasserschlössle and the Hildaturm, and further out the Seeparkturm, the Gaskugel, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
+the Alter Wiehrebahnhof, the Wasserschlössle, the Hildaturm and the Lorettokapelle, and further out the Seeparkturm, the Gaskugel, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
 
     npm install
     npm run dev          # http://localhost:5173

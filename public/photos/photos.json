@@ -1164,5 +1164,81 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Bauten_b_438.jpg"
   }
+ ],
+ "lorettokapelle": [
+  {
+   "src": "photos/lorettokapelle-1.webp",
+   "width": 1280,
+   "height": 1150,
+   "caption": "The north side in June 2009: on the left the Marienkapelle, its door in a red sandstone frame with a round window over it, a pair of arched windows, and on its roof the open six-sided turret with a copper spire; on the right the lower Josephskapelle, with an oval window and its pointed door up a few steps. Behind, the Schloss-Café.",
+   "author": "user:Joergens.mi",
+   "date": "2009-06-06",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Lorettokapelle_(Freiburg)_1.jpg"
+  },
+  {
+   "src": "photos/lorettokapelle-2.webp",
+   "width": 1280,
+   "height": 942,
+   "caption": "From the south-west the same day: the Josephskapelle’s door up its steps and its hipped roof against the gable of the Marienkapelle, the turret beyond; on the right the Schloss-Café of 1903–05, joined to the chapel by a covered wooden passage.",
+   "author": "user:Joergens.mi",
+   "date": "2009-06-06",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Lorettokapelle_(Freiburg)_5.jpg"
+  },
+  {
+   "src": "photos/lorettokapelle-3.webp",
+   "width": 1280,
+   "height": 1048,
+   "caption": "«Die Loretto-Kapelle bei Freiburg», a steel engraving by J. Umbach after R. Höfle, about 1850: the chapels among trees on the hill, the turret with its pointed spire, a wayside cross, and the Minster in the distance.",
+   "author": "J. Umbach",
+   "date": "2017-06-17 11:44:48",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Lorettokapelle_1850.jpg"
+  }
+ ],
+ "sankt-martin": [
+  {
+   "src": "photos/sankt-martin-1.webp",
+   "width": 1280,
+   "height": 853,
+   "caption": "The west front on the Rathausplatz in September 2023: the two heavy sandstone buttresses of 1717–19, the baroque portal with its statues, the tall tracery window over it and two small lancets in the gable; on the right the south aisle’s front with a pointed window and a round one, and the windows along its side.",
+   "author": "Giftzwerg 88",
+   "date": "2023-09-17 14:34:50",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:St._Martin_am_Rathausplatz_Freiburg_04.jpg"
+  },
+  {
+   "src": "photos/sankt-martin-2.webp",
+   "width": 1280,
+   "height": 1641,
+   "caption": "«St. Martins-Kirche», the plate in the book on Freiburg’s buildings of 1898: the church from the south-west a few years after its tower was built — the tower with its twin belfry openings, its four gables and the tall eight-sided spire broken by a lantern, all lost in 1944.",
+   "author": "Various authors",
+   "date": "",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Bauten_b_345.jpg"
+  },
+  {
+   "src": "photos/sankt-martin-3.webp",
+   "width": 960,
+   "height": 634,
+   "caption": "From the top of the Minster’s spire on 10 August 1963: the rebuilt church with its long roof and its choir, the tower with the flat pyramid roof it had from the rebuilding until 1975, and beyond it the Rathausplatz and the town halls. Photograph by Willy Pragher.",
+   "author": "Willy Pragher",
+   "date": "10 August 1963",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg-_Martinskirche_und_Rathaus,_von_der_Kreuzblume_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._049961.jpg"
+  }
  ]
 }

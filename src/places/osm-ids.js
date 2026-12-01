@@ -81,4 +81,10 @@ export const PLACE_OSM = {
   hildaturm: ['w194516198', 'w126094819'],
   // "Kornhaus" (https://www.openstreetmap.org/way/32657103, building=yes, roof:shape=gabled), on the Münsterplatz.
   kornhaus: ['w32657103'],
+  // "Lorettokapelle" (https://www.openstreetmap.org/way/126094789, building=chapel): the three chapels in one outline.
+  lorettokapelle: ['w126094789'],
+  // "Sankt Martin" (https://www.openstreetmap.org/way/106951792, building=church): its building:parts — the nave with the
+  // choir, the tower, the two aisles, the stair turret, nine buttresses and the two low buildings against the choir.
+  'sankt-martin': ['w550988481', 'w251679089', 'w1534650827', 'w1534650828', 'w551122512', 'w551104990', 'w551175512',
+    'w951576330', 'w951576331', 'w951576332', 'w951576333', 'w951576334', 'w951576335', 'w951576336', 'w951576337', 'w951576338'],
 };

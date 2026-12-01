@@ -10,6 +10,8 @@
 // A place that stood in 1944 says what the air raid of 27 November 1944 did to it in PLACE.war ({ state: 'ruin' |
 // 'damaged' | 'spared', rebuilt: year | null, source }): a 'ruin' is drawn as a roofless shell from that stop until
 // `rebuilt` (src/main.js). Where no source says, the field is left out.
+// A piece of a place that stood only in some years (a tower added later, a spire lost in 1944) is drawn with
+// kit.during({ since, until }), a builder like kit whose pieces come and go with the year inside the place.
 import * as muenster from './muenster.js';
 import * as martinstor from './martinstor.js';
 import * as schwabentor from './schwabentor.js';
@@ -41,4 +43,6 @@ import * as dreisamstadion from './dreisamstadion.js';
 import * as gaskugel from './gaskugel.js';
 import * as hildaturm from './hildaturm.js';
 import * as kornhaus from './kornhaus.js';
-export const PLACES = [muenster, martinstor, schwabentor, kaufhaus, altesRathaus, neuesRathaus, schlossbergturm, colombischloessle, universitaetsbibliothek, kollegiengebaeude1, theater, kollegiengebaeude2, alteUniversitaet, kollegiengebaeude3, brauereiGanter, kastaniengarten, alterHauptbahnhof, hauptbahnhof1949, hauptbahnhof, johanneskirche, wasserschloessle, alterWiehrebahnhof, christuskirche, bismarckturm, breisacherTor, seeparkturm, europaParkStadion, dreisamstadion, gaskugel, hildaturm, kornhaus];
+import * as lorettokapelle from './lorettokapelle.js';
+import * as sanktMartin from './sankt-martin.js';
+export const PLACES = [muenster, martinstor, schwabentor, kaufhaus, altesRathaus, neuesRathaus, schlossbergturm, colombischloessle, universitaetsbibliothek, kollegiengebaeude1, theater, kollegiengebaeude2, alteUniversitaet, kollegiengebaeude3, brauereiGanter, kastaniengarten, alterHauptbahnhof, hauptbahnhof1949, hauptbahnhof, johanneskirche, wasserschloessle, alterWiehrebahnhof, christuskirche, bismarckturm, breisacherTor, seeparkturm, europaParkStadion, dreisamstadion, gaskugel, hildaturm, kornhaus, lorettokapelle, sanktMartin];

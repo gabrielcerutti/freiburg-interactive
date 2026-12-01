@@ -158,4 +158,14 @@ export const PHOTOS = {
     { file: 'File:Kornhaus Freiburg.jpg', caption: 'From the tower of the Minster in 2015, through its tracery: the front gable and its steps, and along the roof the bands of windows up both slopes under green copper, a metal strip on the ridge and, at the far end, the pinnacle of the back gable.' },
     { file: 'File:Freiburg Bauten b 438.jpg', caption: '«Kornhaus», the plate in the book on Freiburg’s buildings of 1898: the gable before the war, its plaster flaking, a wide door between two narrower pointed arches; along the side a plain tiled roof with chimneys, and windows over narrow arched openings.' },
   ],
+  lorettokapelle: [
+    { file: 'File:Lorettokapelle (Freiburg) 1.jpg', caption: 'The north side in June 2009: on the left the Marienkapelle, its door in a red sandstone frame with a round window over it, a pair of arched windows, and on its roof the open six-sided turret with a copper spire; on the right the lower Josephskapelle, with an oval window and its pointed door up a few steps. Behind, the Schloss-Café.' },
+    { file: 'File:Lorettokapelle (Freiburg) 5.jpg', caption: 'From the south-west the same day: the Josephskapelle’s door up its steps and its hipped roof against the gable of the Marienkapelle, the turret beyond; on the right the Schloss-Café of 1903–05, joined to the chapel by a covered wooden passage.' },
+    { file: 'File:Lorettokapelle 1850.jpg', caption: '«Die Loretto-Kapelle bei Freiburg», a steel engraving by J. Umbach after R. Höfle, about 1850: the chapels among trees on the hill, the turret with its pointed spire, a wayside cross, and the Minster in the distance.' },
+  ],
+  'sankt-martin': [
+    { file: 'File:St. Martin am Rathausplatz Freiburg 04.jpg', caption: 'The west front on the Rathausplatz in September 2023: the two heavy sandstone buttresses of 1717–19, the baroque portal with its statues, the tall tracery window over it and two small lancets in the gable; on the right the south aisle’s front with a pointed window and a round one, and the windows along its side.' },
+    { file: 'File:Freiburg Bauten b 345.jpg', caption: '«St. Martins-Kirche», the plate in the book on Freiburg’s buildings of 1898: the church from the south-west a few years after its tower was built — the tower with its twin belfry openings, its four gables and the tall eight-sided spire broken by a lantern, all lost in 1944.' },
+    { file: 'File:Freiburg- Martinskirche und Rathaus, von der Kreuzblume - LABW - Staatsarchiv Freiburg W 134 Nr. 049961.jpg', caption: 'From the top of the Minster’s spire on 10 August 1963: the rebuilt church with its long roof and its choir, the tower with the flat pyramid roof it had from the rebuilding until 1975, and beyond it the Rathausplatz and the town halls. Photograph by Willy Pragher.' },
+  ],
 };
