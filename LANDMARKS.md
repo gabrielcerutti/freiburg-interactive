@@ -26,7 +26,8 @@ a building, not in OpenStreetMap). One line each: what, where, who asked.
 - **Made, though the list below still shows them open**: the Europa-Park Stadion (`europa-park-stadion`) and the
   Dreisamstadion (`dreisamstadion`). OpenStreetMap's entry with the Wikidata item is the stadium's area, not a
   building; the models stand on the outlines of the stands.
-- The Gaskugel: the owner will do it later.
+- The Gaskugel (`gaskugel`) is made; it shows as made here once `npm run city` has run with it (1 December 2026, made
+  on the second machine, whose OpenStreetMap extract does not yet reach the whole map).
 <!-- by hand: to here -->
 
 ## By district

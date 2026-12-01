@@ -1050,5 +1050,43 @@
    "cropped": true,
    "page": "https://commons.wikimedia.org/wiki/File:Freiburg-_Schwarzwaldstra%C3%9Fe,_Hansjakobstra%C3%9Fe_mit_Strandbad_(und_Dreisamstadion)_und_Jugendherberge_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._118363a.jpg"
   }
+ ],
+ "gaskugel": [
+  {
+   "src": "photos/gaskugel-1.webp",
+   "width": 1280,
+   "height": 1097,
+   "caption": "From the south-west on 2 July 2019, the month it was emptied: the grey steel ball with a walkway round its middle, the letters W, SW and S painted on it, and under it the struts set in V shapes, each pair on a concrete footing, inside a fence on the grass.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2019-07-02 13:51",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Gaskugel_Freiburg-Betzenhausen,_Ansicht_von_S%C3%BCdwest.jpg"
+  },
+  {
+   "src": "photos/gaskugel-2.webp",
+   "width": 1280,
+   "height": 1403,
+   "caption": "From the south-east the same day, over the trees and a tennis court: the letters SO and O — «Ost», east — the seams of the steel plates, and the small railed platform on the top.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2019-07-02 14:08",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Gaskugel_Freiburg-Betzenhausen,_Ansicht_von_S%C3%BCdost_2.jpg"
+  },
+  {
+   "src": "photos/gaskugel-3.webp",
+   "width": 500,
+   "height": 713,
+   "caption": "On 12 November 1972, seven years after it was built: the ball behind bare trees, an old iron truss bridge in front with a horse and cart crossing it. Photograph by Willy Pragher.",
+   "author": "Willy Pragher",
+   "date": "12 November 1972",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg-_Gaskugel,_Vordergrund_alte_Eisenbahnbr%C3%BCcke_mit_Fuhrwerk_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._095976.jpg"
+  }
  ]
 }

@@ -70,4 +70,9 @@ export const PLACE_OSM = {
   // with the tower at its north end), "Osttribüne" (way 36857292), "Nordtribüne" (way 116674747) and "Südtribüne"
   // (way 116674748). No building:parts.
   dreisamstadion: ['w235371142', 'w36857292', 'w116674747', 'w116674748'],
+  // "Gaskugel" (https://www.openstreetmap.org/way/487845255, disused:man_made=gasometer): OSM draws the ball as two
+  // outlines on the same circle, its upper half (that way: a dome from 16.5 m to 32 m) and its lower half upside down
+  // (https://www.openstreetmap.org/way/488353507, building=service, min_height=16.5, roof:height=-15). Both are the
+  // ball. The buildings round it stay ordinary houses.
+  gaskugel: ['w487845255', 'w488353507'],
 };

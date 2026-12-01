@@ -143,4 +143,9 @@ export const PHOTOS = {
     { file: 'File:Freiburg im Breisgau- Flutlichtmast im Stadion des SC Freiburg - LABW - Staatsarchiv Freiburg W 140 Nr. 00943.jpeg', caption: 'On 26 July 1993, across the pitch: a single bank of seats under a flat roof with lamps along its edge, a tall floodlight mast with rows of lamps beside it, and two men putting up a fence in front; on the right a column of another roof. Photograph by Marlis Decker.' },
     { file: 'File:Freiburg- Schwarzwaldstraße, Hansjakobstraße mit Strandbad (und Dreisamstadion) und Jugendherberge - LABW - Staatsarchiv Freiburg W 134 Nr. 118363a.jpg', crop: [0.01, 0.327, 0.34, 0.289], caption: 'From the air on 3 June 1982 (a detail of a wider view): one roofed stand along the west side of the pitch, a pale open bank along the east side, clay tennis courts beyond the north end, and a row of trees between the ground and the houses on the road. Photograph by Willy Pragher.' },
   ],
+  gaskugel: [
+    { file: 'File:Gaskugel Freiburg-Betzenhausen, Ansicht von Südwest.jpg', caption: 'From the south-west on 2 July 2019, the month it was emptied: the grey steel ball with a walkway round its middle, the letters W, SW and S painted on it, and under it the struts set in V shapes, each pair on a concrete footing, inside a fence on the grass.' },
+    { file: 'File:Gaskugel Freiburg-Betzenhausen, Ansicht von Südost 2.jpg', caption: 'From the south-east the same day, over the trees and a tennis court: the letters SO and O — «Ost», east — the seams of the steel plates, and the small railed platform on the top.' },
+    { file: 'File:Freiburg- Gaskugel, Vordergrund alte Eisenbahnbrücke mit Fuhrwerk - LABW - Staatsarchiv Freiburg W 134 Nr. 095976.jpg', caption: 'On 12 November 1972, seven years after it was built: the ball behind bare trees, an old iron truss bridge in front with a horse and cart crossing it. Photograph by Willy Pragher.' },
+  ],
 };
