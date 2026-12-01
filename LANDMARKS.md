@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 17 of them made.
+districts, 18 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -300,7 +300,7 @@ On the map.
 | ⬜ | DR 85 007 | locomotive |  | [n1641538021](https://www.openstreetmap.org/node/1641538021) | [Q260674](https://www.wikidata.org/wiki/Q260674) |
 | ⬜ | Drehsolarhaus Heliotrop | detached | 1994 | [w193811808](https://www.openstreetmap.org/way/193811808) | [Q325460](https://www.wikidata.org/wiki/Q325460) |
 | ⬜ | Forstliche Versuchs- und Forschungsanstalt Baden-Württemberg | building |  | [w696708074](https://www.openstreetmap.org/way/696708074) | [Q28737838](https://www.wikidata.org/wiki/Q28737838) |
-| ⬜ | Hildaturm | tower | 1886 | [w194516198](https://www.openstreetmap.org/way/194516198) | [Q67772790](https://www.wikidata.org/wiki/Q67772790) |
+| ✅ | Hildaturm (`hildaturm`) | tower | 1886 | [w194516198](https://www.openstreetmap.org/way/194516198) | [Q67772790](https://www.wikidata.org/wiki/Q67772790) |
 | ⬜ | informationszentrum 3.welt | office |  | [w101223072](https://www.openstreetmap.org/way/101223072) | [Q28737856](https://www.wikidata.org/wiki/Q28737856) |
 | ✅ | Johanneskirche (`johanneskirche`) | church |  | [w643437367](https://www.openstreetmap.org/way/643437367) | [Q2319056](https://www.wikidata.org/wiki/Q2319056) |
 | ⬜ | Lorettokapelle | church |  | [w126094789](https://www.openstreetmap.org/way/126094789) | [Q1870292](https://www.wikidata.org/wiki/Q1870292) |
