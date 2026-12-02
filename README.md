@@ -72,13 +72,13 @@ when one changes). A panel that scrolls fades out at its foot while there is mor
 While the page starts (`src/loading.js`), a line in the middle says what it is doing, with a bar: the map's files as
 they arrive (their sizes are written into the tiles' index), then the ground, the landmarks and the buildings in
 sight; in a step that cannot say how far along it is (the page is too busy), a piece of bar goes to and fro. The
-city's tiles start coming at once, alongside the map's files. Until the city stands only the title and that line are
-shown: the controls marked `inert data-wait` in `index.html` take no click or key and, with the years and the «?»,
+city's tiles start coming at once, alongside the map's files. Until the city stands only the plan and that line are
+shown: the controls marked `inert data-wait` in `index.html` take no click or key and, with the title, the years and the «?»,
 are hidden (`body.loading`, `src/style.css`; a new control that needs the city gets the same two attributes and a
 place in that rule), and the labels stay hidden; they all come in with the first frame drawn.
 
-The first view: while the map's files arrive, the city's plan of 1838 — the whole sheet, title and street index
-included, the oldest stop of the timeline — fills the screen behind the loading line, turned upright (`public/cover/1838.webp`, put
+The first view: while the map's files arrive, the city's plan of 1838 — its map and its own title (the street index
+down its side cut away), the oldest stop of the timeline — fills the screen behind the loading line, turned upright (`public/cover/1838.webp`, put
 together from that plan's tiles by `node tools/cover.mjs`, credited under it). As soon as the ground is laid
 (streets, water, woods) it is drawn and fades in over the sheet; the buildings and the landmarks, held under it
 meanwhile, rise out of it together once all in sight have arrived — the timeline's own rise, from a stop at which
@@ -94,7 +94,7 @@ Coordinates (`src/geo.js`): metres from the Münster; x east, y up, z south.
 | `npm run plan` | Download the old plans and build `public/plan/`. |
 | `npm run ages` | Read the plans under every building and write `public/data/ages.json` (`-- --debug` also writes pictures of what was read into `shots/`). |
 | `npm run tiles` | Prepare the city's tiles in `public/tiles/` (gzipped, about 45 MB; 15 s). Runs by itself when they are missing or out of date. |
-| `node tools/cover.mjs` | Put the plan of 1838 together, the whole sheet turned upright, as the picture that fills the screen while the page starts (`public/cover/1838.webp`, about 410 KB). Again only if that plan's tiles change. |
+| `node tools/cover.mjs` | Put the plan of 1838 together, turned upright and without its street index, as the picture that fills the screen while the page starts (`public/cover/1838.webp`, about 370 KB). Again only if that plan's tiles change. |
 | `npm run future` | Fetch the city's plans for the new districts and write `public/data/future.json` (the stop of 2042). |
 | `node tools/photo-search.mjs "words"` | Lists candidate photos on Wikimedia Commons with licence, author and date. |
 | `npm run photos` | Fetches the photos listed in `src/places/photos.js` into `public/photos/`. |
