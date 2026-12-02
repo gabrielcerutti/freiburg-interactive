@@ -63,6 +63,8 @@
     </aside>
 
     <script>
+      // ?start=paper (a trial of the first view, src/main.js): paper behind the loading line from the very start
+      if (/[?&]start=[^&]*\bpaper\b/.test(location.search)) document.body.classList.add('start-paper');
       // If the viewer cannot start, say why instead of "Loading…" for ever. (Only while it is still loading: the
       // first message stays.)
       function failed(message) {

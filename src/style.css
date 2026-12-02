@@ -32,8 +32,15 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #e2e8e2; }
 #status .bar { display: block; height: 3px; margin: 8px 0 2px; background: color-mix(in srgb, var(--edge) 35%, transparent); }
 #status .bar[hidden] { visibility: hidden; display: block; } /* (a step without a bar keeps the box the same height) */
 #status .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width 0.25s; }
-[data-wait] { transition: opacity 0.5s; }
-body.loading [data-wait] { opacity: 0.45; }
+/* (dimmed by a veil of paper over each, not made see-through: with ?start=ground the view is already drawn behind them) */
+#search, .tools button { position: relative; }
+:is(#search, #timeline, .tools button)::after { content: ''; position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+body.loading :is(#search, #timeline, .tools button)::after { opacity: 0.6; }
+/* ?start=paper (on trial, src/main.js): paper instead of an empty sky while the page starts; the view fades in over it
+   — once the city stands, or (with ?start=ground) as soon as the ground is drawn (body.drawn) */
+body.start-paper { background: var(--paper); }
+#app { transition: opacity 0.9s; }
+body.start-paper.loading:not(.drawn) #app { opacity: 0; }
 
 #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; transition: opacity 0.6s; }
 body.loading #labels { opacity: 0; visibility: hidden; } /* (they are made before they have a place on screen: they come in with the city) */

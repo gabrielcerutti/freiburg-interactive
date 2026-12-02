@@ -146,6 +146,24 @@ const loading = createLoading(status);
 // (a step that keeps the page busy for a moment: the line is drawn before it starts — a timer too, as a tab in the
 // background draws no frames)
 const shown = () => new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 60); });
+// The first view, on trial (?start=paper,ground — either word, or both; without, as before):
+//   paper   paper behind the loading line instead of an empty sky, and the view fades in over it at the end
+//   ground  the ground is drawn as soon as it is laid (streets, water, woods), the line over it; the buildings and
+//           the landmarks wait under it and rise out of it together once all in sight are there — as when a year is
+//           picked, from a stop at which nothing stands (EMPTY)
+// (the class start-paper is set by index.html, before this file has even arrived)
+const START = new Set((new URLSearchParams(location.search).get('start') ?? '').split(',').filter(Boolean));
+const EMPTY = 15;
+controls.enabled = false; // (nothing to move about yet; the loop wakes it, with the city)
+/** a still frame of what is there so far (?start=ground): the loop only starts once everything is */
+let previewed = 0;
+function preview() {
+  if (!START.has('ground')) return;
+  resize(); sky.position.copy(camera.position); aimSun();
+  ground.update(controls.target, camera.position.distanceTo(controls.target)); // (its sharp tiles near the camera)
+  renderer.render(scene, camera); previewed = performance.now();
+  document.body.classList.add('drawn'); // (with ?start=paper: the view fades in over the paper from here)
+}
 loading.say('Loading the map…', 0);
 const tileIndex = await loadTileIndex(import.meta.env.BASE_URL).catch((e) => { window.failed(e.message); throw e; });
 // The city's tiles in sight start coming at once (src/city.js), while the map's own files arrive and the ground is laid.
@@ -153,7 +171,8 @@ const cityLook = { solid: lookMaterial({ rise: true }), open: lookMaterial({ ris
 cityLook.open.side = THREE.DoubleSide; // (the ruins: walls with no roof, seen from inside too)
 cityLook.open.shadowSide = THREE.FrontSide; // (and a single skin must not shade its own sunlit inside: it came out speckled)
 const city = streamCity(import.meta.env.BASE_URL, tileIndex, cityLook, { onMesh: WITHOUT.has('outlines') ? (mesh) => { delete mesh.userData.edges; } : outlineCity });
-scene.add(city.group); city.showStops(TODAY, TODAY);
+scene.add(city.group);
+if (START.has('ground')) { STOP.uStop.value.set(EMPTY, EMPTY, 1); city.showStops(EMPTY, EMPTY); } else city.showStops(TODAY, TODAY); // (?start=ground: under the ground until the end)
 if (WITHOUT.has('city')) Object.assign(city, { update: () => {}, ready: async () => {}, busy: () => false });
 city.update(camera.position);
 // (the map's files, counted as they come: their sizes are in the tiles' index, tools/tiles.mjs)
@@ -225,6 +244,7 @@ for (const o of [aheadOutline, aheadStreets]) if (o) scene.add(o);
 const low = terrain.min;
 const under = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000).rotateX(-Math.PI / 2).translate(0, low - 6, 0), lookMaterial({ vertexColors: false }));
 under.material.color.set('#e3dccb'); scene.add(under);
+preview(); // (?start=ground: the ground, as soon as it is laid)
 
 // (the city comes in tiles prepared ahead, tools/tiles.mjs, the ones the camera can see: made above, src/city.js)
 const trees = WITHOUT.has('trees') ? { group: new THREE.Group(), update: () => {}, count: 0, inWoods: 0 } : buildTrees(data, terrain); scene.add(trees.group);
@@ -233,6 +253,7 @@ console.info('city', city.stats, 'trees', trees.count, 'of them in woods', trees
 
 // (a ruin's walls are a single skin: drawn from both sides, and not shading their own sunlit inside)
 const ruinLook = () => { const m = lookMaterial(); m.side = THREE.DoubleSide; m.shadowSide = THREE.FrontSide; return m; };
+preview(); // (and the trees on it)
 loading.say('Building the landmarks…'); await shown();
 for (const place of PLACES) {
   const kit = startPlace();
@@ -247,14 +268,15 @@ for (const place of PLACES) {
     const lift = (under.length ? terrain.lowest(under) : terrain.heightAt(anchor[0], anchor[1])) - 0.3;
     mesh.position.y = lift;
     outline(mesh); scene.add(mesh);
-    const entry = { place: place.PLACE, mesh, labelAt: [anchor[0], lift + top + 6, anchor[1]], target: 0, since: place.PLACE.since ?? -Infinity, until: place.PLACE.until ?? Infinity, hidden: place.PLACE.until != null, rise: place.PLACE.until != null ? 0 : 1 };
+    if (START.has('ground')) mesh.visible = false; // (?start=ground: it rises with the city, at the end — the loop)
+    const entry = { place: place.PLACE, mesh, labelAt: [anchor[0], lift + top + 6, anchor[1]], target: 0, since: place.PLACE.since ?? -Infinity, until: place.PLACE.until ?? Infinity, hidden: place.PLACE.until != null, rise: place.PLACE.until != null || START.has('ground') ? 0 : 1 };
     mesh.userData.entry = entry; placeMeshes.push(entry);
     // the pieces that stood only in some years (kit.during): inside the place, sharing its lift and its look, each
     // coming and going with the year as a whole place does (at first: today)
     entry.periods = kit.periods.map(({ since, until, mesher }) => {
       const m = new THREE.Mesh(mesher.toGeometry(), mesh.material); m.castShadow = m.receiveShadow = true;
       outline(m); m.userData.entry = entry; mesh.add(m);
-      const hidden = Number.MAX_VALUE >= until; return { since, until, mesh: m, hidden, rise: hidden ? 0 : 1 };
+      const hidden = Number.MAX_VALUE >= until; return { since, until, mesh: m, hidden, rise: hidden || START.has('ground') ? 0 : 1 };
     });
     // A place the raid of 27 November 1944 left in ruins (PLACE.war, sourced in its file) has a second shape: the
     // shell of its outline, made like the city's ruins. It takes the place's place from that stop until the year it
@@ -279,7 +301,12 @@ for (const place of PLACES) {
 data.buildings = data.buildings.map((b) => ({ id: b.id, group: b.group, place: b.place, type: b.type, rings: [b.rings[0]] }));
 data.trees = null; if (ages) ages.lost = null;
 // (nothing is shown before every tile in sight is there; the line goes with the first frame drawn: see the loop)
-await city.ready(camera.position, (done, of) => loading.say('Raising the buildings…', of ? done / of : 1));
+await city.ready(camera.position, (done, of) => {
+  loading.say('Raising the buildings…', of ? done / of : 1);
+  if (performance.now() - previewed > 500) preview(); // (?start=ground: the ground's sharp tiles near the camera, as they come)
+});
+// (?start=ground: from the stop at which nothing stands to today — the loop moves it, and the city rises out of the ground)
+if (START.has('ground')) { STOP.uStop.value.set(EMPTY, TODAY, 0); city.showStops(EMPTY, TODAY); }
 
 // ------------------------------------------------------------------------------------- the list of landmarks
 // Every place built, by district (public/data/districts.json: tools/landmark-candidates.mjs). A place that does not
@@ -457,7 +484,7 @@ addEventListener('resize', resize); resize();
 const timer = new THREE.Timer();
 let frame = 0;
 renderer.setAnimationLoop((time) => {
-  timer.update(time); const dt = timer.getDelta();
+  timer.update(time); const dt = Math.min(timer.getDelta(), 0.05); // (a slow frame — the first, sending the city to the graphics card — does not swallow what is moving)
   LOOK.uTime.value += dt;
   // the look eases from one to the other
   const ink = (LOOK.uInk.value += Math.sign(inkTarget - LOOK.uInk.value) * Math.min(Math.abs(inkTarget - LOOK.uInk.value), dt / 0.6));
@@ -497,5 +524,5 @@ renderer.setAnimationLoop((time) => {
   renderer.render(scene, camera);
   if (panelRects.stale) measurePanels();
   labels.update(app.clientWidth, app.clientHeight, { all: namesOn, focus: controls.target, reach: 150 + 0.6 * camera.position.distanceTo(controls.target), panels: panelRects.list });
-  if (frame === 1) loading.done(); // (the city drawn once and the labels in their places: the page is open)
+  if (frame === 1) { loading.done(); controls.enabled = true; } // (the city drawn once and the labels in their places: the page is open)
 });

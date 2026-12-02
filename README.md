@@ -75,6 +75,12 @@ sight. The city's tiles start coming at once, alongside the map's files. Until t
 `inert data-wait` in `index.html` are dimmed and take no click or key (a new control that needs the city gets the
 same two attributes), and the labels stay hidden; they come in with the first frame drawn.
 
+The first view is on trial (December 2026), chosen by the address: `?start=paper` puts paper behind the loading line
+instead of an empty sky, and the view fades in over it; `?start=ground` draws the ground as soon as it is laid
+(streets, water, woods), and the buildings and the landmarks, held under it meanwhile, rise out of it together once
+all in sight have arrived — the timeline's own rise, from a stop at which nothing stands. `?start=paper,ground` does
+both. Without the flag, the page loads as before. Once one is chosen, it becomes what the page does and the flag goes.
+
 Coordinates (`src/geo.js`): metres from the Münster; x east, y up, z south.
 
 ### Tools
