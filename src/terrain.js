@@ -1,8 +1,9 @@
 // The ground's height (public/data/terrain.*, made by tools/terrain.mjs): metres above the ground at the Münster,
 // read between the grid's points. Outside the grid the edge value carries on.
-export async function loadTerrain(base) {
+// (`read`: how the heights' file is read — the page counts its bytes as they come, for its progress bar)
+export async function loadTerrain(base, read = (r) => r.arrayBuffer()) {
   const meta = await (await fetch(`${base}data/terrain.json`)).json();
-  const data = new Int16Array(await (await fetch(`${base}data/terrain.bin`)).arrayBuffer());
+  const data = new Int16Array(await read(await fetch(`${base}data/terrain.bin`)));
   return makeTerrain(meta, data);
 }
 

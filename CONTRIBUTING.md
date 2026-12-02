@@ -54,7 +54,7 @@ Do not edit `public/data/` or `public/plan/` by hand.
 | `public/data/city.json` | `npm run city` | `sources/osm/` and `src/places/osm-ids.js` |
 | `public/data/future.json` | `npm run future` | the city's open plan data for Dietenbach's first phase and Kleineschholz (`tools/future.mjs` names each source); `sources/future/` holds the downloads |
 | `public/data/ages.json` | `npm run ages` | `city.json`, the plans, and the places' `since` / `until` / `footprint` |
-| `public/tiles/` (**not in git**: about 160 MB) | `npm run tiles` — or nothing: `vite.config.mjs` runs it whenever the viewer is served or built (the tools' own servers too) and it only works when its sources changed | `city.json`, `ages.json`, the terrain, and the code that shapes a building (`src/city.js`, `src/buildings.js`) |
+| `public/tiles/` (**not in git**: about 45 MB, gzipped) | `npm run tiles` — or nothing: `vite.config.mjs` runs it whenever the viewer is served or built (the tools' own servers too) and it only works when its sources changed | `city.json`, `ages.json`, the terrain, and the code that shapes a building (`src/city.js`, `src/buildings.js`) |
 | `public/photos/` | `npm run photos` | `src/places/photos.js` and Wikimedia Commons |
 | `public/data/districts.json` (the district of each landmark, for the «Landmarks» list) and `LANDMARKS.md` | `node tools/landmark-candidates.mjs` | OpenStreetMap's district boundaries (`sources/osm/candidates-*.json`) at each place's `coordinates` |
 
@@ -313,5 +313,11 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
   (the single city file was 11.7 MB). Nothing on a machine that serves itself; on a public site it would need
   compression on the server and showing the near tiles first. `city.json` is still fetched whole (the ground,
   the trees, the landmarks and the address search read it).
+  **Since 2 December 2026** the tiles are gzipped (271 MB down to 44), have no comma in their names (each one cost a
+  redirect on Cloudflare), and start coming at once, alongside `city.json`; the page says how far it is
+  (`src/loading.js`). Measured with the test browser held to 50 Mbit/s: 30 s and 61 MB until the city stands. What
+  would still help: the near tiles first, shown as they come (today nothing shows until all 393 in the fog's reach
+  are there, from the default view nearly the whole map), and the 11 s in which the page builds the ground, the
+  trees and the landmarks after `city.json` has arrived.
 - Where the plan of 1920 does not reach (the two northern corners of the map) the years of the buildings are read
   from the other plans only.

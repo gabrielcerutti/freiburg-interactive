@@ -27,8 +27,16 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #e2e8e2; }
 .title h1 { margin: 0; font-size: 21px; white-space: nowrap; font-variant: small-caps; letter-spacing: 0.06em; }
 
 #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 18px; margin: 0; font-style: italic; }
+/* while the page starts (src/loading.js): what it is doing, a bar under it, and the controls dimmed until the city stands */
+#status .what { display: block; min-width: 15em; text-align: center; }
+#status .bar { display: block; height: 3px; margin: 8px 0 2px; background: color-mix(in srgb, var(--edge) 35%, transparent); }
+#status .bar[hidden] { visibility: hidden; display: block; } /* (a step without a bar keeps the box the same height) */
+#status .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width 0.25s; }
+[data-wait] { transition: opacity 0.5s; }
+body.loading [data-wait] { opacity: 0.45; }
 
-#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; transition: opacity 0.6s; }
+body.loading #labels { opacity: 0; visibility: hidden; } /* (they are made before they have a place on screen: they come in with the city) */
 .label {
   position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer;
   font: inherit; font-variant: small-caps; letter-spacing: 0.08em; font-size: 15px; color: var(--ink);

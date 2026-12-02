@@ -31,7 +31,7 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
   nor designs. Rules in `CONTRIBUTING.md`, «The stop that lies ahead». Do not add stops: the owner wants the
   timeline short (a medieval stop may come).
 - `public/tiles/` (the city's geometry, prepared ahead: `tools/tiles.mjs`) is generated too and **not in git**: each
-  machine makes its own, by itself, when the viewer is served or built or a tool starts its server (4 s, 160 MB).
+  machine makes its own, by itself, when the viewer is served or built or a tool starts its server (15 s, about 45 MB: gzipped, `src/loading.js` unpacks them in the page).
   The page loads the tiles near the camera (`streamCity`, `src/city.js`); nothing builds the city in the browser.
 - Which buildings stood in which year (`tools/ages.mjs`) is an inference from the old plans, never a record: keep saying so wherever it is shown.
   The same goes for the buildings that are gone (cut out of the plan of 1920: only where they stood is read, the rest is assumed) and for the ruins of November 1944 (which houses: the damage map; what was left of each: assumed).

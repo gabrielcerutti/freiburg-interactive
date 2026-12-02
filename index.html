@@ -7,7 +7,7 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body>
+  <body class="loading"> <!-- (until the city stands: src/loading.js) -->
     <div id="app"></div>
     <div id="labels"></div>
 
@@ -17,7 +17,7 @@
       <header class="title">
         <h1>Freiburg im Breisgau</h1>
       </header>
-      <form id="search" role="search">
+      <form id="search" role="search" inert data-wait>
         <input type="search" placeholder="Find an address of today" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Find an address of today" />
         <button type="button" class="clear" aria-label="Clear the search" title="Clear">×</button>
         <button type="submit" class="go">Search</button>
@@ -32,11 +32,12 @@
     <aside id="card" hidden></aside>
     <div id="viewer" hidden></div>
 
-    <nav id="timeline" hidden></nav>
+    <nav id="timeline" hidden inert data-wait></nav>
     <!-- with the panels put away: which year is shown, in their place; a click brings them back -->
-    <button id="year-tag" type="button" title="The year shown. Click (or H) to bring back the title, the search and the years">Today</button>
+    <button id="year-tag" type="button" inert data-wait title="The year shown. Click (or H) to bring back the title, the search and the years">Today</button>
 
-    <nav class="tools">
+    <!-- (the controls marked data-wait are inert while the page loads: src/loading.js) -->
+    <nav class="tools" inert data-wait>
       <button id="places-button" title="The landmarks, by district: pick one to fly to it (K)" aria-pressed="false" aria-controls="places">Landmarks</button>
       <button id="panels" title="Show or hide the title, the search, the years and the «?», for a clear view of the city (H)" aria-pressed="true">Panels</button>
       <button id="names" title="Show or hide the names of the landmarks (L). Hidden, a landmark shows its name under the pointer" aria-pressed="true">Names</button>

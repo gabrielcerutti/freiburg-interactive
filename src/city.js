@@ -27,6 +27,7 @@ import * as THREE from 'three';
 import { Mesher, addBuilding, addRuin, orientedBox, KIND } from './buildings.js';
 import { FLAT } from './terrain.js';
 import { FOG } from './geo.js';
+import { gunzipped } from './loading.js';
 
 export const TODAY = 8, FUTURE = 9;
 const TILE = 384;
@@ -134,13 +135,16 @@ const KINDS = { f32: Float32Array, u16: Uint16Array, u32: Uint32Array };
  * in `mesh.userData.edges` (src/main.js draws them).
  *   update(position, also)  call now and then with the camera's position (and where it is flying to, if anywhere)
  *   busy(position)          whether a tile the camera can see is still on its way
- *   ready(position)         resolves once none is
+ *   ready(position, onProgress)  resolves once none is (onProgress(done, of): the tiles in sight that are there)
  *   showStops(from, to)     a mesh is only drawn while one of its buildings stands at one of the two stops
  */
-export async function streamCity(base, materials, { onMesh = () => {} } = {}) {
+export async function loadTileIndex(base) {
   const res = await fetch(`${base}tiles/index.json`).catch(() => null);
   if (!res?.ok) throw new Error('The city’s tiles are missing (public/tiles/): run `npm run tiles`.');
-  const index = await res.json();
+  return res.json();
+}
+/** `index`: what loadTileIndex gave (the page reads it first: it also says how big the files it reads next are) */
+export function streamCity(base, index, materials, { onMesh = () => {} } = {}) {
   const group = new THREE.Group(); group.name = 'city';
   const tiles = index.tiles.map((t) => ({ ...t, center: new THREE.Vector3(...t.sphere), radius: t.sphere[3], state: 'out', meshes: [] }));
   let stops = (1 << TODAY), loading = 0;
@@ -177,7 +181,7 @@ export async function streamCity(base, materials, { onMesh = () => {} } = {}) {
     t.state = 'loading'; loading++;
     try {
       const r = await fetch(`${base}tiles/${t.file}`); if (!r.ok) throw new Error(`${t.file}: HTTP ${r.status}`);
-      const buffer = await r.arrayBuffer();
+      const buffer = await gunzipped(await r.arrayBuffer()); // (each tile is gzipped: tools/tiles.mjs)
       if (t.state === 'loading') { build(t, buffer); t.state = 'in'; } else t.state = 'out'; // (the camera left meanwhile)
     } catch (e) { console.warn('city tile', e.message); t.state = 'out'; }
     loading--;
@@ -196,7 +200,12 @@ export async function streamCity(base, materials, { onMesh = () => {} } = {}) {
     for (const [, t] of wanted) { if (loading >= AT_ONCE) break; load(t); }
   }
   const busy = (position) => loading > 0 || tiles.some((t) => t.state !== 'in' && reach(t, position ? [position] : last) < IN);
-  const ready = async (position) => { while (busy(position)) { update(position); await new Promise((r) => setTimeout(r, 30)); } };
+  const inSight = (position) => tiles.filter((t) => reach(t, [position]) < IN);
+  const ready = async (position, onProgress = () => {}) => {
+    const sight = inSight(position);
+    while (busy(position)) { update(position); onProgress(sight.filter((t) => t.state === 'in').length, sight.length); await new Promise((r) => setTimeout(r, 30)); }
+    onProgress(sight.length, sight.length);
+  };
   /** a mesh is only drawn while one of its buildings stands: at the stop the timeline comes from, or the one it goes to */
   const showStops = (from, to) => { stops = (1 << from) | (1 << to); for (const t of tiles) for (const mesh of t.meshes) mesh.visible = Boolean(mesh.userData.stops & stops); };
   return { group, update, busy, ready, showStops, stats: index.stats, loaded: () => tiles.filter((t) => t.state === 'in').length };

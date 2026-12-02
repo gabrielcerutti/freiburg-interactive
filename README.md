@@ -69,6 +69,12 @@ of their own above them; the panels end above them. No label sits half under a p
 the selected one, moved out from under it (`src/labels.js`, with the panels' places measured in `src/main.js` only
 when one changes). A panel that scrolls fades out at its foot while there is more below.
 
+While the page starts (`src/loading.js`), a line in the middle says what it is doing, with a bar: the map's files as
+they arrive (their sizes are written into the tiles' index), then the ground, the landmarks and the buildings in
+sight. The city's tiles start coming at once, alongside the map's files. Until the city stands, the controls marked
+`inert data-wait` in `index.html` are dimmed and take no click or key (a new control that needs the city gets the
+same two attributes), and the labels stay hidden; they come in with the first frame drawn.
+
 Coordinates (`src/geo.js`): metres from the Münster; x east, y up, z south.
 
 ### Tools
@@ -78,7 +84,7 @@ Coordinates (`src/geo.js`): metres from the Münster; x east, y up, z south.
 | `npm run osm`, `npm run terrain`, `npm run city` | Download OSM and the terrain, and build `public/data/`. |
 | `npm run plan` | Download the old plans and build `public/plan/`. |
 | `npm run ages` | Read the plans under every building and write `public/data/ages.json` (`-- --debug` also writes pictures of what was read into `shots/`). |
-| `npm run tiles` | Prepare the city's tiles in `public/tiles/` (about 160 MB, 4 s). Runs by itself when they are missing or out of date. |
+| `npm run tiles` | Prepare the city's tiles in `public/tiles/` (gzipped, about 45 MB; 15 s). Runs by itself when they are missing or out of date. |
 | `npm run future` | Fetch the city's plans for the new districts and write `public/data/future.json` (the stop of 2042). |
 | `node tools/photo-search.mjs "words"` | Lists candidate photos on Wikimedia Commons with licence, author and date. |
 | `npm run photos` | Fetches the photos listed in `src/places/photos.js` into `public/photos/`. |
@@ -137,6 +143,10 @@ Set up once, in the Cloudflare dashboard (Workers & Pages → Create → Import 
   Cloudflare. `npx wrangler deploy --dry-run` after a build checks it without publishing.
 - Node comes from `.node-version` (22). The build needs nothing outside the repository: the tiles are made from
   `public/data/` during the build (`vite.config.mjs`), and `sources/` is never needed.
+- Cloudflare compresses the JSON files, but not a file of a kind it does not know: the tiles are gzipped by
+  `tools/tiles.mjs` (271 MB down to 44 in December 2026) and unpacked in the page (`src/loading.js`). Their names
+  have no comma (`<column>_<row>.bin.gz`): Cloudflare answers a name with one with a redirect first.
+  `public/data/terrain.bin` (12 MB) goes as it is: gzip saves little on it (to 9.9 MB).
 - `public/_headers` (copied to `dist/`) lets browsers keep the scripts for a year (their names change with their
   contents); data, tiles, plans and photos are asked for again, so a regenerated city reaches visitors at once.
 - Cloudflare's free plan takes at most 20,000 files and 25 MiB per file; the build warns when a file comes near
