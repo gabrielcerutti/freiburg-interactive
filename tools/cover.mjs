@@ -1,11 +1,9 @@
 // The picture the page shows while it starts, over the whole screen: the city's plan of 1838 — the oldest stop of the
-// timeline — the sheet with its title, put together from that plan's tiles
+// timeline — as the whole sheet, its title and its street index included, put together from that plan's tiles
 // (public/plan/1838/, made by tools/plan.mjs from the city's scan; Datengrundlage: Stadt Freiburg, dl-de/by-2-0,
 // credited on the page). Nothing is drawn: the tiles are laid side by side as they are; the sheet, which lies turned
 // on the map (the plan is placed by its streets, north up), is turned upright by the angle of its own edges, measured
-// here, and cut inside its torn border, so it can fill the screen. The street index printed down its left side is cut
-// away too, so the screen is all map: the cut is made at the plan's frame line, found here as the darkest column of
-// pixels in that part of the sheet.
+// here, and cut inside its torn border, so it can fill the screen.
 //   node tools/cover.mjs  ->  public/cover/1838.webp
 // Run it again only if the plan's tiles change (npm run plan).
 import { mkdirSync, readFileSync, statSync } from 'node:fs';
@@ -33,16 +31,6 @@ const m = await sharp(upright).metadata();
 const cut = { left: Math.round(m.width * INSET), top: Math.round(m.height * INSET), width: Math.round(m.width * (1 - 2 * INSET)), height: Math.round(m.height * (1 - 2 * INSET)) };
 mkdirSync('public/cover', { recursive: true });
 const out = `public/cover/${KEY}.webp`;
-const sheet = await sharp(upright).extract(cut).flatten({ background: '#e9dfc4' }).resize({ width: WIDTH, withoutEnlargement: true }).png().toBuffer();
-// the frame line between the index and the map: the darkest column between 15 % and 25 % of the width
-const grey = await sharp(sheet).greyscale().raw().toBuffer({ resolveWithObject: true });
-const GW = grey.info.width, GH = grey.info.height;
-let line = 0, darkest = Infinity;
-for (let x = Math.round(GW * 0.15); x < GW * 0.25; x++) {
-  let sum = 0; for (let y = Math.round(GH * 0.2); y < GH * 0.8; y++) sum += grey.data[y * GW + x];
-  if (sum < darkest) { darkest = sum; line = x; }
-}
-const from = Math.max(0, line - Math.round(GW * 0.006)); // (a hair before it: the map keeps its printed border)
-await sharp(sheet).extract({ left: from, top: 0, width: GW - from, height: GH }).webp({ quality: 70 }).toFile(out);
+await sharp(upright).extract(cut).flatten({ background: '#e9dfc4' }).resize({ width: WIDTH, withoutEnlargement: true }).webp({ quality: 70 }).toFile(out);
 const done = await sharp(out).metadata();
-console.log(`${out}: the sheet turned ${(-angle).toFixed(1)}°, the index cut at ${(line / GW * 100).toFixed(1)} %, ${done.width} × ${done.height}, ${(statSync(out).size / 1024).toFixed(0)} KB (from ${tiles.length} tiles)`);
+console.log(`${out}: the sheet turned ${(-angle).toFixed(1)}°, ${done.width} × ${done.height}, ${(statSync(out).size / 1024).toFixed(0)} KB (from ${tiles.length} tiles)`);
