@@ -8,6 +8,11 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="loading"> <!-- (until the city stands: src/loading.js) -->
+    <!-- while the page starts: the city's plan of 1838 on the paper (tools/cover.mjs); the view fades in over it -->
+    <figure id="cover" aria-hidden="true">
+      <img src="/cover/1838.webp" alt="" width="1600" height="1521" />
+      <figcaption>Plan der Stadt Freiburg im Breisgau, 1838 · Datengrundlage: Stadt Freiburg, www.freiburg.de (dl-de/by-2-0)</figcaption>
+    </figure>
     <div id="app"></div>
     <div id="labels"></div>
 
@@ -63,8 +68,6 @@
     </aside>
 
     <script>
-      // ?start=paper (a trial of the first view, src/main.js): paper behind the loading line from the very start
-      if (/[?&]start=[^&]*\bpaper\b/.test(location.search)) document.body.classList.add('start-paper');
       // If the viewer cannot start, say why instead of "Loading…" for ever. (Only while it is still loading: the
       // first message stays.)
       function failed(message) {

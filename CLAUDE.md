@@ -25,7 +25,7 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
   it prints the shader error, the frame time and the memory, and stops by itself if memory runs away.
 - Photos: add the Commons file and a caption to `src/places/photos.js`, run `npm run photos`, and LOOK at the picture
   before writing the caption: a title can be wrong about what it shows.
-- `public/data/` and `public/plan/` are generated (`npm run osm`, `npm run city`, `npm run plan`, `npm run ages`): don't edit them by hand.
+- `public/data/`, `public/plan/` and `public/cover/` are generated (`npm run osm`, `npm run city`, `npm run plan`, `npm run ages`, `node tools/cover.mjs`): don't edit them by hand.
 - The timeline has one stop ahead, **2042** (`src/future.js`, `tools/future.mjs` -> `public/data/future.json`): the
   city's planning law for Dietenbach's first phase and Kleineschholz as pale blocks, said to be neither buildings
   nor designs. Rules in `CONTRIBUTING.md`, «The stop that lies ahead». Do not add stops: the owner wants the

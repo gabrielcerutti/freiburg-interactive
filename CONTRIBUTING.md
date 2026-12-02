@@ -51,6 +51,7 @@ Do not edit `public/data/` or `public/plan/` by hand.
 |---|---|---|
 | `public/data/terrain.*` | `npm run terrain` | open terrain tiles, over `BOUNDS` (`src/geo.js`) |
 | `public/plan/<year>/` (a small picture and tiles), `plans.json` | `npm run plan` | the city's historical plans (its map service), over the same area |
+| `public/cover/1838.webp` (the plan of 1838, whole, shown while the page starts) | `node tools/cover.mjs` | the tiles of `public/plan/1838/`: run it again after `npm run plan` |
 | `public/data/city.json` | `npm run city` | `sources/osm/` and `src/places/osm-ids.js` |
 | `public/data/future.json` | `npm run future` | the city's open plan data for Dietenbach's first phase and Kleineschholz (`tools/future.mjs` names each source); `sources/future/` holds the downloads |
 | `public/data/ages.json` | `npm run ages` | `city.json`, the plans, and the places' `since` / `until` / `footprint` |
