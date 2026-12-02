@@ -1,0 +1,13 @@
+// How Cloudflare publishes the viewer (README.md, «Publishing»): a Worker that only serves the static build.
+// Cloudflare builds `main` on every push (`npm run build`) and then runs `npx wrangler deploy`, which reads this file.
+// There is no code that runs on Cloudflare: every request is answered with a file from dist/ (cache rules: public/_headers).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "freiburg-interactive",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./dist",
+    // an address that is no file gets a 404 instead of the viewer's page
+    "not_found_handling": "404-page"
+  }
+}

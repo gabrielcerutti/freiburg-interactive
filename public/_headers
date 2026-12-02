@@ -1,4 +1,4 @@
-# Cache rules for Cloudflare Pages (copied to dist/ by the build; see README.md, «Publishing»).
+# Cache rules for Cloudflare (copied to dist/ by the build; see README.md, «Publishing»).
 # The scripts and styles carry a hash of their contents in their names, so they never change under a name.
 # Everything else (data, tiles, plans, photos) keeps the default: the browser asks again and gets a short
 # "not modified" when nothing changed, so a regenerated city reaches visitors on their next visit.

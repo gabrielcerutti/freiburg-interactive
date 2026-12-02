@@ -120,26 +120,31 @@ source you can reopen (a page, a photo, OSM), and the file says which. What had 
 ## Publishing
 
 The site is a static build (`npm run build` → `dist/`, about 460 MB in 1,600 files), published on
-[Cloudflare Pages](https://pages.cloudflare.com/), which builds it from this repository on every push to `main`.
-Its free plan has no traffic limit, which matters here: one visit that moves through the city and the years can
-download a good part of those 460 MB.
+Cloudflare as a [Worker that only serves static files](https://developers.cloudflare.com/workers/static-assets/):
+Cloudflare builds it from this repository on every push to `main`. Serving files that way is free with no traffic
+limit, which matters here: one visit that moves through the city and the years can download a good part of those
+460 MB.
 
-Set up once, in the Cloudflare dashboard (Workers & Pages → Create → Pages → Connect to Git → this repository):
+Set up once, in the Cloudflare dashboard (Workers & Pages → Create → Import a repository → this repository):
 
 | Setting | Value |
 |---|---|
 | Production branch | `main` |
-| Framework preset | None |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 
+- `wrangler.jsonc` says what is published: the Worker's name and the folder it serves (`dist/`); no code runs on
+  Cloudflare. `npx wrangler deploy --dry-run` after a build checks it without publishing.
 - Node comes from `.node-version` (22). The build needs nothing outside the repository: the tiles are made from
   `public/data/` during the build (`vite.config.mjs`), and `sources/` is never needed.
 - `public/_headers` (copied to `dist/`) lets browsers keep the scripts for a year (their names change with their
   contents); data, tiles, plans and photos are asked for again, so a regenerated city reaches visitors at once.
 - Cloudflare's free plan takes at most 20,000 files and 25 MiB per file; the build warns when a file comes near
   (`public/data/city.json`, 22 MiB in December 2026, grows with the map) — `CONTRIBUTING.md`, «Known limits».
-- A push that changes nothing a visitor sees still rebuilds (500 builds a month are free).
+- A push that changes nothing a visitor sees still rebuilds and redeploys (the free plan's build allowance is shown
+  in the dashboard).
+- Cloudflare Pages would do as well (same limits, an address on `pages.dev`, no `wrangler.jsonc`); the Worker was
+  chosen in December 2026 because Cloudflare now builds new projects that way.
 
 ## Data and licences
 
