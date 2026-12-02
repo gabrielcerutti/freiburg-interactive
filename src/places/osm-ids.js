@@ -1,6 +1,8 @@
 // Which OpenStreetMap building outlines belong to each hand-made place. tools/city.mjs tags these outlines (and every
 // building:part inside them) with the place's key; the generic city then leaves them out and the place file decides
 // what to draw with them. Kept apart from the place files so the Node tools can read it without loading three.js.
+// List OUTLINES (building=*), never the ids of building:parts: a part is tagged only through the outline it lies in,
+// so a place that lists its parts alone gets nothing («OSM parts missing from city.json» after `npm run city`).
 export const PLACE_OSM = {
   // "Münster Unserer Lieben Frau", https://www.openstreetmap.org/way/110404213
   muenster: ['w110404213'],
@@ -83,11 +85,11 @@ export const PLACE_OSM = {
   kornhaus: ['w32657103'],
   // "Lorettokapelle" (https://www.openstreetmap.org/way/126094789, building=chapel): the three chapels in one outline.
   lorettokapelle: ['w126094789'],
-  // "Sankt Martin" (https://www.openstreetmap.org/way/106951792, building=church): its building:parts — the nave with the
-  // choir, the tower, the two aisles, the stair turret, nine buttresses and the two low buildings against the choir.
-  'sankt-martin': ['w550988481', 'w251679089', 'w1534650827', 'w1534650828', 'w551122512', 'w551104990', 'w551175512',
-    'w951576330', 'w951576331', 'w951576332', 'w951576333', 'w951576334', 'w951576335', 'w951576336', 'w951576337', 'w951576338'],
-  // "Universitätskirche" (https://www.openstreetmap.org/way/106950622, building=church): its building:parts — the nave,
-  // the choir and its rounded end, and the tower's two parts (its stone shaft and its onion).
-  universitaetskirche: ['w550739050', 'w550739049', 'w550739048', 'w550742107', 'w550742108'],
+  // "Sankt Martin" (https://www.openstreetmap.org/way/106951792, building=church): the outline, which brings its
+  // building:parts with it (tools/city.mjs gives a part the place of the outline it lies in, never by its own id) —
+  // the nave with the choir, the tower, the two aisles, the stair turret, nine buttresses, two low buildings.
+  'sankt-martin': ['w106951792'],
+  // "Universitätskirche" (https://www.openstreetmap.org/way/106950622, building=church): the outline, and so its parts —
+  // the nave, the choir and its rounded end, and the tower's two parts (its stone shaft and its onion).
+  universitaetskirche: ['w106950622'],
 };

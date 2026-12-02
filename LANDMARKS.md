@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 20 of them made.
+districts, 22 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -25,11 +25,8 @@ a building, not in OpenStreetMap). One line each: what, where, who asked.
 
 - **Made, though the list below still shows them open**: the Europa-Park Stadion (`europa-park-stadion`) and the
   Dreisamstadion (`dreisamstadion`). OpenStreetMap's entry with the Wikidata item is the stadium's area, not a
-  building; the models stand on the outlines of the stands. So are Sankt Martin (`sankt-martin`) and the
-  Universitätskirche (`universitaetskirche`): the list has each church's outline, the models stand on its parts.
+  building; the models stand on the outlines of the stands.
 - The Hildaturm (`hildaturm`) includes the curved building against it (OSM way 126094819), which the list does not name.
-- The Kornhaus, the Lorettokapelle, Sankt Martin and the Universitätskirche were made on the second machine
-  (1 December 2026): they appear in the viewer once `npm run city` has run with them.
 <!-- by hand: to here -->
 
 ## By district
@@ -74,7 +71,7 @@ On the map.
 | ⬜ | Museum Natur und Mensch | museum |  | [w23235540](https://www.openstreetmap.org/way/23235540) | [Q1970389](https://www.wikidata.org/wiki/Q1970389) |
 | ⬜ | Peterhof | university |  | [w105521683](https://www.openstreetmap.org/way/105521683) | [Q2079474](https://www.wikidata.org/wiki/Q2079474) |
 | ⬜ | Planetarium Freiburg | attraction |  | [n1583902659](https://www.openstreetmap.org/node/1583902659) | [Q30092246](https://www.wikidata.org/wiki/Q30092246) |
-| ⬜ | Sankt Martin | church |  | [w106951792](https://www.openstreetmap.org/way/106951792) | [Q130173](https://www.wikidata.org/wiki/Q130173) |
+| ✅ | Sankt Martin (`sankt-martin`) | church |  | [w106951792](https://www.openstreetmap.org/way/106951792) | [Q130173](https://www.wikidata.org/wiki/Q130173) |
 | ✅ | Schwabentor (`schwabentor`) | city_gate |  | [w129932309](https://www.openstreetmap.org/way/129932309) | [Q2252613](https://www.wikidata.org/wiki/Q2252613) |
 | ⬜ | Schwarzes Kloster | school |  | [w284050685](https://www.openstreetmap.org/way/284050685) | [Q15852266](https://www.wikidata.org/wiki/Q15852266) |
 | ⬜ | Schwarzwaldcity | retail |  | [w285561974](https://www.openstreetmap.org/way/285561974) | [Q107959099](https://www.wikidata.org/wiki/Q107959099) |
@@ -83,7 +80,7 @@ On the map.
 | ⬜ | Stadtarchiv | archive |  | [w99418295](https://www.openstreetmap.org/way/99418295) | [Q2326557](https://www.wikidata.org/wiki/Q2326557) |
 | ✅ | Theater Freiburg (`theater`) | theatre |  | [w113767229](https://www.openstreetmap.org/way/113767229) | [Q1727716](https://www.wikidata.org/wiki/Q1727716) |
 | ✅ | Universitätsbibliothek (`universitaetsbibliothek`) | university | 2015 | [w219971985](https://www.openstreetmap.org/way/219971985) | [Q2496308](https://www.wikidata.org/wiki/Q2496308) |
-| ⬜ | Universitätskirche | church |  | [w106950622](https://www.openstreetmap.org/way/106950622) | [Q2496372](https://www.wikidata.org/wiki/Q2496372) |
+| ✅ | Universitätskirche (`universitaetskirche`) | church |  | [w106950622](https://www.openstreetmap.org/way/106950622) | [Q2496372](https://www.wikidata.org/wiki/Q2496372) |
 | ⬜ | Zum Roten Bären | hotel | 1120 | [r1548463](https://www.openstreetmap.org/relation/1548463) | [Q229591](https://www.wikidata.org/wiki/Q229591) |
 
 ### Betzenhausen
