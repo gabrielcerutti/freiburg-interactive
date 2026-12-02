@@ -1,17 +1,17 @@
 // While the page starts: the line in the middle (#status) says what it is doing, with a bar under it — the map's files
 // as they arrive, the ground, the landmarks, then the buildings in sight — and the controls wait. They are marked
-// `inert` in index.html (dimmed, and neither a click nor a key reaches them: before the city is there, a year or a
-// search has nothing to work on), and the labels stay hidden (body.loading, src/style.css) until the city stands.
+// `inert` in index.html and hidden (body.loading, src/style.css): before the city is there, a year or a search has
+// nothing to work on, and over the plan of 1838 they only covered it. The labels stay hidden too until the city stands.
 
 export function createLoading(el) {
-  el.innerHTML = '<span class="what"></span><span class="bar" hidden><i></i></span>';
+  el.innerHTML = '<span class="what"></span><span class="bar"><i></i></span>';
   const what = el.querySelector('.what'), bar = el.querySelector('.bar'), fill = bar.firstElementChild;
   return {
-    /** what is being done, and how far along (0–1; none: no bar) */
+    /** what is being done, and how far along (0–1; none: a piece of bar goes to and fro — src/style.css — as the page may be too busy to say more) */
     say(text, fraction) {
       if (el.classList.contains('failed')) return; // (a failure, once said, stays: index.html)
-      what.textContent = text; bar.hidden = fraction == null;
-      if (fraction != null) fill.style.width = `${(Math.min(1, Math.max(0, fraction)) * 100).toFixed(1)}%`;
+      what.textContent = text; bar.classList.toggle('busy', fraction == null);
+      fill.style.width = fraction == null ? '' : `${(Math.min(1, Math.max(0, fraction)) * 100).toFixed(1)}%`;
     },
     /** everything is there: the line goes, the controls wake, the labels fade in */
     done() {

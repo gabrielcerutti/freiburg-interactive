@@ -71,9 +71,11 @@ when one changes). A panel that scrolls fades out at its foot while there is mor
 
 While the page starts (`src/loading.js`), a line in the middle says what it is doing, with a bar: the map's files as
 they arrive (their sizes are written into the tiles' index), then the ground, the landmarks and the buildings in
-sight. The city's tiles start coming at once, alongside the map's files. Until the city stands, the controls marked
-`inert data-wait` in `index.html` are dimmed and take no click or key (a new control that needs the city gets the
-same two attributes), and the labels stay hidden; they come in with the first frame drawn.
+sight; in a step that cannot say how far along it is (the page is too busy), a piece of bar goes to and fro. The
+city's tiles start coming at once, alongside the map's files. Until the city stands only the title and that line are
+shown: the controls marked `inert data-wait` in `index.html` take no click or key and, with the years and the «?»,
+are hidden (`body.loading`, `src/style.css`; a new control that needs the city gets the same two attributes and a
+place in that rule), and the labels stay hidden; they all come in with the first frame drawn.
 
 The first view: while the map's files arrive, the city's plan of 1838 — the whole sheet, title and street index
 included, the oldest stop of the timeline — fills the screen behind the loading line, turned upright (`public/cover/1838.webp`, put

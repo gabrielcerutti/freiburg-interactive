@@ -421,7 +421,7 @@ const lookButton = document.getElementById('look');
 let inkTarget = 0;
 function setLook(ink) {
   inkTarget = ink ? 1 : 0;
-  lookButton.textContent = ink ? 'Colour' : 'Ink';
+  // (its name stays: dark when on, like the other buttons)
   lookButton.setAttribute('aria-pressed', String(ink));
   document.body.classList.toggle('ink', ink);
 }
