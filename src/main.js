@@ -327,9 +327,19 @@ landmarkList = createLandmarkList(document.getElementById('places'), document.ge
 });
 landmarkList.update('today'); landmarkList.mark(selected);
 fadeWhenMore(document.querySelector('#places .list'));
+// (the row of years, where it is wider than the screen — a phone: it scrolls sideways, and fades out at the edge where
+// there are more years to swipe to — src/style.css)
+timeline.then(() => {
+  const row = document.querySelector('#timeline .years'); if (!row) return;
+  const check = () => { row.classList.toggle('more-left', row.scrollLeft > 4); row.classList.toggle('more-right', row.scrollLeft + row.clientWidth < row.scrollWidth - 4); };
+  row.addEventListener('scroll', check, { passive: true }); new ResizeObserver(check).observe(row); check();
+});
 // (how tall the years are, note and all: where they sit at the bottom, the left column ends above them — src/style.css)
 const timelineEl = document.getElementById('timeline');
 new ResizeObserver(() => document.documentElement.style.setProperty('--timeline-h', `${Math.ceil(timelineEl.getBoundingClientRect().height)}px`)).observe(timelineEl);
+// (and how tall the title over the search is, and the year tag that stands in its place with «Panels» off: on a phone
+// the card opens under them — src/style.css)
+for (const [q, v] of [['.head', '--head-h'], ['#year-tag', '--tag-h']]) { const el = document.querySelector(q); new ResizeObserver(() => document.documentElement.style.setProperty(v, `${Math.ceil(el.getBoundingClientRect().height)}px`)).observe(el); }
 // (where the panels are on screen, for the labels to keep out from under them: measured again only when one moves,
 // opens or closes — not every frame)
 const PANELS = ['.head', '#search-note', '#places', '#timeline', '#card', '#about', '#about-button', '#year-tag', '.tools'].map((q) => document.querySelector(q)).filter(Boolean);
@@ -359,7 +369,9 @@ const pickAt = (ev) => {
 };
 let down = null;
 renderer.domElement.addEventListener('pointerdown', (ev) => { down = [ev.clientX, ev.clientY]; });
-renderer.domElement.addEventListener('pointerup', (ev) => {
+// (on the click, not on pointerup: a phone sends its tap as a click after the finger lifts, to whatever is under it by
+// then — a card opened on pointerup lay there, and its first photo opened at once)
+renderer.domElement.addEventListener('click', (ev) => {
   if (!down || Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 5) return; // (a drag, not a click)
   const hit = pickAt(ev); if (hit) select(hit);
 });

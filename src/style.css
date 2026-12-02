@@ -85,6 +85,10 @@ body.loading #labels { opacity: 0; visibility: hidden; } /* (they are made befor
 #timeline { position: fixed; top: 18px; left: calc(362px + (100vw - 362px - 436px) / 2); transform: translateX(-50%); max-width: calc(100vw - 36px); display: flex; flex-direction: column; }
 #timeline[hidden] { display: none; }
 #timeline .years { display: flex; max-width: 100%; overflow-x: auto; }
+/* (where the row is too wide for the screen, it fades out at the side where there are more years: src/main.js) */
+#timeline .years.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+#timeline .years.more-left { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); }
+#timeline .years.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
 #timeline .years button { flex: 1 0 auto; font: inherit; font-size: 16px; color: var(--ink); background: none; border: 0; border-left: 1px solid var(--edge); padding: 0 14px; height: var(--row); cursor: pointer; white-space: nowrap; }
 #timeline .years button:first-child { border-left: 0; }
 #timeline .years button:hover, #timeline .more:hover { background: #fffaf0; }
@@ -189,6 +193,10 @@ body.clean #year-tag { opacity: 1; visibility: visible; }
   .tools #fullscreen { display: none; }
   body.listing #timeline { display: none; }
   body.listing .left { bottom: 72px; }
+  /* (the card: under the title — or under the year tag that stands in its place with «Panels» off — as wide as the
+     years, and ending above them; --head-h and --tag-h are measured in the page, src/main.js) */
+  #card { top: calc(32px + var(--head-h, 90px)); left: 18px; right: 18px; width: auto; max-height: calc(100vh - 32px - var(--head-h, 90px) - 42px - var(--button) - var(--timeline-h, 70px)); max-height: calc(100dvh - 32px - var(--head-h, 90px) - 42px - var(--button) - var(--timeline-h, 70px)); }
+  body.clean #card { top: calc(30px + var(--tag-h, 40px)); max-height: calc(100vh - 30px - var(--tag-h, 40px) - 28px - var(--button)); max-height: calc(100dvh - 30px - var(--tag-h, 40px) - 28px - var(--button)); }
 }
 @media (max-width: 400px) { .tools { right: 12px; gap: 7px; } .tools button { font-size: 14px; padding: 0 7px; } }
 body.ink .head, body.ink #card, body.ink #timeline, body.ink #year-tag, body.ink #places, body.ink .label:not(.found), body.ink #search-note, body.ink #about, body.ink #about-button, body.ink .tools button:not([aria-pressed='true']) { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--edge); }
@@ -218,8 +226,15 @@ body.ink .head, body.ink #card, body.ink #timeline, body.ink #year-tag, body.ink
    window's height, and the picture is fitted inside it. (Sized only by its picture, an upright photo made it taller
    than the window; sized only by the window — 66vh — a phone, narrow and tall, left wide empty bands above and below.
    dvh: the height one sees, without the address bar of a phone's browser, which vh counts in.) */
-#viewer .stage { position: relative; flex: 0 1 auto; width: 100%; aspect-ratio: 3 / 2; max-height: 66vh; max-height: 66dvh; min-height: 180px; background: #e9e0cc; border: 1px solid var(--edge); }
-@media (max-width: 700px) { #viewer { padding: 10px; } #viewer .frame { padding: 10px 12px; max-height: calc(100dvh - 20px); } #viewer h2 { font-size: 19px; } }
+#viewer .stage { position: relative; flex: 0 1 auto; width: 100%; aspect-ratio: var(--ratio, 3 / 2); max-height: 66vh; max-height: 66dvh; min-height: 180px; background: #e9e0cc; border: 1px solid var(--edge); }
+/* (on a phone: the whole screen, the picture as large as what is left over by the name, the caption and the
+   thumbnails — the same size whatever the photo's shape) */
+@media (max-width: 700px) {
+  #viewer { padding: 0; }
+  #viewer .frame { width: 100%; height: 100vh; height: 100dvh; max-height: none; padding: 10px 12px 12px; border: 0; box-shadow: none; }
+  #viewer h2 { font-size: 19px; }
+  #viewer .stage { flex: 1 1 0; aspect-ratio: auto; max-height: none; }
+}
 #viewer .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
 #viewer .nav {
   position: absolute; z-index: 1; /* (over the picture, which comes after «‹» and, as wide as the stage, would hide it) */ top: 50%; transform: translateY(-50%); width: 40px; height: 56px; font-size: 30px; line-height: 1; cursor: pointer;
