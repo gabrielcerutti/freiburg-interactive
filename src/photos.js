@@ -55,6 +55,7 @@ export function openViewer(photos, at = 0, title = '') {
     i = (k + photos.length) % photos.length;
     const p = photos[i];
     img.src = url(p.src); img.alt = p.caption;
+    if (p.width && p.height) img.parentElement.style.aspectRatio = `${p.width} / ${p.height}`; // (the stage takes the photo's shape: src/style.css)
     root.querySelector('.caption').textContent = p.caption;
     root.querySelector('.credit').innerHTML = creditHtml(p);
     root.querySelector('.where').textContent = many ? `${i + 1} / ${photos.length}` : '';
