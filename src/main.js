@@ -288,7 +288,7 @@ landmarkList = createLandmarkList(document.getElementById('places'), document.ge
   onOpen: () => { if (!panelsOn) setPanels(true); }, // (the list is one of the panels)
 });
 landmarkList.update('today'); landmarkList.mark(selected);
-fadeWhenMore(document.getElementById('places'));
+fadeWhenMore(document.querySelector('#places .list'));
 // (how tall the years are, note and all: where they sit at the bottom, the left column ends above them — src/style.css)
 const timelineEl = document.getElementById('timeline');
 new ResizeObserver(() => document.documentElement.style.setProperty('--timeline-h', `${Math.ceil(timelineEl.getBoundingClientRect().height)}px`)).observe(timelineEl);

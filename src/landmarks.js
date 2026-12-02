@@ -19,11 +19,11 @@ export function createLandmarkList(el, button, entries, districts, { onPick, onO
   }
   const names = [...groups.keys()].sort((a, b) => (a === OTHER) - (b === OTHER) || a.localeCompare(b, 'de'));
   const rows = new Map();
-  el.innerHTML = `<header><h2>Landmarks</h2><span class="count">${entries.length}</span></header>`
+  el.innerHTML = `<header><h2>Landmarks</h2><span class="count">${entries.length}</span></header><div class="list">`
     + names.map((d) => {
       const list = groups.get(d).sort((a, b) => a.place.name.localeCompare(b.place.name, 'de'));
       return `<section><h3>${esc(d)}</h3><ul>${list.map((e) => `<li><button type="button" data-key="${esc(e.place.key)}">${esc(e.place.name)}<small>${esc(e.place.card?.years ?? '')}</small></button></li>`).join('')}</ul></section>`;
-    }).join('');
+    }).join('') + '</div>'; // (the list scrolls under its header, and fades at its foot: src/style.css)
   for (const b of el.querySelectorAll('button[data-key]')) rows.set(b.dataset.key, b);
   el.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-key]'); if (!b) return;
