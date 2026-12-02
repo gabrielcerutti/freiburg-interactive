@@ -38,9 +38,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper)
 body.loading :is(#search, #timeline, .tools button)::after { opacity: 0.6; }
 /* While the page starts: the plan of 1838 on paper (#cover, tools/cover.mjs), and the view fades in over it as soon as
    the ground is drawn (body.drawn, src/main.js); the sheet goes once the city stands */
-#cover { position: fixed; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 110px 24px 80px; pointer-events: none; transition: opacity 0.9s, visibility 0.9s; }
-#cover img { flex: 0 1 auto; min-height: 0; max-width: min(100%, 1100px); width: auto; height: auto; object-fit: contain; opacity: 0.62; mix-blend-mode: multiply; }
-#cover figcaption { flex: none; margin-top: 10px; font-size: 12.5px; font-style: italic; color: var(--edge); text-align: center; }
+#cover { position: fixed; inset: 0; margin: 0; pointer-events: none; transition: opacity 0.9s, visibility 0.9s; }
+/* (over the whole screen, cut at the edges as needed; held by its top edge, where the sheet's title is) */
+#cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: 0.78; }
+#cover figcaption { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: calc(100vw - 36px); padding: 3px 10px; background: var(--paper); font-size: 12.5px; font-style: italic; color: var(--edge); text-align: center; }
 body:not(.loading) #cover { opacity: 0; visibility: hidden; }
 #app { transition: opacity 0.9s; }
 body.loading:not(.drawn) #app { opacity: 0; }

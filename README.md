@@ -76,7 +76,7 @@ sight. The city's tiles start coming at once, alongside the map's files. Until t
 same two attributes), and the labels stay hidden; they come in with the first frame drawn.
 
 The first view: while the map's files arrive, the city's plan of 1838 — the whole sheet, title and street index
-included, the oldest stop of the timeline — lies on paper behind the loading line (`public/cover/1838.webp`, put
+included, the oldest stop of the timeline — fills the screen behind the loading line, turned upright (`public/cover/1838.webp`, put
 together from that plan's tiles by `node tools/cover.mjs`, credited under it). As soon as the ground is laid
 (streets, water, woods) it is drawn and fades in over the sheet; the buildings and the landmarks, held under it
 meanwhile, rise out of it together once all in sight have arrived — the timeline's own rise, from a stop at which
@@ -92,7 +92,7 @@ Coordinates (`src/geo.js`): metres from the Münster; x east, y up, z south.
 | `npm run plan` | Download the old plans and build `public/plan/`. |
 | `npm run ages` | Read the plans under every building and write `public/data/ages.json` (`-- --debug` also writes pictures of what was read into `shots/`). |
 | `npm run tiles` | Prepare the city's tiles in `public/tiles/` (gzipped, about 45 MB; 15 s). Runs by itself when they are missing or out of date. |
-| `node tools/cover.mjs` | Put the plan of 1838 together, whole, as the picture the page shows while it starts (`public/cover/1838.webp`, 225 KB). Again only if that plan's tiles change. |
+| `node tools/cover.mjs` | Put the plan of 1838 together, the whole sheet turned upright, as the picture that fills the screen while the page starts (`public/cover/1838.webp`, about 410 KB). Again only if that plan's tiles change. |
 | `npm run future` | Fetch the city's plans for the new districts and write `public/data/future.json` (the stop of 2042). |
 | `node tools/photo-search.mjs "words"` | Lists candidate photos on Wikimedia Commons with licence, author and date. |
 | `npm run photos` | Fetches the photos listed in `src/places/photos.js` into `public/photos/`. |
