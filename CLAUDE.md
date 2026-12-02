@@ -43,6 +43,10 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 - No absolute paths or personal details (names, emails) in files or commits: the repository will be public.
 - Photos only if public domain or freely licensed, with a record of where they came from.
 
+- **Published** on Cloudflare Pages, built from `main` on every push (`README.md`, «Publishing»): a push is a
+  release. `npm run build` must work from a clean clone without `sources/`, every file in `dist/` stays under
+  25 MiB (the build warns), and `public/_headers` holds the cache rules.
+
 ## On a new machine
 
 - Node 22 or newer, then `npm install`. The viewer runs straight away: everything it shows (`public/`) is in the

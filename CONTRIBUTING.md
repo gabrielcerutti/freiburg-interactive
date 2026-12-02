@@ -238,6 +238,11 @@ says how). Whatever an assistant writes is held to the same rules: sources opene
   hills, look at the Schlossberg. No tree of a wood stands within 4 m of a building's footprint (`CLEAR`), so none
   grows through a wall; a landmark drawn wider than its OSM outline (the Bismarckturm) can still have a crown at
   its foot.
+- **The size of one file, for publishing.** Cloudflare Pages, where the site is published (`README.md`,
+  «Publishing»), takes no file over 25 MiB. `public/data/city.json` was 22 MiB in December 2026 and grows with the
+  map and with every landmark's tags; the build warns from 23 MiB (`vite.config.mjs`). When it gets there: split
+  the file (by district, or the outlines apart from the rest), or let the viewer load only the tiles it already
+  streams and drop what it no longer needs from `city.json`.
 - **Phones.** The page lays itself out for a phone (the buttons, the years, the list and the card fit a screen 360 px
   wide), but the viewer itself has not been tried on one. With the map at full size it peaks at about 3.5–4 GB in
   the desktop test browser, more than a phone's browser gives a page (often 1–2 GB; on an iPhone the page is closed

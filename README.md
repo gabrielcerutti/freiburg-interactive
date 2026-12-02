@@ -117,6 +117,30 @@ screenshots (`node tools/shot.mjs`).
 source you can reopen (a page, a photo, OSM), and the file says which. What had to be made up for the model to close
 (the pattern of the tracery, a hidden side) goes under `assumptions`, and the card says so to the reader too.
 
+## Publishing
+
+The site is a static build (`npm run build` → `dist/`, about 460 MB in 1,600 files), published on
+[Cloudflare Pages](https://pages.cloudflare.com/), which builds it from this repository on every push to `main`.
+Its free plan has no traffic limit, which matters here: one visit that moves through the city and the years can
+download a good part of those 460 MB.
+
+Set up once, in the Cloudflare dashboard (Workers & Pages → Create → Pages → Connect to Git → this repository):
+
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+
+- Node comes from `.node-version` (22). The build needs nothing outside the repository: the tiles are made from
+  `public/data/` during the build (`vite.config.mjs`), and `sources/` is never needed.
+- `public/_headers` (copied to `dist/`) lets browsers keep the scripts for a year (their names change with their
+  contents); data, tiles, plans and photos are asked for again, so a regenerated city reaches visitors at once.
+- Cloudflare's free plan takes at most 20,000 files and 25 MiB per file; the build warns when a file comes near
+  (`public/data/city.json`, 22 MiB in December 2026, grows with the map) — `CONTRIBUTING.md`, «Known limits».
+- A push that changes nothing a visitor sees still rebuilds (500 builds a month are free).
+
 ## Data and licences
 
 - Code: MIT (`LICENSE`).
