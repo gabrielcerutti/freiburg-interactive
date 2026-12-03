@@ -191,4 +191,11 @@ export const PHOTOS = {
     { file: 'File:Entendenkmal im Freiburger Stadtgarten, nach der Ursprungskeramik von Richard Bampi erneuerte Kopie 9.jpg', caption: 'The Erpel on its pond in August 2021: the copy in limestone set up that year after Richard Bampi’s ceramic of 1953, with real ducks round it; beyond the reeds and the lawn, the open front of the pavilion.' },
     { file: 'File:Stadtgarten (Freiburg im Breisgau) um 1900.jpg', caption: 'The Stadtgarten in about 1900: a fountain with jets in a stone basin, garden statues and vases, palms, a music pavilion with a domed roof behind, and at the back the gable of the Kunst- und Festhalle, which the raid of 1944 destroyed.' },
   ],
+  'schlossbergbahn': [
+    { file: 'File:Schlossbergbahn.jpg', caption: 'The upper station in July 2012: bare concrete, its roof slanting up towards the valley, the glazed end where the track runs in; the car on its way up the steel track on its posts, and below, the lawns of the Stadtgarten.' },
+    { file: 'File:Schloßbergbahn (Freiburg im Breisgau) jm2509.jpg', caption: 'Looking down the track in March 2014: the steel lattice girder with its two rails on angled steel posts, the blue car halfway, and the girder carried high over the road below.' },
+    { file: 'File:Talstation der Schlossbergbahn mit Kiosk im Freiburger Stadtgarten 4.jpg', caption: 'The valley station in the Stadtgarten in July 2015: the grey concrete building of 1968 with «SCHLOSSBERG-BAHN» in letters on it, a row of glass blocks and a planted roof, and the kiosk under its blue awning, with people sitting in front.' },
+    { file: 'File:Landappbw 1000406 1823 Seilbahn Schlossbergbahn Freiburg.jpg', caption: 'Building the inclined lift, photographed in June 2008 according to Wikimedia Commons: the steel posts braced in pairs, the girder climbing the cleared slope, a worker walking up it, and the upper station under scaffolding.' },
+    { file: 'File:Freiburg Schlossbergbahn von unten - W134Nr.084026c - Willy Pragher.jpg', caption: 'The cable car that came before it, on 8 August 1968, photographed by Willy Pragher: its small gondolas on the ropes, the steel lattice pylons up the hill, and people waiting at the entrance below.' },
+  ],
 };

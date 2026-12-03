@@ -13,6 +13,7 @@
 //   places     buildings that belong to a hand-made place (src/places/) are tagged with that place's key, so the
 //              generic city leaves them out and the place decides what to do with them.
 //   ground     streets, squares, railways/tram, water (including the Bächle) and green areas, for the ground map.
+//   lifts      the funicular tracks and their stations, for the place that draws them (not the ground).
 // Data © OpenStreetMap contributors, ODbL.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { toWorld } from '../src/geo.js';
@@ -179,6 +180,18 @@ for (const e of read('streets')) {
 // (what runs underground is not drawn: tunnels, and below, culverted streams)
 const underground = (e) => e.tags?.tunnel && e.tags.tunnel !== 'building_passage' && e.tags.tunnel !== 'no';
 const rail = read('rail').filter((e) => e.geometry && !underground(e)).map((e) => ({ kind: e.tags.railway, gauge: (num(e.tags.gauge) ?? 1435) / 1000, pts: lines(e) }));
+// lifts: funiculars and inclined lifts (the Schlossbergbahn), with their stations — not drawn by the city, but read
+// by the hand-made place that draws them (src/places/schlossbergbahn.js). The layer came later than the others: a
+// machine that has not downloaded it yet is told to.
+let liftLayer;
+try { liftLayer = read('lifts'); } catch { console.error('sources/osm/lifts.json is missing: run node tools/osm.mjs (it downloads only the layers that are not there)'); process.exit(1); }
+const lifts = liftLayer.flatMap((e) => {
+  const t = e.tags ?? {}, name = t.name ?? null;
+  if (e.type === 'way' && t.railway === 'funicular' && e.geometry) return [{ id: `w${e.id}`, kind: 'track', name, gauge: num(t.gauge) / 1000 || null, bridge: t.bridge === 'yes', covered: t.covered === 'yes', pts: lines(e) }];
+  if (e.type === 'way' && t.public_transport === 'station' && e.geometry) return [{ id: `w${e.id}`, kind: 'station', name, ring: closeOff(lines(e)) }];
+  if (e.type === 'node' && t.railway === 'halt') return [{ id: `n${e.id}`, kind: 'stop', name, at: toWorld(e.lat, e.lon).map(cm) }];
+  return [];
+});
 
 const WATER_W = { river: 20, canal: 3, stream: 2, ditch: 0.6, drain: 0.6 }; // (the Bächle are ditches/drains, about half a metre wide)
 const waterLines = [], waterAreas = [];
@@ -207,11 +220,11 @@ const green = greens.flatMap((e) => polygons(e).map((rings) => ({ kind: e.tags.l
 mkdirSync('public/data', { recursive: true });
 // (the date of the OpenStreetMap data it is made from — the download's, not the day it was made: two machines
 // compare their cities by it; the oldest layer counts)
-const osmDate = ['buildings', 'parts', 'streets', 'rail', 'water', 'trees', 'vineyards', 'green'].map((n) => { try { return JSON.parse(readFileSync(`sources/osm/${n}.json`, 'utf8')).osm3s?.timestamp_osm_base; } catch { return null; } }).filter(Boolean).sort()[0] ?? null;
-const out = { source: '© OpenStreetMap contributors, ODbL', osmDate, buildings, streets, squares, rail, waterLines, waterAreas, green, trees };
+const osmDate = ['buildings', 'parts', 'streets', 'rail', 'lifts', 'water', 'trees', 'vineyards', 'green'].map((n) => { try { return JSON.parse(readFileSync(`sources/osm/${n}.json`, 'utf8')).osm3s?.timestamp_osm_base; } catch { return null; } }).filter(Boolean).sort()[0] ?? null;
+const out = { source: '© OpenStreetMap contributors, ODbL', osmDate, buildings, streets, squares, rail, lifts, waterLines, waterAreas, green, trees };
 const json = JSON.stringify(out);
 writeFileSync('public/data/city.json', json);
 const byPlace = {}; for (const b of buildings) if (b.place) byPlace[b.place] = (byPlace[b.place] ?? 0) + 1;
 console.log(`buildings ${buildings.length} (outlines replaced by their parts: ${skippedOutlines}), places ${JSON.stringify(byPlace)}`);
-console.log(`streets ${streets.length}, squares ${squares.length}, rail ${rail.length}, water ${waterLines.length} lines + ${waterAreas.length} areas, green ${green.length}, trees ${trees.length}`);
+console.log(`streets ${streets.length}, squares ${squares.length}, rail ${rail.length}, lifts ${lifts.length}, water ${waterLines.length} lines + ${waterAreas.length} areas, green ${green.length}, trees ${trees.length}`);
 console.log(`public/data/city.json: ${(json.length / 1e6).toFixed(2)} MB`);

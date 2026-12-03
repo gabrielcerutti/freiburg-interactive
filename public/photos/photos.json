@@ -1428,5 +1428,67 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Stadtgarten_(Freiburg_im_Breisgau)_um_1900.jpg"
   }
+ ],
+ "schlossbergbahn": [
+  {
+   "src": "photos/schlossbergbahn-1.webp",
+   "width": 1280,
+   "height": 960,
+   "caption": "The upper station in July 2012: bare concrete, its roof slanting up towards the valley, the glazed end where the track runs in; the car on its way up the steel track on its posts, and below, the lawns of the Stadtgarten.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2012-07-29",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Schlossbergbahn.jpg"
+  },
+  {
+   "src": "photos/schlossbergbahn-2.webp",
+   "width": 1280,
+   "height": 1925,
+   "caption": "Looking down the track in March 2014: the steel lattice girder with its two rails on angled steel posts, the blue car halfway, and the girder carried high over the road below.",
+   "author": "joergens.mi",
+   "date": "2014-03-09 11:52:50",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Schlo%C3%9Fbergbahn_(Freiburg_im_Breisgau)_jm2509.jpg"
+  },
+  {
+   "src": "photos/schlossbergbahn-3.webp",
+   "width": 1280,
+   "height": 640,
+   "caption": "The valley station in the Stadtgarten in July 2015: the grey concrete building of 1968 with «SCHLOSSBERG-BAHN» in letters on it, a row of glass blocks and a planted roof, and the kiosk under its blue awning, with people sitting in front.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2015-07-26 12:34:30",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Talstation_der_Schlossbergbahn_mit_Kiosk_im_Freiburger_Stadtgarten_4.jpg"
+  },
+  {
+   "src": "photos/schlossbergbahn-4.webp",
+   "width": 1280,
+   "height": 1706,
+   "caption": "Building the inclined lift, photographed in June 2008 according to Wikimedia Commons: the steel posts braced in pairs, the girder climbing the cleared slope, a worker walking up it, and the upper station under scaffolding.",
+   "author": "Klemens Maier",
+   "date": "6 June 2008, 13:56:42 (original upload date)",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Landappbw_1000406_1823_Seilbahn_Schlossbergbahn_Freiburg.jpg"
+  },
+  {
+   "src": "photos/schlossbergbahn-5.webp",
+   "width": 500,
+   "height": 762,
+   "caption": "The cable car that came before it, on 8 August 1968, photographed by Willy Pragher: its small gondolas on the ropes, the steel lattice pylons up the hill, and people waiting at the entrance below.",
+   "author": "Willy Pragher",
+   "date": "8 August 1968",
+   "licence": "CC BY 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0/de/deed.en",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Schlossbergbahn_von_unten_-_W134Nr.084026c_-_Willy_Pragher.jpg"
+  }
  ]
 }

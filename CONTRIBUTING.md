@@ -91,6 +91,12 @@ whose rose bushes and fountain rims are far from the outline it hangs on — rea
 parts, city, ground)`, where `ground(x, z)` is the height of the viewer's terrain at a point in world metres, in the
 place's own metres (0 is where the place stands; `groundFor` in `src/kit.js`). The Stadtgarten uses it.
 
+What OSM maps that is neither a building nor ground can still reach a place through `city.json`: the track of the
+Schlossbergbahn comes as `lifts` (the OSM layer `lifts`, `tools/osm.mjs`; `tools/city.mjs` keeps funicular tracks,
+station areas and stops), and `src/places/schlossbergbahn.js` draws it on `ground()`. A layer added like this one is
+fetched on another machine by a plain `node tools/osm.mjs` (no `--refresh`): it downloads only the layers it lacks.
+`npm run city` stops with that advice if the layer is missing.
+
 Budget: a single building under 25,000 vertices, a group under 90,000. Model what a draughtsman would draw from a
 distance — volumes, roofs, towers, rows of openings — not interiors or mouldings.
 

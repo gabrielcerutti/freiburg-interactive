@@ -5,7 +5,7 @@ Stühlinger west of the railway and beyond it Haslach, Weingarten, Betzenhausen,
 Bächle, the tram and OSM's trees on the ground, and landmarks modelled by hand: the Münster, the Martinstor, the
 Schwabentor and the Breisacher Tor, the Historisches Kaufhaus and the Kornhaus, the two town halls and Sankt Martin, the Haus zum Walfisch, the Adelhauser Kirche, the Colombischlössle, the Theater, the university's
 church and Alte Universität, its Kollegiengebäude I, II and III and its library, the Ganter brewery, the Hauptbahnhof (its three buildings, each at its
-years), the Stadtgarten and its music pavilion, on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
+years), the Stadtgarten and its music pavilion, the Schlossbergbahn up the hill, on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
 the Alter Wiehrebahnhof, the Wasserschlössle, the Hildaturm and the Lorettokapelle, and further out the Seeparkturm, the Gaskugel, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
 
     npm install
@@ -43,7 +43,7 @@ accurate), the setup, what is generated from what, and what to run before sendin
 
 | Step | File | What it does |
 |---|---|---|
-| 1 | `tools/osm.mjs` | Downloads buildings, building parts, streets, rail/tram, water, green areas and vineyards for the old town from OpenStreetMap (Overpass) into `sources/osm/`. |
+| 1 | `tools/osm.mjs` | Downloads buildings, building parts, streets, rail/tram, lifts (funiculars and cable cars: the Schlossbergbahn), water, green areas and vineyards for the old town from OpenStreetMap (Overpass) into `sources/osm/`. A layer added later is fetched by a plain run, which downloads only what is missing. |
 | 1b | `tools/terrain.mjs` | Downloads the open Terrain Tiles (zoom 15) over the area and writes an elevation grid every 4 m, relative to the ground at the Münster: `public/data/terrain.bin` and `.json`. The Schlossberg rises 175 m above the old town. |
 | 1c | `tools/plan.mjs` | Fetches eight of the city's georeferenced historical town plans (1838 to 1981) over the same area, two requests each, and writes them as scanned, see-through where a sheet ends: `public/plan/<year>.webp` and `plans.json`. |
 | 2 | `tools/city.mjs` | Converts that to local metres and writes `public/data/city.json` (1.9 MB). Buildings claimed by a hand-made place (`src/places/osm-ids.js`) are tagged with its key. |

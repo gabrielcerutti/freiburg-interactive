@@ -1,5 +1,5 @@
 // Downloads today's city from OpenStreetMap (Overpass API) inside BOUNDS (src/geo.js):
-// buildings, building parts, streets, railways/tram, water, green areas, vineyards and trees.
+// buildings, building parts, streets, railways/tram, lifts (funiculars, cable cars), water, green areas, vineyards and trees.
 //   node tools/osm.mjs            -> sources/osm/<layer>.json   (raw Overpass answers)
 // A layer that is already on disk is not downloaded again; `node tools/osm.mjs --refresh` downloads them all again
 // (then: npm run city, npm run ages, and every npm run check — a mapper may have changed an outline).
@@ -23,6 +23,9 @@ const LAYERS = {
   parts: '(way["building:part"];relation["building:part"];);',
   streets: 'way["highway"];',
   rail: 'way["railway"~"^(rail|tram|light_rail)$"];',
+  // (what climbs the hills apart from roads and rails: the Schlossbergbahn, an inclined lift, and the Schauinsland's
+  // gondolas; with the stations and anything named after it)
+  lifts: '(way["railway"~"^(funicular|incline|inclined_lift)$"];way["aerialway"];way["name"~"Schlossbergbahn"];node["name"~"Schlossbergbahn"];);',
   water: '(way["waterway"];way["natural"="water"];relation["natural"="water"];);',
   trees: '(node["natural"="tree"];way["natural"="tree_row"];);',
   // (the vineyards apart: the big one on the Schlossberg is a relation, and the green layer only asks for ways)

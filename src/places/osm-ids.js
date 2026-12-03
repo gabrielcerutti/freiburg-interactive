@@ -99,4 +99,8 @@ export const PLACE_OSM = {
   // "Musikpavillon im Stadtgarten" (https://www.openstreetmap.org/way/208175332, building=roof, leisure=bandstand): the
   // outline of the pavilion's roof; the park itself, its lawns, paths, ponds and trees, is the viewer's own green.
   'stadtgarten': ['w208175332'],
+  // the Schlossbergbahn's two stations of 1968: in the valley, two service buildings and the flat roof round them
+  // (ways 1026558707, 220410904 and 1026558706, inside the station area way 1026558704); on the hill, «Bergstation
+  // Schlossbergbahn» (way 281013904). The track is not a building: it comes through city.json's `lifts`.
+  'schlossbergbahn': ['w1026558707', 'w220410904', 'w1026558706', 'w281013904'],
 };
