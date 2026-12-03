@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 23 of them made.
+districts, 24 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -55,7 +55,7 @@ On the map.
 | ⬜ | Georgsbrunnen | attraction |  | [w377835711](https://www.openstreetmap.org/way/377835711) | [Q52092027](https://www.wikidata.org/wiki/Q52092027) |
 | ✅ | Greiffenegg-Schlössle (`kastaniengarten`) | restaurant |  | [w118656365](https://www.openstreetmap.org/way/118656365) | [Q1545482](https://www.wikidata.org/wiki/Q1545482) |
 | ⬜ | Haus zum Ritter | apartments |  | [w100336996](https://www.openstreetmap.org/way/100336996) | [Q18412277](https://www.wikidata.org/wiki/Q18412277) |
-| ⬜ | Haus zum Walfisch | building |  | [w217363726](https://www.openstreetmap.org/way/217363726) | [Q1590964](https://www.wikidata.org/wiki/Q1590964) |
+| ✅ | Haus zum Walfisch (`haus-zum-walfisch`) | building |  | [w217363726](https://www.openstreetmap.org/way/217363726) | [Q1590964](https://www.wikidata.org/wiki/Q1590964) |
 | ✅ | Historisches Kaufhaus (`kaufhaus`) | building |  | [w767726339](https://www.openstreetmap.org/way/767726339) | [Q1520195](https://www.wikidata.org/wiki/Q1520195) |
 | ✅ | Kollegiengebäude II (`kollegiengebaeude-2`) | university | 1961 | [w273332423](https://www.openstreetmap.org/way/273332423) | [Q119444544](https://www.wikidata.org/wiki/Q119444544) |
 | ⬜ | Konviktskirche | church |  | [w100669477](https://www.openstreetmap.org/way/100669477) | [Q107509263](https://www.wikidata.org/wiki/Q107509263) |

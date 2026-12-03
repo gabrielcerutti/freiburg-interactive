@@ -94,4 +94,6 @@ export const PLACE_OSM = {
   universitaetskirche: ['w106950622'],
   // "Adelhauser Kirche" (https://www.openstreetmap.org/way/217363725, building=church): the outline; it has no parts.
   'adelhauser-kirche': ['w217363725'],
+  // "Haus zum Walfisch" (https://www.openstreetmap.org/way/217363726, building=yes): the house with its stair tower; no parts.
+  'haus-zum-walfisch': ['w217363726'],
 };

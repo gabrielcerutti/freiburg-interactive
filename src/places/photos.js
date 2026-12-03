@@ -178,4 +178,10 @@ export const PHOTOS = {
     { file: 'File:Adelhauser Kirche (Freiburg) 3985.jpg', caption: 'The front head-on in January 2011: in the niches the angel of the Annunciation (left) and Mary (right), the door with its pediment and barred fanlight, the window of the gallery over it, and the gable with a single small window.' },
     { file: 'File:Adelhauser Straße mit Konventsgebäude des früheren Klosters Adelhausen.jpg', caption: 'Adelhauser Straße in October 2013 with the red building of the former convent, today the seat of the Stiftungsverwaltung; behind it, the green onion turret of the church.' },
   ],
+  'haus-zum-walfisch': [
+    { file: 'File:Haus zum Walfisch Franziskanerstraße 3 Freiburg 07.jpg', caption: 'The front on the Franziskanerstraße in September 2023: three storeys of red plaster, the windows in their frames with gilt mullions, the corner stones, the dormers and a stepped gable; a little left of the middle the late-Gothic oriel of yellow sandstone over the entrance, its balcony at the top.' },
+    { file: 'File:Freiburg Bauten b 054.jpg', caption: 'The oriel and the entrance under it, drawn by C. Schuster for the book «Freiburg im Breisgau. Die Stadt und ihre Bauten» of 1898: the canopy of twisted ribs over the door, the coats of arms, the windows of the oriel, the pierced parapet of its balcony and a gargoyle.' },
+    { file: 'File:Haus zum Walfisch (Freiburg) 02.jpg', caption: 'An elevation of the front with a scale in metres, from the drawings for the «Städtische Sparkasse zu Freiburg im Breisgau»: the Haus zum Walfisch marked in red, three rows of windows, the oriel and the tall roof with its dormers; on the left the bank’s other building.' },
+    { file: 'File:Haus zum Walfisch 2.jpg', caption: 'The back from above in 2009: the stair tower under its copper dome, the dark tiled roof with its dormers, and in front the lower rear buildings round the courtyard and its gate.' },
+  ],
 };

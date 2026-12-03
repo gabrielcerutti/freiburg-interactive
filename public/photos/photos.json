@@ -1316,5 +1316,55 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Adelhauser_Stra%C3%9Fe_mit_Konventsgeb%C3%A4ude_des_fr%C3%BCheren_Klosters_Adelhausen.jpg"
   }
+ ],
+ "haus-zum-walfisch": [
+  {
+   "src": "photos/haus-zum-walfisch-1.webp",
+   "width": 1280,
+   "height": 853,
+   "caption": "The front on the Franziskanerstraße in September 2023: three storeys of red plaster, the windows in their frames with gilt mullions, the corner stones, the dormers and a stepped gable; a little left of the middle the late-Gothic oriel of yellow sandstone over the entrance, its balcony at the top.",
+   "author": "Giftzwerg 88",
+   "date": "2023-09-17 14:54:02",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Haus_zum_Walfisch_Franziskanerstra%C3%9Fe_3_Freiburg_07.jpg"
+  },
+  {
+   "src": "photos/haus-zum-walfisch-2.webp",
+   "width": 1280,
+   "height": 3150,
+   "caption": "The oriel and the entrance under it, drawn by C. Schuster for the book «Freiburg im Breisgau. Die Stadt und ihre Bauten» of 1898: the canopy of twisted ribs over the door, the coats of arms, the windows of the oriel, the pierced parapet of its balcony and a gargoyle.",
+   "author": "Various authors",
+   "date": "",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Bauten_b_054.jpg"
+  },
+  {
+   "src": "photos/haus-zum-walfisch-3.webp",
+   "width": 1280,
+   "height": 857,
+   "caption": "An elevation of the front with a scale in metres, from the drawings for the «Städtische Sparkasse zu Freiburg im Breisgau»: the Haus zum Walfisch marked in red, three rows of windows, the oriel and the tall roof with its dormers; on the left the bank’s other building.",
+   "author": "Own work",
+   "date": "",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Haus_zum_Walfisch_(Freiburg)_02.jpg"
+  },
+  {
+   "src": "photos/haus-zum-walfisch-4.webp",
+   "width": 1280,
+   "height": 1456,
+   "caption": "The back from above in 2009: the stair tower under its copper dome, the dark tiled roof with its dormers, and in front the lower rear buildings round the courtyard and its gate.",
+   "author": "Joergens.mi",
+   "date": "6 April 2009, 16:03:27 (according to Exif data)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Haus_zum_Walfisch_2.jpg"
+  }
  ]
 }
