@@ -18,8 +18,11 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 - **Three languages**: English (the source), German and Spanish. The viewer's own words live in `src/text/<lang>.js`
   and are asked for with `t()` (`src/i18n.js`); never write a visible English string straight into the code or
   `index.html` without a key in all three files. `npm run check-text` must pass. The owner reads the Spanish, a
-  native speaker the German: say which texts are new or changed so they can. Cards and captions are not translated
-  yet (CONTRIBUTING.md «Languages»).
+  native speaker the German: say which texts are new or changed so they can. The landmarks' cards and captions are
+  translated in `src/text/de-places.js` and `es-places.js`, with fingerprints of the English: change a card or a
+  caption and its translations fall back to English until they are updated and stamped (`node tools/check-text.mjs
+  --stamp de <key>`). In German, quotes from German sources in the source's own words, never translated back
+  (CONTRIBUTING.md «Languages»).
 - Windows are painted by the shader (`src/look.js`), not modelled: walls carry an `aFacade` kind (`src/buildings.js`,
   `KIND`). Landmarks use `KIND.STONE` or `KIND.PLAIN` and draw their own openings with near-black `OPENING`.
 - **Never draw on a large canvas with `ctx.filter` on** (blur and the like): the browser sets aside a canvas-sized layer

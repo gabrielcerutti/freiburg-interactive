@@ -21,11 +21,12 @@ import { loadTerrain } from './terrain.js';
 import { buildSky, SKY } from './sky.js';
 import { createSearch } from './search.js';
 import { createLandmarkList } from './landmarks.js';
-import { t, num, cap, translatePage, languageChoice } from './i18n.js';
+import { t, num, cap, translatePage, languageChoice, translatePlaces } from './i18n.js';
 
 const app = document.getElementById('app'), status = document.getElementById('status');
 translatePage(); // (the words of index.html, in the language shown: src/i18n.js)
 languageChoice(document.querySelector('#about .languages'));
+await translatePlaces(PLACES).catch((e) => console.warn("the landmarks' translations did not load:", e)); // (their names, cards and captions; English if they cannot)
 
 // -------------------------------------------------------------------------------------------------------- the scene
 // Without WebGL there is nothing to show. A browser turns it off when its graphics process has crashed a few times

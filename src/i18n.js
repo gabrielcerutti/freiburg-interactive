@@ -7,6 +7,7 @@
 import en from './text/en.js';
 import de from './text/de.js';
 import es from './text/es.js';
+import { fingerprint, cardSource } from './text/fingerprint.js';
 
 /** each language under its own name, as the choice shows it */
 export const LANGUAGES = { en: 'English', de: 'Deutsch', es: 'Español' };
@@ -53,4 +54,34 @@ export function languageChoice(el) {
     const url = new URL(location.href); url.searchParams.set('lang', k);
     location.assign(url);
   });
+}
+
+// ------------------------------------------------------------------------------------------- the landmarks' texts
+// A landmark's name, subtitle, years, card and assumptions, and its photos' captions, in src/text/<lang>-places.js
+// (only the language shown is loaded). A translation is used only while it matches the English it was made from
+// (src/text/fingerprint.js); otherwise that place shows its English, and the console says so.
+const PLACE_TEXTS = { de: () => import('./text/de-places.js'), es: () => import('./text/es-places.js') };
+let placeTexts = {};
+
+/** puts the landmarks' translated words in place of the English, in each PLACE itself, before anything shows them */
+export async function translatePlaces(places) {
+  if (!PLACE_TEXTS[LANG]) return;
+  placeTexts = (await PLACE_TEXTS[LANG]()).default;
+  for (const { PLACE: P } of places) {
+    const tr = placeTexts[P.key];
+    if (!tr) { console.warn(`${P.key}: no ${LANG} translation of its card`); continue; }
+    if (tr.from !== fingerprint(cardSource(P))) { console.warn(`${P.key}: the ${LANG} card is older than the English one, which is shown instead`); continue; }
+    P.name = tr.name;
+    P.localName = tr.localName;
+    P.card = { title: tr.name, years: tr.years, text: tr.text };
+    P.assumptions = tr.assumptions;
+  }
+}
+
+/** a place's photos (public/photos/photos.json) with their captions in the language shown, if translated from these */
+export function translateCaptions(key, photos) {
+  const tr = placeTexts[key];
+  if (!tr?.captions || !photos.length) return photos;
+  if (tr.captionsFrom !== fingerprint(photos.map((p) => p.caption))) { console.warn(`${key}: the ${LANG} captions are older than the English ones, which are shown instead`); return photos; }
+  return photos.map((p, i) => ({ ...p, caption: tr.captions[i] }));
 }

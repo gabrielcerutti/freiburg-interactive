@@ -224,15 +224,28 @@ a native speaker before it is published (the owner reads the Spanish, a German s
   note there and its translations are out of date).
 - **A new text**: add it to all three files in the same change. If you cannot write one of the languages, say so in
   the pull request rather than leaving a machine guess unmarked.
-- **Not translated**: names of places and streets (they stay German, as on the city's own plans), code, comments
-  and documentation. The landmarks' cards and the photos' captions are still English in every language: they are
-  the next step, with a check that tells when a translated card is older than its English one.
+- **The landmarks** (name, subtitle, years, card, assumptions, photo captions) are translated in
+  `src/text/de-places.js` and `es-places.js`, one entry per place, loaded only for the language shown. The English in
+  `src/places/<key>.js` and the captions in `src/places/photos.js` stay the source. Each entry carries two
+  fingerprints of the English it was made from (`from` for the card, `captionsFrom` for the captions, in order,
+  `src/text/fingerprint.js`): when the English changes, the page shows the English card or captions for that place
+  (and says why in the console) until the translation is brought up to date. Then
+  `node tools/check-text.mjs --stamp de <key>` (and `es`) writes the new fingerprints: stamp only after the
+  translation really says what the new English says.
+- **How the landmarks are translated**: in German the place keeps its own German name («Freiburger Münster») and the
+  subtitle is left empty unless it says more than the name; in Spanish the name is translated only where the English
+  translates it («Catedral de Friburgo»), otherwise it stays German, and the subtitle is always in Spanish. A quote
+  the English gives in translation from a German source is given in the German file in the source's own words,
+  never translated back; if the original is not at hand, it is said without quotation marks. The same number of
+  paragraphs, assumptions and captions as the English (`check-text` counts them), and no HTML.
+- **Not translated**: names of places and streets (they stay German, as on the city's own plans), titles of books and
+  pictures, code, comments and documentation.
 - Screenshots in a language: `node tools/shot.mjs out.png --lang de [--about]`.
 
 ## Before you send a change
 
     npm run build
-    npm run check-text          # the viewer's words in its three languages
+    npm run check-text          # the viewer's words and the landmarks in its three languages
     npm run check -- <key>      # for every place you touched (all of them after regenerating data)
     node tools/pace.mjs         # frame time and memory; prints a shader error if there is one
     node tools/shot.mjs out.png --view x,y,z,tx,ty,tz [--plan 1920] [--ink] [--select <key>]

@@ -33,16 +33,20 @@ Read `CLAUDE.md` and the "Adding a landmark" part of `README.md` first. Models t
 5. **Check**: `npm run check -- <key>` must pass everything; `npm run build`; screenshots from at least two sides
    and one with `--ink` (`node tools/shot.mjs`), looked at, and what looks wrong fixed (floating or buried pieces,
    holes, roofs poking through).
-6. **Finish**: `npm run ages` (so the timeline knows the ground is taken), `node tools/pace.mjs`, add the place to
+6. **Translate**: an entry for the place in `src/text/de-places.js` and `es-places.js` (as the others: German name,
+   quotes in their original German; CONTRIBUTING.md «Languages»), then `node tools/check-text.mjs --stamp de <key>`,
+   the same for `es`, and `npm run check-text`. Changing an existing card or caption means updating both and stamping
+   again.
+7. **Finish**: `npm run ages` (so the timeline knows the ground is taken), `node tools/pace.mjs`, add the place to
    the list at the top of `README.md`, and run `node tools/landmark-candidates.mjs` so `LANDMARKS.md` marks it made and the viewer's «Landmarks» list puts it
    under its district (`public/data/districts.json`).
-7. **Report**: OSM ids, `since`, `war`, vertices, photos with licences, the facts with their sources, every
+8. **Report**: OSM ids, `since`, `war`, vertices, photos with licences, the facts with their sources, every
    assumption, where sources disagreed, what could not be verified.
 
 ## Several landmarks at once
 
-Each can go to a subagent with this skill as its brief, one place each. They share three files (`index.js`,
-`osm-ids.js`, `photos.js`): small targeted insertions only, re-reading right before editing. And they share the
+Each can go to a subagent with this skill as its brief, one place each. They share five files (`index.js`,
+`osm-ids.js`, `photos.js`, `de-places.js`, `es-places.js`): small targeted insertions only, re-reading right before editing. And they share the
 network, the city data and the test browser, so each wraps those commands:
 
     node tools/run-locked.mjs net --gap 2600 -- <anything that makes a web request>

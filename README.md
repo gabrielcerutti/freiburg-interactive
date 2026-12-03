@@ -23,7 +23,7 @@ height, roofs and colours are assumed); and in **Nov 1944** what the raid destro
 each house was left is assumed). **Today** brings everything back.
 **C** (or the button) switches between colour and ink; **Esc** closes the card.
 The viewer speaks English, German and Spanish (the choice is at the top of the «?»; `?lang=de` in the address also works);
-the landmarks' cards and captions are in English for now.
+the landmarks' cards and the photos' captions are translated too.
 **L** (or the «Names» button) shows or hides the landmarks' names. Shown, only those of the part of the city in view
 appear, and of two that would overlap, the nearer one; hidden, a landmark shows its name under the pointer.
 **H** (or the «Panels» button) puts away the title, the search, the years and the «?» for a clear view of the city;
@@ -101,7 +101,7 @@ Coordinates (`src/geo.js`): metres from the Münster; x east, y up, z south.
 | `node tools/photo-search.mjs "words"` | Lists candidate photos on Wikimedia Commons with licence, author and date. |
 | `npm run photos` | Fetches the photos listed in `src/places/photos.js` into `public/photos/`. |
 | `npm run check -- <key>` | Checks a place against its own sources. |
-| `npm run check-text` | Checks the viewer's words in English, German and Spanish (`src/text/`) against each other and the code. |
+| `npm run check-text` | Checks the viewer's words and the landmarks' cards in English, German and Spanish (`src/text/`) against each other and the code; `node tools/check-text.mjs --stamp <lang> [keys]` marks a landmark's translation as up to date. |
 | `node tools/shot.mjs out.png [--view …] [--ink] [--select key] [--viewer] [--lang de] [--about]` | A headless screenshot. |
 | `node tools/pace.mjs [--hide a,b]` | Frame time, triangles and the browser's memory, with a watchdog. |
 

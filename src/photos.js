@@ -3,13 +3,13 @@
 // and a link to its page on Wikimedia Commons), arrows and thumbnails to go through all the photos of the place.
 // Keys: ← → to move, Esc to close.
 
-import { t } from './i18n.js';
+import { t, translateCaptions } from './i18n.js';
 
 let index = null;
 /** the photos of a place (an empty list if it has none, or if the list could not be loaded) */
 export async function photosOf(key) {
   index ??= fetch(`${import.meta.env.BASE_URL}photos/photos.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  return (await index)[key] ?? [];
+  return translateCaptions(key, (await index)[key] ?? []); // (in the language shown, if translated: src/i18n.js)
 }
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
