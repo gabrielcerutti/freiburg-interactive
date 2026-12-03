@@ -3,6 +3,8 @@
 // district boundaries at each place's own coordinates). A click picks the place; one that does not stand in the year
 // shown is dimmed, and picking it is left to the caller (src/main.js moves the timeline to a year it stood in).
 
+import { t } from './i18n.js';
+
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 /**
@@ -10,7 +12,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
  * districts: { key: name } or null; onPick(entry).
  */
 export function createLandmarkList(el, button, entries, districts, { onPick, onOpen = () => {} }) {
-  const OTHER = 'Elsewhere';
+  const OTHER = t('landmarks.elsewhere');
   const groups = new Map();
   for (const e of entries) {
     const d = districts?.[e.place.key] ?? OTHER;
@@ -19,7 +21,7 @@ export function createLandmarkList(el, button, entries, districts, { onPick, onO
   }
   const names = [...groups.keys()].sort((a, b) => (a === OTHER) - (b === OTHER) || a.localeCompare(b, 'de'));
   const rows = new Map();
-  el.innerHTML = `<header><h2>Landmarks</h2><span class="count">${entries.length}</span></header><div class="list">`
+  el.innerHTML = `<header><h2>${esc(t('landmarks.title'))}</h2><span class="count">${entries.length}</span></header><div class="list">`
     + names.map((d) => {
       const list = groups.get(d).sort((a, b) => a.place.name.localeCompare(b.place.name, 'de'));
       return `<section><h3>${esc(d)}</h3><ul>${list.map((e) => `<li><button type="button" data-key="${esc(e.place.key)}">${esc(e.place.name)}<small>${esc(e.place.card?.years ?? '')}</small></button></li>`).join('')}</ul></section>`;
@@ -39,12 +41,12 @@ export function createLandmarkList(el, button, entries, districts, { onPick, onO
   button.addEventListener('click', () => open(el.hidden));
   return {
     open, toggle: () => open(el.hidden), get isOpen() { return !el.hidden; },
-    /** after the year changed: dim the places that do not stand in it */
+    /** after the year changed: dim the places that do not stand in it (`label`: the year's name; none: today) */
     update(label) {
       for (const e of entries) {
         const b = rows.get(e.place.key); if (!b) continue;
         b.classList.toggle('absent', Boolean(e.hidden));
-        b.title = e.hidden ? `Not standing in ${label}: a click goes to a year it stood in` : '';
+        b.title = e.hidden ? (label ? t('landmarks.absent', { year: label }) : t('landmarks.absentToday')) : '';
       }
     },
     /** the place shown on the card, marked in the list */

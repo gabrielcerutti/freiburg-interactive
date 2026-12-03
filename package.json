@@ -12,6 +12,7 @@
     "tiles": "node tools/tiles.mjs",
     "future": "node tools/future.mjs",
     "check": "node tools/check-place.mjs",
+    "check-text": "node tools/check-text.mjs",
     "terrain": "node tools/terrain.mjs",
     "photos": "node tools/photos.mjs",
     "plan": "node tools/plan.mjs",

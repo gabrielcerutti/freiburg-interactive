@@ -3,12 +3,13 @@
 // It looks in Freiburg and around; what falls outside the part of the city drawn so far is answered with how far
 // from the Münster it lies. What to say about a point that was found is the caller's business (`onFound`).
 import { toWorld, BOUNDS } from './geo.js';
+import { t, num } from './i18n.js';
 
 const AROUND = '7.66,48.08,7.94,47.90'; // (where Nominatim looks: west, north, east, south — the city and its villages)
 const TOWN = 'Freiburg im Breisgau';
-const WINDS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+const WINDS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const far = (m) => (m < 950 ? `${Math.round(m / 50) * 50} m` : `${(m / 1000).toFixed(1)} km`);
+const far = (m) => (m < 950 ? `${num(Math.round(m / 50) * 50)} m` : `${num(m / 1000, 1)} km`);
 
 async function ask(text, ms = 9000) {
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), ms);
@@ -39,19 +40,19 @@ export function createSearch(el, message, { onFound, onClear }) {
     text = String(text ?? '').trim().replace(/\s+/g, ' ').slice(0, 120);
     const mine = ++turn;
     if (!text) { clear(); return; }
-    el.classList.add('busy'); say('Searching…');
+    el.classList.add('busy'); say(t('search.busy'));
     let list = null;
     try { list = await ask(text); } catch { list = null; }
     if (mine !== turn) return; // (another search was sent meanwhile)
     el.classList.remove('busy'); el.classList.add('used');
-    if (!list) { onClear(); say('The address search could not be reached.<small>Try again in a moment.</small>'); return; }
+    if (!list) { onClear(); say(t('search.unreachable')); return; }
     const r = list.find(inside) ?? list.find((k) => k.inTown) ?? list[0];
-    if (!r) { onClear(); say(`Nothing found for «${esc(text)}».<small>Try a street and a number («Salzstraße 32»), a square or the name of a place.</small>`); return; }
+    if (!r) { onClear(); say(t('search.none', { text: esc(text) })); return; }
     const [x, z] = toWorld(r.lat, r.lon);
     if (!inside(r)) {
       onClear();
-      const wind = WINDS[((Math.round(Math.atan2(x, -z) / (Math.PI / 4)) % 8) + 8) % 8];
-      say(`<b>${esc(r.name)}</b>${r.district ? `, ${esc(r.district)}` : ''}<br>Outside the part of the city drawn so far: ${far(Math.hypot(x, z))} ${wind} of the Münster.`);
+      const wind = t(`wind.${WINDS[((Math.round(Math.atan2(x, -z) / (Math.PI / 4)) % 8) + 8) % 8]}`);
+      say(`<b>${esc(r.name)}</b>${r.district ? `, ${esc(r.district)}` : ''}<br>${t('search.outside', { distance: far(Math.hypot(x, z)), direction: wind })}`);
       return;
     }
     say(`<b>${esc(r.name)}</b>${onFound({ name: r.name, x, z, exact: r.exact }) ?? ''}`);

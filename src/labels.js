@@ -2,6 +2,7 @@
 // place's card (title, years, photos, text, sources and assumptions).
 import * as THREE from 'three';
 import { photosOf, cardPhotosHtml, openViewer } from './photos.js';
+import { t } from './i18n.js';
 
 export function createLabels(root, camera, { onPick }) {
   const items = [], v = new THREE.Vector3();
@@ -76,15 +77,15 @@ export function showCard(el, place) {
     <header>
       <h2>${esc(c.title)}</h2>
       ${place.localName ? `<p class="local">${esc(place.localName)}</p>` : ''}
-      <button class="close" aria-label="Close">×</button>
+      <button class="close" aria-label="${t('card.close')}">×</button>
     </header>
     <div class="body">
       <p class="years">${esc(c.years)}</p>
       <div class="photos first"></div>
       ${c.text.map((t) => `<p>${esc(t)}</p>`).join('')}
       <div class="photos rest"></div>
-      <details><summary>Sources</summary><ul>${place.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></details>
-      <details><summary>What is assumed</summary><ul>${[...place.assumptions, ...(place.war?.state === 'ruin' ? ['At the years when it lay in ruins it is drawn as a roofless shell of its outline, like the other ruins: how much of each wall still stood is assumed.'] : [])].map((s) => `<li>${esc(s)}</li>`).join('')}</ul></details>
+      <details><summary>${t('card.sources')}</summary><ul>${place.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></details>
+      <details><summary>${t('card.assumed')}</summary><ul>${[...place.assumptions, ...(place.war?.state === 'ruin' ? [t('card.ruin')] : [])].map((s) => `<li>${esc(s)}</li>`).join('')}</ul></details>
     </div>`;
   el.hidden = false;
   el.querySelector('.close').onclick = () => { el.hidden = true; };

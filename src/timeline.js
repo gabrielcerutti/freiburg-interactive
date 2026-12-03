@@ -7,6 +7,12 @@
 // of the whole and the pieces near the camera (src/ground.js).
 // Under the years, a note says what changed by that year and which map it comes from. It can be put away («hide the
 // note») and stays as each visitor left it; what cannot wait (a plan that did not load) is shown either way.
+import { t, has } from './i18n.js';
+
+/** a year's name on the timeline, in the language shown («Nov 1944»: the damage map) */
+export const planLabel = (p) => (has(`plan.label.${p.key}`) ? t(`plan.label.${p.key}`) : p.label);
+/** what a plan is (public/plan/plans.json writes it in English: tools/plan.mjs), in the language shown */
+const planNote = (p) => (has(`plan.note.${p.key}`) ? t(`plan.note.${p.key}`) : p.note);
 
 /**
  * `el`: the bar's element; `ground`: from buildGround; `onChange(plan | null)` is called after each change;
@@ -22,10 +28,10 @@ export async function createTimeline(el, ground, base, { onChange = () => {}, ab
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   el.innerHTML = `
-    <div class="years" role="group" aria-label="The year: an old plan of the city, or today">
-      ${list.plans.map((p) => `<button data-key="${esc(p.key)}" aria-pressed="false">${esc(p.label)}</button>`).join('')}
-      <button data-key="" aria-pressed="true">Today</button>
-      ${ahead.map((p) => `<button data-key="${esc(p.key)}" aria-pressed="false" title="As planned: not built yet">${esc(p.label)}</button>`).join('')}
+    <div class="years" role="group" aria-label="${esc(t('timeline.years'))}">
+      ${list.plans.map((p) => `<button data-key="${esc(p.key)}" aria-pressed="false">${esc(planLabel(p))}</button>`).join('')}
+      <button data-key="" aria-pressed="true">${esc(t('today'))}</button>
+      ${ahead.map((p) => `<button data-key="${esc(p.key)}" aria-pressed="false" title="${esc(t('timeline.ahead'))}">${esc(p.label)}</button>`).join('')}
     </div>
     <button class="more" type="button" aria-controls="year-note"></button>
     <div class="note" id="year-note" aria-live="polite"></div>`;
@@ -39,14 +45,14 @@ export async function createTimeline(el, ground, base, { onChange = () => {}, ab
   try { const kept = localStorage.getItem('year-note'); open = kept ? kept !== '0' : !matchMedia('(max-width: 1000px)').matches; } catch { /* no storage: open */ }
   const fold = () => {
     el.classList.toggle('open', open); more.setAttribute('aria-expanded', String(open));
-    more.textContent = open ? 'hide the note ▴' : 'what changed ▾';
-    more.title = open ? 'Put the note of this year away' : 'What changed by this year, and which map it comes from';
+    more.textContent = t(open ? 'timeline.hide' : 'timeline.show');
+    more.title = t(open ? 'timeline.hide.title' : 'timeline.show.title');
   };
   more.addEventListener('click', () => { open = !open; try { localStorage.setItem('year-note', open ? '1' : '0'); } catch { /* never mind */ } fold(); });
   fold();
   const write = (plan) => {
     el.classList.remove('failed');
-    note.innerHTML = `<p>${about(plan)}</p>` + (plan ? `<p class="map">${plan.ahead ? 'The sources' : 'The map'}: ${esc(plan.note)}${plan.page ? ` <a href="${esc(plan.page)}" target="_blank" rel="noopener">${esc(plan.link ?? 'The city’s record of it')}</a>` : ''}</p>` : '');
+    note.innerHTML = `<p>${about(plan)}</p>` + (plan ? `<p class="map">${t(plan.ahead ? 'timeline.sources' : 'timeline.map')}: ${esc(planNote(plan))}${plan.page ? ` <a href="${esc(plan.page)}" target="_blank" rel="noopener">${esc(plan.link ?? t('timeline.record'))}</a>` : ''}</p>` : '');
   };
   write(null);
 
@@ -62,7 +68,7 @@ export async function createTimeline(el, ground, base, { onChange = () => {}, ab
     const ok = await ground.showPlan(plan?.ahead ? null : plan, base);
     if (mine !== asked) return; // (another year was picked meanwhile)
     el.classList.remove('busy');
-    if (!ok) { note.innerHTML = '<p>This plan could not be loaded. Pick the year again to retry.</p>'; el.classList.add('failed'); }
+    if (!ok) { note.innerHTML = `<p>${t('timeline.failed')}</p>`; el.classList.add('failed'); }
     current = ok ? plan : null;
     onChange(current);
   }

@@ -207,9 +207,32 @@ because nothing at that stop exists.
 - To add a district: its geometry must be open and official, its year published by the city, and `tools/future.mjs`
   must say where each comes from. No tracing from pictures, no blocks placed by eye.
 
+## Languages
+
+The viewer speaks English, German and Spanish. English is the source; the other two are translations, each read by
+a native speaker before it is published (the owner reads the Spanish, a German speaker the German).
+
+- **Which one is shown** is decided before anything is drawn, by the small script at the top of `index.html`:
+  `?lang=de` in the address, else the visitor's last choice (kept in the browser), else the browser's languages,
+  else English. The choice is at the top of the «?» panel; picking one reloads the page with `?lang=`.
+- **The viewer's own words** (buttons, notes, messages) are in `src/text/en.js`, `de.js` and `es.js`, key for key.
+  The code asks for them with `t('key', { name: … })` (`src/i18n.js`); the words written in `index.html` carry
+  `data-t…="key"` attributes and are replaced at start (the English stays in the file as the fallback). A text
+  with HTML keeps the same tags in every language. Numbers go through `num()` (6,900 · 6.900 · 6900).
+- **`npm run check-text`** must pass: every key translated, no key left over, the same `{names}` and tags, every
+  key used, and the plans' English notes the same as `public/plan/plans.json` (written by `tools/plan.mjs`: change a
+  note there and its translations are out of date).
+- **A new text**: add it to all three files in the same change. If you cannot write one of the languages, say so in
+  the pull request rather than leaving a machine guess unmarked.
+- **Not translated**: names of places and streets (they stay German, as on the city's own plans), code, comments
+  and documentation. The landmarks' cards and the photos' captions are still English in every language: they are
+  the next step, with a check that tells when a translated card is older than its English one.
+- Screenshots in a language: `node tools/shot.mjs out.png --lang de [--about]`.
+
 ## Before you send a change
 
     npm run build
+    npm run check-text          # the viewer's words in its three languages
     npm run check -- <key>      # for every place you touched (all of them after regenerating data)
     node tools/pace.mjs         # frame time and memory; prints a shader error if there is one
     node tools/shot.mjs out.png --view x,y,z,tx,ty,tz [--plan 1920] [--ink] [--select <key>]

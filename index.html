@@ -4,6 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Freiburg im Breisgau — interactive</title>
+    <script>
+      // The language, decided before anything is drawn (src/i18n.js reads it from <html lang>): the address
+      // (?lang=de), else the visitor's last choice, else the browser's languages, else English.
+      (function () {
+        var all = ['en', 'de', 'es'], pick = null, i, l;
+        try { pick = new URLSearchParams(location.search).get('lang'); } catch (e) { /* an old browser: no ?lang= */ }
+        if (all.indexOf(pick) >= 0) { try { localStorage.setItem('lang', pick); } catch (e) { /* never mind */ } }
+        else { try { pick = localStorage.getItem('lang'); } catch (e) { pick = null; } }
+        if (all.indexOf(pick) < 0) {
+          var wanted = navigator.languages || [navigator.language || 'en'];
+          for (pick = 'en', i = 0; i < wanted.length; i++) { l = String(wanted[i]).slice(0, 2).toLowerCase(); if (all.indexOf(l) >= 0) { pick = l; break; } }
+        }
+        document.documentElement.lang = pick;
+      })();
+    </script>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
@@ -23,63 +38,65 @@
         <h1>Freiburg im Breisgau</h1>
       </header>
       <form id="search" role="search" inert data-wait>
-        <input type="search" placeholder="Find an address of today" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Find an address of today" />
-        <button type="button" class="clear" aria-label="Clear the search" title="Clear">×</button>
-        <button type="submit" class="go">Search</button>
+        <input type="search" placeholder="Find an address of today" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Find an address of today" data-t-placeholder="search.placeholder" data-t-label="search.placeholder" />
+        <button type="button" class="clear" aria-label="Clear the search" title="Clear" data-t-label="search.clear" data-t-title="search.clearShort">×</button>
+        <button type="submit" class="go" data-t="search.go">Search</button>
       </form>
       </div>
       <div id="search-note" aria-live="polite" hidden></div>
       <!-- the landmarks, by district: a click flies to one (and to a year it stood in, if it does not stand in this one) -->
-      <nav id="places" aria-label="The landmarks, by district" hidden></nav>
+      <nav id="places" aria-label="The landmarks, by district" data-t-label="landmarks.aria" hidden></nav>
     </div>
 
-    <p id="status">Loading…</p>
+    <p id="status" data-t="status.loading">Loading…</p>
     <aside id="card" hidden></aside>
     <div id="viewer" hidden></div>
 
     <nav id="timeline" hidden inert data-wait></nav>
     <!-- with the panels put away: which year is shown, in their place; a click brings them back -->
-    <button id="year-tag" type="button" inert data-wait title="The year shown. Click (or H) to bring back the title, the search and the years">Today</button>
+    <button id="year-tag" type="button" inert data-wait title="The year shown. Click (or H) to bring back the title, the search and the years" data-t-title="yeartag.title" data-t="today">Today</button>
 
     <!-- (the controls marked data-wait are inert while the page loads: src/loading.js) -->
     <nav class="tools" inert data-wait>
-      <button id="places-button" title="The landmarks, by district: pick one to fly to it (K)" aria-pressed="false" aria-controls="places">Landmarks</button>
-      <button id="panels" title="Show or hide the title, the search, the years and the «?», for a clear view of the city (H)" aria-pressed="true">Panels</button>
-      <button id="names" title="Show or hide the names of the landmarks (L). Hidden, a landmark shows its name under the pointer" aria-pressed="true">Names</button>
-      <button id="look" title="Switch between colour and ink (C)" aria-pressed="false">Ink</button>
-      <button id="fullscreen" title="Fill the whole screen, without the browser’s bars (F; Esc leaves it)" aria-pressed="false" hidden>Full screen</button>
+      <button id="places-button" title="The landmarks, by district: pick one to fly to it (K)" aria-pressed="false" aria-controls="places" data-t="tools.landmarks" data-t-title="tools.landmarks.title">Landmarks</button>
+      <button id="panels" title="Show or hide the title, the search, the years and the «?», for a clear view of the city (H)" aria-pressed="true" data-t="tools.panels" data-t-title="tools.panels.title">Panels</button>
+      <button id="names" title="Show or hide the names of the landmarks (L). Hidden, a landmark shows its name under the pointer" aria-pressed="true" data-t="tools.names" data-t-title="tools.names.title">Names</button>
+      <button id="look" title="Switch between colour and ink (C)" aria-pressed="false" data-t="tools.ink" data-t-title="tools.ink.title">Ink</button>
+      <button id="fullscreen" title="Fill the whole screen, without the browser’s bars (F; Esc leaves it)" aria-pressed="false" data-t="tools.fullscreen" data-t-title="tools.fullscreen.title" hidden>Full screen</button>
     </nav>
 
     <!-- the «?»: how to move, what is shown and whose data it is. Put away until asked for, so it does not cover the map -->
-    <button id="about-button" title="How to move, what you are looking at, and credits" aria-label="About this map" aria-expanded="false" aria-controls="about">?</button>
+    <button id="about-button" title="How to move, what you are looking at, and credits" aria-label="About this map" aria-expanded="false" aria-controls="about" data-t-title="about.button.title" data-t-label="about.button">?</button>
     <aside id="about" hidden>
-      <h2>How to move</h2>
-      <p>Drag to move, scroll to zoom, right-drag (or two fingers) to turn. Click a label, or a building that lights up, for its story and photos. <b>C</b> switches between colour and ink, <b>L</b> shows or hides the names of the landmarks; with the names hidden, pointing at a landmark shows its name. <b>H</b> (or «Panels») puts away the title, the search and the years for a clear view, and brings them back; <b>F</b> fills the whole screen. <b>K</b> (or «Landmarks») lists the landmarks by district: pick one to fly to it.</p>
-      <h2>What you are looking at</h2>
-      <p>«Today» is the city as OpenStreetMap maps it. Each year lays an old plan of the city on the ground and shows the buildings that stood then. Which ones stood is read off those plans: an estimate, not recorded dates. The buildings that are gone and the ruins of November 1944 are drawn where the plans show them; their shapes are assumed.</p>
-      <h2>Credits</h2>
-      <p>
-        Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).
-        Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (Copernicus EU-DEM, SRTM).
-        Old plans and the plans for 2042: <a href="https://geoportal.freiburg.de/freigis/" target="_blank" rel="noopener">Datengrundlage: Stadt Freiburg, www.freiburg.de</a> (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>).
-        Address search: <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a>, with OpenStreetMap data; what you type in the search box is sent to it.
-        Photos: credited under each one.
-      </p>
+      <!-- (the choice of language: src/i18n.js, languageChoice) -->
+      <div class="languages" role="group" aria-label="Language" data-t-label="about.language"></div>
+      <h2 data-t="about.move">How to move</h2>
+      <p data-t-html="about.move.text">Drag to move, scroll to zoom, right-drag (or two fingers) to turn. Click a label, or a building that lights up, for its story and photos. <b>C</b> switches between colour and ink, <b>L</b> shows or hides the names of the landmarks; with the names hidden, pointing at a landmark shows its name. <b>H</b> (or «Panels») puts away the title, the search and the years for a clear view, and brings them back; <b>F</b> fills the whole screen. <b>K</b> (or «Landmarks») lists the landmarks by district: pick one to fly to it.</p>
+      <h2 data-t="about.what">What you are looking at</h2>
+      <p data-t-html="about.what.text">«Today» is the city as OpenStreetMap maps it. Each year lays an old plan of the city on the ground and shows the buildings that stood then. Which ones stood is read off those plans: an estimate, not recorded dates. The buildings that are gone and the ruins of November 1944 are drawn where the plans show them; their shapes are assumed.</p>
+      <h2 data-t="about.credits">Credits</h2>
+      <p data-t-html="about.credits.text">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (Copernicus EU-DEM, SRTM). Old plans and the plans for 2042: <a href="https://geoportal.freiburg.de/freigis/" target="_blank" rel="noopener">Datengrundlage: Stadt Freiburg, www.freiburg.de</a> (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>). Address search: <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a>, with OpenStreetMap data; what you type in the search box is sent to it. Photos: credited under each one.</p>
     </aside>
 
     <script>
       // If the viewer cannot start, say why instead of "Loading…" for ever. (Only while it is still loading: the
       // first message stays.)
+      // (in the language shown: the modules, with the other texts, may be what failed to load)
+      var ALL_FAILED = {
+        en: ['The viewer could not start: ', 'one of its files did not load', '. Reload the page; if it stays like this, the browser’s console has the details.'],
+        de: ['Die Ansicht konnte nicht starten: ', 'eine ihrer Dateien wurde nicht geladen', '. Bitte die Seite neu laden; bleibt es so, stehen die Einzelheiten in der Konsole des Browsers.'],
+        es: ['El visor no pudo arrancar: ', 'uno de sus archivos no se cargó', '. Vuelva a cargar la página; si sigue así, la consola del navegador tiene los detalles.'],
+      }, FAILED = ALL_FAILED[document.documentElement.lang] || ALL_FAILED.en;
       function failed(message) {
         var box = document.getElementById('status');
         if (!box || box.hidden || box.classList.contains('failed')) return;
         box.classList.add('failed'); box.textContent = message;
       }
       addEventListener('error', function (ev) {
-        failed('The viewer could not start: ' + (ev.message || 'one of its files did not load') + '. Reload the page; if it stays like this, the browser’s console has the details.');
+        failed(FAILED[0] + (ev.message || FAILED[1]) + FAILED[2]);
       }, true);
       addEventListener('unhandledrejection', function (ev) {
-        failed('The viewer could not start: ' + ((ev.reason && ev.reason.message) || ev.reason) + '. Reload the page; if it stays like this, the browser’s console has the details.');
+        failed(FAILED[0] + ((ev.reason && ev.reason.message) || ev.reason) + FAILED[2]);
       });
     </script>
     <script type="module" src="/src/main.js"></script>

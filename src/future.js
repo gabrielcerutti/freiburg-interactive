@@ -23,22 +23,24 @@ import * as THREE from 'three';
 import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { t, num } from './i18n.js';
 
 /** the stop, as the timeline wants it (src/timeline.js, `ahead`) */
 export const AHEAD = {
   key: '2042', label: '2042', year: 2042, ahead: true,
-  note: 'The city’s development plans «Dietenbach – Am Frohnholz» (6-175) and «Quartier Kleineschholz» (5-121) and its 3D model of Dietenbach’s first phase.',
-  page: 'https://www.freiburg.de/dietenbach', link: 'The city’s pages on Dietenbach',
+  note: t('ahead.note'), page: 'https://www.freiburg.de/dietenbach', link: t('ahead.link'), // (src/text/<lang>.js)
 };
 
 /** the note of that stop (HTML); `future`: public/data/future.json, or null */
 export function aheadNote(future) {
   const c = future?.counts ?? {};
-  return '<b>2042, as planned.</b> The year the city gives for the last buildings of Dietenbach, the new district in the west: about 6,900 dwellings for 16,000 people, begun in 2024. '
-    + 'Kleineschholz, in the Stühlinger, about 500 dwellings, is to be finished in 2033. '
-    + `The pale blocks are not buildings and not designs: they are the largest volumes the city’s plans allow${c.dietenbach ? ` — ${c.dietenbach} in Dietenbach’s first phase, ${c.kleineschholz} in Kleineschholz` : ''}. `
-    + `Of the rest of Dietenbach ${future?.outline?.length > 3 ? 'only the outline of the building site is drawn' : 'nothing is drawn'}; ${future?.streets?.length ? 'the streets drawn are the ones under construction today' : 'the new streets are not drawn either'}. `
-    + '<i>Everything else is shown as it stands today: an assumption.</i>';
+  return [
+    t('ahead.text'),
+    c.dietenbach ? t('ahead.blocksCounted', { dietenbach: num(c.dietenbach), kleineschholz: num(c.kleineschholz) }) : t('ahead.blocks'),
+    t(future?.outline?.length > 3 ? 'ahead.outline' : 'ahead.noOutline'),
+    t(future?.streets?.length ? 'ahead.streets' : 'ahead.noStreets'),
+    `<i>${t('ahead.rest')}</i>`,
+  ].join(' ');
 }
 
 /**

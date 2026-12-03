@@ -15,6 +15,11 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
   says it to the reader. If two sources disagree, say so instead of picking one.
 - **Positions come from data**, never from memory: OSM footprints, and coordinates from a second, independent source
   in `PLACE.coordinates`. `npm run check` compares them.
+- **Three languages**: English (the source), German and Spanish. The viewer's own words live in `src/text/<lang>.js`
+  and are asked for with `t()` (`src/i18n.js`); never write a visible English string straight into the code or
+  `index.html` without a key in all three files. `npm run check-text` must pass. The owner reads the Spanish, a
+  native speaker the German: say which texts are new or changed so they can. Cards and captions are not translated
+  yet (CONTRIBUTING.md «Languages»).
 - Windows are painted by the shader (`src/look.js`), not modelled: walls carry an `aFacade` kind (`src/buildings.js`,
   `KIND`). Landmarks use `KIND.STONE` or `KIND.PLAIN` and draw their own openings with near-black `OPENING`.
 - **Never draw on a large canvas with `ctx.filter` on** (blur and the like): the browser sets aside a canvas-sized layer
@@ -103,7 +108,7 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 - Commit and push only when asked. Straight to `main` (one owner, no pull requests so far), with the repository's
   own git identity — a GitHub noreply address, set with `git config user.name` / `user.email` in this repository
   only, never the machine's global one. Commit titles say what changed for someone looking at the viewer.
-- Before saying something is done: `npm run build`, the checks of the places touched, `node tools/pace.mjs`
+- Before saying something is done: `npm run build`, `npm run check-text`, the checks of the places touched, `node tools/pace.mjs`
   (frame time about 9 ms, memory about 1.5–1.8 GB on the Mac it was built on, with 11,000 buildings; about 17 ms and 2.2–2.9 GB on the Windows
   laptop, which counts memory differently — see `tools/browser.mjs`), and a look at screenshots in both
   looks. Make sure no test browser is left running.

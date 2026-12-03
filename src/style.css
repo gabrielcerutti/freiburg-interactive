@@ -169,6 +169,12 @@ body.loading #labels { opacity: 0; visibility: hidden; } /* (they are made befor
 #about h2:first-child { margin-top: 0; }
 #about p { margin: 0; }
 #about a { color: inherit; }
+/* the choice of language, at the top of the «?» (src/i18n.js): each under its own name, the one shown pressed */
+#about .languages { display: flex; gap: 6px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--edge); }
+#about .languages button { font: inherit; font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--edge); padding: 3px 10px; cursor: pointer; }
+#about .languages button:hover { background: #fffaf0; }
+#about .languages button[aria-pressed='true'] { background: var(--ink); color: var(--paper); cursor: default; }
+#about .languages + h2 { margin-top: 0; }
 
 .tools { position: fixed; right: 18px; bottom: 14px; display: flex; gap: 12px; }
 .tools button {
@@ -198,7 +204,8 @@ body.clean #year-tag { opacity: 1; visibility: visible; }
   #card { top: calc(32px + var(--head-h, 90px)); left: 18px; right: 18px; width: auto; max-height: calc(100vh - 32px - var(--head-h, 90px) - 42px - var(--button) - var(--timeline-h, 70px)); max-height: calc(100dvh - 32px - var(--head-h, 90px) - 42px - var(--button) - var(--timeline-h, 70px)); }
   body.clean #card { top: calc(30px + var(--tag-h, 40px)); max-height: calc(100vh - 30px - var(--tag-h, 40px) - 28px - var(--button)); max-height: calc(100dvh - 30px - var(--tag-h, 40px) - 28px - var(--button)); }
 }
-@media (max-width: 400px) { .tools { right: 12px; gap: 7px; } .tools button { font-size: 14px; padding: 0 7px; } }
+/* (the narrowest phones: the four buttons as close as they go — in German, «Wahrzeichen» is the longest word they carry) */
+@media (max-width: 400px) { .tools { right: 12px; gap: 6px; } .tools button { font-size: 13.5px; padding: 0 6px; } }
 body.ink .head, body.ink #card, body.ink #timeline, body.ink #year-tag, body.ink #places, body.ink .label:not(.found), body.ink #search-note, body.ink #about, body.ink #about-button, body.ink .tools button:not([aria-pressed='true']) { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--edge); }
 
 /* the photos on a card: each one whole, with its caption under it */

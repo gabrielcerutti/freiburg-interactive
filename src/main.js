@@ -6,7 +6,7 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { buildGround } from './ground.js';
-import { createTimeline } from './timeline.js';
+import { createTimeline, planLabel } from './timeline.js';
 import { loadTileIndex, streamCity, lighten, TODAY, FUTURE } from './city.js';
 import { createLoading, readCounted } from './loading.js';
 import { FOG } from './geo.js';
@@ -21,14 +21,17 @@ import { loadTerrain } from './terrain.js';
 import { buildSky, SKY } from './sky.js';
 import { createSearch } from './search.js';
 import { createLandmarkList } from './landmarks.js';
+import { t, num, cap, translatePage, languageChoice } from './i18n.js';
 
 const app = document.getElementById('app'), status = document.getElementById('status');
+translatePage(); // (the words of index.html, in the language shown: src/i18n.js)
+languageChoice(document.querySelector('#about .languages'));
 
 // -------------------------------------------------------------------------------------------------------- the scene
 // Without WebGL there is nothing to show. A browser turns it off when its graphics process has crashed a few times
 // (or when hardware acceleration is switched off): say so, instead of "Loading…" for ever.
 if (!document.createElement('canvas').getContext('webgl2')) {
-  window.failed('This browser could not start 3D graphics (WebGL), so the city cannot be drawn. That usually happens after the browser’s graphics process has crashed: quit the browser completely and open it again. If it still fails, check that hardware acceleration is on in the browser’s settings.');
+  window.failed(t('fail.webgl'));
   throw new Error('WebGL 2 is not available');
 }
 // For measuring (tools/pace.mjs --without): the page can be opened without some of its parts — ?without=city,
@@ -38,7 +41,7 @@ const WITHOUT = new Set((new URLSearchParams(location.search).get('without') ?? 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.domElement.addEventListener('webglcontextlost', () => {
   status.hidden = false; status.classList.remove('failed');
-  window.failed('The browser took the 3D graphics away from this page (the graphics context was lost). Reload the page.');
+  window.failed(t('fail.lost'));
 });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = !WITHOUT.has('shadows'); renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -160,7 +163,7 @@ function preview() {
   renderer.render(scene, camera); previewed = performance.now();
   document.body.classList.add('drawn'); // (the view fades in over the sheet of 1838 from here: src/style.css)
 }
-loading.say('Loading the map…', 0);
+loading.say(t('loading.map'), 0);
 const tileIndex = await loadTileIndex(import.meta.env.BASE_URL).catch((e) => { window.failed(e.message); throw e; });
 // The city's tiles in sight start coming at once (src/city.js), while the map's own files arrive and the ground is laid.
 const cityLook = { solid: lookMaterial({ rise: true }), open: lookMaterial({ rise: true }), depth: riseDepthMaterial() };
@@ -174,7 +177,7 @@ city.update(camera.position);
 // (the map's files, counted as they come: their sizes are in the tiles' index, tools/tiles.mjs)
 const expected = (tileIndex.sizes?.['data/city.json'] ?? 0) + (tileIndex.sizes?.['data/terrain.bin'] ?? 0);
 let arrived = 0;
-const counted = (r) => readCounted(r, (n) => { arrived += n; if (expected) loading.say('Loading the map…', arrived / expected); });
+const counted = (r) => readCounted(r, (n) => { arrived += n; if (expected) loading.say(t('loading.map'), arrived / expected); });
 const [data, terrain, ages, future] = await Promise.all([
   fetch(`${import.meta.env.BASE_URL}data/city.json`).then(counted).then((b) => JSON.parse(new TextDecoder().decode(b))),
   loadTerrain(import.meta.env.BASE_URL, counted),
@@ -183,7 +186,7 @@ const [data, terrain, ages, future] = await Promise.all([
   fetch(`${import.meta.env.BASE_URL}data/future.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null), // (the stop ahead: tools/future.mjs)
 ]);
 
-loading.say('Laying out the streets, the water and the woods…'); await shown();
+loading.say(t('loading.ground')); await shown();
 const ground = buildGround(data, terrain);
 scene.add(ground.group, ground.lines);
 // What the note under the years says: what changed by that year, in a visitor's words. The numbers are counts of
@@ -191,25 +194,28 @@ scene.add(ground.group, ground.lines);
 // landmarks are the hand-made places with a year of their own (PLACE.since, sourced in each file).
 function yearNote(plan) {
   if (plan?.ahead) return aheadNote(future);
-  const n = (v) => v.toLocaleString('en'), about = (v) => `about ${n(Math.round(v / 10) * 10)}`;
-  if (!plan || !ages) return `<b>Today.</b> The city as OpenStreetMap maps it${ages ? `: ${n(ages.buildings)} buildings` : ''}. Pick a year to see how much of it stood then.`;
+  const about = (v) => t('note.about', { n: num(Math.round(v / 10) * 10) }), estimate = ` <i>${t('note.estimate')}</i>`;
+  if (!plan || !ages) return ages ? t('note.today', { total: num(ages.buildings) }) : t('note.todayPlain');
   const i = ages.stops.indexOf(plan.key); if (i < 0) return '';
-  const year = (k) => Number(ages.stops[k]) || 1944.9, label = (k) => (ages.stops[k] === 'bomben' ? 'November 1944' : ages.stops[k]);
+  const year = (k) => Number(ages.stops[k]) || 1944.9, label = (k) => (ages.stops[k] === 'bomben' ? t('plan.long.bomben') : ages.stops[k]);
   const lost = ages.lostCounts?.[i] ?? 0, ruins = ages.ruins?.[i] ?? 0, more = i ? ages.counts[i] - ages.counts[i - 1] : 0;
-  const gone = lost ? ` Another ${about(lost)} stood that are gone today: they are drawn as plain houses, their shapes assumed.` : '';
-  let text;
-  if (ruins) text = `<b>After the air raid of 27 November 1944.</b> ${about(ruins).replace(/^a/, 'A')} buildings lay in ruins or were too damaged to live in; ${about(ages.counts[i] + lost)} still stood. How much of each ruin was left is assumed.`;
-  else if (!i) text = `<b>${label(i)}.</b> The oldest plan here. ${about(ages.counts[i]).replace(/^a/, 'A')} of today’s ${n(ages.buildings)} buildings already stood.${gone}`;
-  else text = `<b>${label(i)}.</b> ${more > 0 ? `${about(more).replace(/^a/, 'A')} of today’s buildings went up since ${label(i - 1)}: ` : ''}${about(ages.counts[i])} of ${n(ages.buildings)} ${more > 0 ? 'now stood' : 'stood'}.${gone}`;
+  const total = num(ages.buildings), text = [];
+  if (ruins) text.push(t('note.ruins', { ruins: cap(about(ruins)), standing: about(ages.counts[i] + lost) }));
+  else if (!i) text.push(t('note.first', { year: label(i), count: cap(about(ages.counts[i])), total }));
+  else if (more > 0) text.push(t('note.more', { year: label(i), more: cap(about(more)), before: label(i - 1), count: about(ages.counts[i]), total }));
+  else text.push(t('note.same', { year: label(i), count: cap(about(ages.counts[i])), total }));
+  if (lost && !ruins) text.push(t('note.gone', { n: about(lost) }));
   const fresh = PLACES.map((p) => p.PLACE).filter((p) => p.since > (i ? year(i - 1) : -Infinity) && p.since <= year(i) && i).sort((a, b) => a.since - b.since);
-  if (fresh.length) text += ` New among the landmarks: ${fresh.map((p) => `${p.name} (${p.since})`).join(', ')}.`;
+  if (fresh.length) text.push(t('note.new', { list: fresh.map((p) => `${p.name} (${p.since})`).join(', ') }));
   const left = i ? PLACES.map((p) => p.PLACE).filter((p) => p.until > year(i - 1) && p.until <= year(i) && !(p.war?.state === 'ruin' && year(i - 1) >= 1944.9)) : [];
-  if (left.length && !ruins) text += ` Gone since ${label(i - 1)}: ${left.map((p) => `${p.name} (${p.until})`).join(', ')}.`;
+  if (left.length && !ruins) text.push(t('note.left', { before: label(i - 1), list: left.map((p) => `${p.name} (${p.until})`).join(', ') }));
   // (what the raid did to the landmarks: each place's file says, with its source)
   const fate = (state, at) => PLACES.map((p) => p.PLACE).filter((p) => p.war?.state === state && !(p.since > at) && !(p.until <= at) && (state !== 'ruin' || at < (p.war.rebuilt ?? 1945))).map((p) => p.name).join(', ');
-  if (ruins) { const r = fate('ruin', year(i)), d = fate('damaged', year(i)), ok = fate('spared', year(i)); text += ` Among the landmarks${r ? `, in ruins: ${r}` : ''}${d ? `${r ? ';' : ','} damaged: ${d}` : ''}${ok ? `${r || d ? ';' : ','} spared: ${ok}` : ''}.`; }
-  else if (year(i) > 1945 && fate('ruin', year(i))) text += ` Still in ruins among the landmarks: ${fate('ruin', year(i))}.`;
-  return `${text} <i>Read off the city’s old plans: an estimate, not recorded dates.</i>`;
+  if (ruins) {
+    const fates = [['ruin', 'note.ruin'], ['damaged', 'note.damaged'], ['spared', 'note.spared']].map(([state, key]) => fate(state, year(i)) && t(key, { list: fate(state, year(i)) })).filter(Boolean);
+    if (fates.length) text.push(t('note.fates', { list: fates.join('; ') }));
+  } else if (year(i) > 1945 && fate('ruin', year(i))) text.push(t('note.stillRuins', { list: fate('ruin', year(i)) }));
+  return text.join(' ') + estimate;
 }
 
 // the timeline: an old plan on the ground for each year (it has its own streams, and for long no tram: the ribbons go)
@@ -228,8 +234,8 @@ const timeline = createTimeline(document.getElementById('timeline'), ground, imp
       for (const q of p.periods ?? []) q.hidden = year < q.since || year >= q.until; // (and so each of its pieces of some years)
       if (p.ruin) p.ruined = year >= 1944.9 && year < p.ruinUntil; }
     if (selected?.hidden) select(null);
-    document.getElementById('year-tag').textContent = plan?.label ?? 'Today'; // (what the panels, put away, leave in sight)
-    landmarkList?.update(plan?.label ?? 'today');
+    document.getElementById('year-tag').textContent = plan ? planLabel(plan) : t('today'); // (what the panels, put away, leave in sight)
+    landmarkList?.update(plan ? planLabel(plan) : null);
   },
   about: yearNote,
   ahead: future ? [AHEAD] : [],
@@ -250,7 +256,7 @@ console.info('city', city.stats, 'trees', trees.count, 'of them in woods', trees
 // (a ruin's walls are a single skin: drawn from both sides, and not shading their own sunlit inside)
 const ruinLook = () => { const m = lookMaterial(); m.side = THREE.DoubleSide; m.shadowSide = THREE.FrontSide; return m; };
 preview(); // (and the trees on it)
-loading.say('Building the landmarks…'); await shown();
+loading.say(t('loading.landmarks')); await shown();
 for (const place of PLACES) {
   const kit = startPlace();
   try {
@@ -299,7 +305,7 @@ data.buildings = data.buildings.map((b) => ({ id: b.id, group: b.group, place: b
 data.trees = null; if (ages) ages.lost = null;
 // (nothing is shown before every tile in sight is there; the line goes with the first frame drawn: see the loop)
 await city.ready(camera.position, (done, of) => {
-  loading.say('Raising the buildings…', of ? done / of : 1);
+  loading.say(t('loading.buildings'), of ? done / of : 1);
   if (performance.now() - previewed > 500) preview(); // (the ground's sharp tiles near the camera, as they come)
 });
 // (from the stop at which nothing stands to today — the loop moves it, and the city rises out of the ground)
@@ -399,16 +405,16 @@ function buildingAt(x, z) {
 }
 function spotNote(x, z) {
   const b = buildingAt(x, z);
-  if (!b) return '<br>No building at this point today.';
+  if (!b) return `<br>${t('spot.none')}`;
   const place = b.place && placeMeshes.find((p) => p.place.key === b.place);
-  if (place) return `<br>This is the ${place.place.name}: its label opens its story.`;
+  if (place) return `<br>${t('spot.place', { name: place.place.name })}`;
   if (!ages) return '';
   const when = ages.standing[b.group ?? b.id] ?? '1'.repeat(ages.stops.length); // (the file leaves out those standing at every stop)
-  const label = (k) => (ages.stops[k] === 'bomben' ? 'November 1944' : ages.stops[k]), first = when.search(/[12]/);
-  const text = first < 0 ? `The building here is newer than the plan of ${label(when.length - 1)}.`
-    : first === 0 ? `A building already stands on this spot on the oldest plan, of ${label(0)}.`
-    : `A building stands on this spot from the plan of ${label(first)} on; the plan of ${label(first - 1)} shows none.`;
-  return `<br>${text}${when.includes('2') ? ' The damage map of November 1944 marks it as heavily damaged or lost.' : ''}<small>Read off the city’s old plans: an estimate, and of the spot, not of the house.</small>`;
+  const label = (k) => (ages.stops[k] === 'bomben' ? t('plan.long.bomben') : ages.stops[k]), first = when.search(/[12]/);
+  const text = first < 0 ? t('spot.newer', { year: label(when.length - 1) })
+    : first === 0 ? t('spot.first', { year: label(0) })
+    : t('spot.from', { year: label(first), before: label(first - 1) });
+  return `<br>${text}${when.includes('2') ? ` ${t('spot.damaged')}` : ''}<small>${t('spot.estimate')}</small>`;
 }
 let foundLabel = null;
 const dropFound = () => { if (foundLabel) labels.remove(foundLabel); foundLabel = null; };
@@ -418,7 +424,7 @@ const search = createSearch(document.getElementById('search'), document.getEleme
     const g = terrain.heightAt(x, z);
     foundLabel = labels.add(name, [x, g + 16, z], null, 'found');
     flyTo(x, g + 8, z, 230);
-    return exact ? spotNote(x, z) : '<small>This is the street. With a house number, the search also says since when a building stands there.</small>';
+    return exact ? spotNote(x, z) : `<small>${t('search.street')}</small>`;
   },
   onClear: dropFound,
 });

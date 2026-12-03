@@ -3,6 +3,8 @@
 // and a link to its page on Wikimedia Commons), arrows and thumbnails to go through all the photos of the place.
 // Keys: ← → to move, Esc to close.
 
+import { t } from './i18n.js';
+
 let index = null;
 /** the photos of a place (an empty list if it has none, or if the list could not be loaded) */
 export async function photosOf(key) {
@@ -16,7 +18,7 @@ const url = (src) => `${import.meta.env.BASE_URL}${src}`;
 /** who made it, when, and under which licence — every free licence asks for this to be said */
 export function creditHtml(p) {
   const licence = p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" target="_blank" rel="noopener">${esc(p.licence)}</a>` : esc(p.licence);
-  return `${esc(p.author)}${p.date ? `, ${esc(p.date)}` : ''} · ${licence}${p.cropped ? ' · cropped' : ''} · <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+  return `${esc(p.author)}${p.date ? `, ${esc(p.date)}` : ''} · ${licence}${p.cropped ? ` · ${t('photos.cropped')}` : ''} · <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
 }
 
 /**
@@ -26,7 +28,7 @@ export function creditHtml(p) {
 export function cardPhotosHtml(photos, from = 0, to = photos.length) {
   return photos.slice(from, to).map((p, n) => `
     <figure class="photo">
-      <button class="open" data-k="${from + n}" aria-label="Open photo ${from + n + 1} of ${photos.length}">
+      <button class="open" data-k="${from + n}" aria-label="${t('photos.open', { n: from + n + 1, count: photos.length })}">
         <img src="${url(p.src)}" width="${p.width}" height="${p.height}" alt="${esc(p.caption)}" loading="lazy" />
       </button>
       <figcaption>${esc(p.caption)} <span class="credit">${creditHtml(p)}</span></figcaption>
@@ -38,16 +40,16 @@ export function openViewer(photos, at = 0, title = '') {
   const root = document.getElementById('viewer');
   let i = at;
   root.innerHTML = `
-    <div class="frame" role="dialog" aria-modal="true" aria-label="Photos of ${esc(title)}">
-      <header><h2>${esc(title)}</h2><span class="where"></span><button class="close" aria-label="Close">×</button></header>
+    <div class="frame" role="dialog" aria-modal="true" aria-label="${esc(t('photos.of', { name: title }))}">
+      <header><h2>${esc(title)}</h2><span class="where"></span><button class="close" aria-label="${t('card.close')}">×</button></header>
       <div class="stage">
-        <button class="nav prev" aria-label="Previous photo">‹</button>
+        <button class="nav prev" aria-label="${t('photos.prev')}">‹</button>
         <img alt="" />
-        <button class="nav next" aria-label="Next photo">›</button>
+        <button class="nav next" aria-label="${t('photos.next')}">›</button>
       </div>
       <p class="caption"></p>
       <p class="credit"></p>
-      <div class="thumbs">${photos.map((p, k) => `<button data-k="${k}" aria-label="Photo ${k + 1}"><img src="${url(p.src)}" alt="" loading="lazy" /></button>`).join('')}</div>
+      <div class="thumbs">${photos.map((p, k) => `<button data-k="${k}" aria-label="${t('photos.one', { n: k + 1 })}"><img src="${url(p.src)}" alt="" loading="lazy" /></button>`).join('')}</div>
     </div>`;
   const img = root.querySelector('.stage img'), many = photos.length > 1;
   root.querySelectorAll('.nav, .thumbs').forEach((el) => { el.hidden = !many; });

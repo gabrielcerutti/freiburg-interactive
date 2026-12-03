@@ -1,9 +1,11 @@
 // Takes a screenshot of the viewer with a headless Chrome for Testing (never your everyday browser).
-//   node tools/shot.mjs [out.png] [--view x,y,z,tx,ty,tz] [--card] [--ink] [--select <key>] [--viewer] [--scroll px] [--plan <key>] [--then <key>] [--size WxH] [--eval <js>]
+//   node tools/shot.mjs [out.png] [--view x,y,z,tx,ty,tz] [--card] [--ink] [--select <key>] [--viewer] [--scroll px] [--plan <key>] [--then <key>] [--size WxH] [--eval <js>] [--lang de] [--about] [--search <text>]
 //   (--viewer: with --select, opens the place's photos and goes to the second one; --scroll: scrolls the card down;
 //    --then: after everything else, picks another year and takes the picture half way through the change;
 //    --eval: prints what a line of JavaScript gives in the page (say, "lab.city");
-//    --no-webgl: a browser that cannot do 3D, to see the message the page shows)
+//    --no-webgl: a browser that cannot do 3D, to see the message the page shows;
+//    --lang: the page in another language, src/i18n.js — English otherwise; --about: with the «?» open;
+//    --search: types an address into the search, to see what it says)
 // Starts its own Vite server on port 5431, waits for the city to load, and saves the picture (default: shots/view.png).
 // Chrome: $CHROME if set, otherwise the newest Chrome for Testing in Playwright's cache (tools/browser.mjs).
 import { createServer } from 'vite';
@@ -14,7 +16,7 @@ import { findChrome, gpuArgs, killChrome, closeChrome } from './browser.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-const out = args.find((a, i) => !a.startsWith('--') && !['--view', '--select', '--scroll', '--plan', '--then', '--size', '--eval'].includes(args[i - 1])) ?? 'shots/view.png';
+const out = args.find((a, i) => !a.startsWith('--') && !['--view', '--select', '--scroll', '--plan', '--then', '--size', '--eval', '--lang', '--search'].includes(args[i - 1])) ?? 'shots/view.png';
 const view = args.includes('--view') ? args[args.indexOf('--view') + 1].split(',').map(Number) : null;
 
 // Whatever happens — a broken shader, a page that never loads — the test browser is killed at the end, and the whole
@@ -30,7 +32,7 @@ try {
   let said = 0; // (only the first few complaints: a broken shader repeats itself hundreds of times)
   page.on('console', (m) => { if ((m.type() === 'warning' || m.type() === 'error') && said++ < 4) console.log(`[page ${m.type()}]`, m.text().slice(0, 600)); });
   page.on('pageerror', (e) => console.log('[page error]', e.message));
-  await page.goto('http://localhost:5431/');
+  await page.goto(`http://localhost:5431/${opt('--lang') ? `?lang=${opt('--lang')}` : ''}`);
   await page.waitForFunction((no) => (no ? document.querySelector('#status.failed') : window.lab), noWebgl, { timeout: 45_000, polling: 500 });
   if (noWebgl) { mkdirSync(dirname(out), { recursive: true }); await page.screenshot({ path: out, timeout: 20_000 }); console.log(out); throw new Error('(as asked: no WebGL)'); }
   if (view) await page.evaluate(([x, y, z, tx, ty, tz]) => { lab.camera.position.set(x, y, z); lab.controls.target.set(tx, ty, tz); lab.controls.update(); }, view);
@@ -44,6 +46,8 @@ try {
   if (view && opt('--select')) await page.evaluate(([x, y, z, tx, ty, tz]) => { lab.camera.position.set(x, y, z); lab.controls.target.set(tx, ty, tz); lab.controls.update(); }, view);
   await page.waitForFunction(() => !lab.busy(), null, { timeout: 30_000, polling: 200 }); // (every tile of the city in sight has arrived)
   await page.waitForTimeout(args.includes('--card') || opt('--select') || args.includes('--ink') ? 1800 : 1200);
+  if (args.includes('--about')) await page.click('#about-button');
+  if (opt('--search')) { await page.evaluate((s) => lab.search(s), opt('--search')); await page.waitForTimeout(3000); }
   if (opt('--eval')) console.log(JSON.stringify(await page.evaluate(opt('--eval'))));
   if (opt('--then')) { await page.evaluate((k) => lab.plan(k), opt('--then')); await page.waitForTimeout(900); }
   mkdirSync(dirname(out), { recursive: true });
