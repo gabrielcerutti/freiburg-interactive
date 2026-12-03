@@ -6,13 +6,16 @@
 // Data © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright).
 //
 // Manners: one request at a time, at least 2.5 s apart, with a generic User-Agent and no personal data.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { BOUNDS } from '../src/geo.js';
 
 // (the main public server, and two public mirrors of it for when it is too busy to answer)
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const USER_AGENT = 'historic-maps/1.0 (viewer of old city maps)';
 const OUT = 'sources/osm';
+// (each layer as it arrives, set aside until all of them are there: a refresh that gives up half way — the public
+// servers often fail for an hour — keeps what it got, and the next run takes it from here for six hours)
+const WAITING = `${OUT}/waiting`;
 const bbox = `${BOUNDS.south},${BOUNDS.west},${BOUNDS.north},${BOUNDS.east}`;
 
 const LAYERS = {
@@ -28,19 +31,26 @@ const LAYERS = {
 };
 
 const REFRESH = process.argv.includes('--refresh'); // (download every layer again, over the one on disk)
-mkdirSync(OUT, { recursive: true });
+mkdirSync(WAITING, { recursive: true });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let first = true;
 const fresh = []; // (written only when every layer asked for has arrived)
 for (const [name, filter] of Object.entries(LAYERS)) {
   const file = `${OUT}/${name}.json`;
   if (existsSync(file) && !REFRESH) { console.log(`${name}: already on disk`); continue; }
-  // (with --refresh, a layer of this very area fetched in the last six hours is kept: a refresh that gave up half
-  // way does not start from nothing)
+  // (with --refresh, a layer of this very area fetched in the last six hours is kept: on disk, or set aside by a
+  // refresh that gave up half way, which then does not start from nothing)
   if (existsSync(file)) {
     try {
       const had = JSON.parse(readFileSync(file, 'utf8'));
       if (had.bbox === bbox && Date.now() - Date.parse(had.osm3s?.timestamp_osm_base) < 6 * 3_600_000) { console.log(`${name}: fresh on disk`); continue; }
+    } catch { /* not readable: fetch it */ }
+  }
+  const aside = `${WAITING}/${name}.json`;
+  if (existsSync(aside)) {
+    try {
+      const text = readFileSync(aside, 'utf8'), had = JSON.parse(text);
+      if (had.bbox === bbox && Date.now() - Date.parse(had.osm3s?.timestamp_osm_base) < 6 * 3_600_000) { fresh.push([file, text]); console.log(`${name}: set aside by the last try, ${had.elements?.length ?? 0} elements`); continue; }
     } catch { /* not readable: fetch it */ }
   }
   if (!first) await wait(2600);
@@ -65,12 +75,14 @@ for (const [name, filter] of Object.entries(LAYERS)) {
         why = `data ${Math.round(age)} days old`; text = null;
       } else why = `HTTP ${res.status}`;
     } catch (e) { why = e.cause?.code ?? e.name; }
-    if (attempt === 15) { console.error(`${name}: ${why}, giving up — nothing on disk was changed`); process.exit(1); }
+    if (attempt === 15) { console.error(`${name}: ${why}, giving up — nothing on disk was changed (the layers that did arrive are set aside in ${WAITING}/ for six hours: run it again)`); process.exit(1); }
     console.log(`${name}: ${why}, retrying in ${attempt * 10} s`);
     await wait(Math.min(attempt, 6) * 10_000);
   }
   const n = JSON.parse(text).elements?.length ?? 0;
-  fresh.push([file, JSON.stringify({ bbox, ...JSON.parse(text) })]); // (with the area it is of)
+  const kept = JSON.stringify({ bbox, ...JSON.parse(text) }); // (with the area it is of)
+  writeFileSync(`${WAITING}/${name}.json`, kept); fresh.push([file, kept]);
   console.log(`${name}: ${n} elements, ${(text.length / 1e6).toFixed(1)} MB`);
 }
 for (const [file, text] of fresh) writeFileSync(file, text);
+rmSync(WAITING, { recursive: true, force: true }); // (all there: nothing left waiting)

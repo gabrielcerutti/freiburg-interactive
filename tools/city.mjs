@@ -205,7 +205,10 @@ const seen = new Set(), greens = [...read('vineyards'), ...read('green')].filter
 const green = greens.flatMap((e) => polygons(e).map((rings) => ({ kind: e.tags.leisure ?? e.tags.landuse ?? e.tags.natural, rings })));
 
 mkdirSync('public/data', { recursive: true });
-const out = { source: '© OpenStreetMap contributors, ODbL', buildings, streets, squares, rail, waterLines, waterAreas, green, trees };
+// (the date of the OpenStreetMap data it is made from — the download's, not the day it was made: two machines
+// compare their cities by it; the oldest layer counts)
+const osmDate = ['buildings', 'parts', 'streets', 'rail', 'water', 'trees', 'vineyards', 'green'].map((n) => { try { return JSON.parse(readFileSync(`sources/osm/${n}.json`, 'utf8')).osm3s?.timestamp_osm_base; } catch { return null; } }).filter(Boolean).sort()[0] ?? null;
+const out = { source: '© OpenStreetMap contributors, ODbL', osmDate, buildings, streets, squares, rail, waterLines, waterAreas, green, trees };
 const json = JSON.stringify(out);
 writeFileSync('public/data/city.json', json);
 const byPlace = {}; for (const b of buildings) if (b.place) byPlace[b.place] = (byPlace[b.place] ?? 0) + 1;

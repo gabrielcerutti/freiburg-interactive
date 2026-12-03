@@ -100,7 +100,10 @@ the places people ask for that it cannot know. The map grows first; landmarks fo
 
 - **Fresh OpenStreetMap data**: `node tools/osm.mjs --refresh`, then `npm run city && npm run ages`, every check, and
   a look at the difference in `public/data/city.json` (a mapper may have moved an outline a landmark stands on).
-  Commit the regenerated data with the refresh.
+  Commit the regenerated data with the refresh. `city.json` says in `osmDate` how recent the OpenStreetMap data
+  it was made from is (the download's date, not the day it was made): mappers edit every day, so two machines with
+  downloads a few days apart make slightly different cities — `git pull` before regenerating, and the newer download
+  wins. A refresh that gives up half way (the public servers often do) keeps what arrived for six hours: run it again.
 - **A larger area**: move `BOUNDS` in `src/geo.js`, then `npm run terrain`, `node tools/osm.mjs --refresh`,
   `npm run plan`, `npm run city`, `npm run ages`. Before that, check how far each old plan reaches over the new
   area: where a sheet does not reach, nothing is shown standing at that year, and the viewer says so. The city is
