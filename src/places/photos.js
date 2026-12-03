@@ -173,4 +173,9 @@ export const PHOTOS = {
     { file: 'File:Universitätskirche (Freiburg) 26674.jpg', caption: 'The tower behind the choir in October 2014: the plastered stone shaft with sandstone corners, and on it the eight-sided timber belfry of 1725–27, clad in green copper with tall louvred openings, under its onion dome and cross.' },
     { file: 'File:Bertoldstraße mit Universitätskirche von Westen - Gottlieb Theodor Hase - Augustiner M Freiburg.png', caption: 'Bertoldstraße from the west, about 1860, in a photograph by Gottlieb Theodor Hase: on the left the front of the church with its gable storey, the street then narrow, and the Minster’s spire at the end.' },
   ],
+  'adelhauser-kirche': [
+    { file: 'File:Adelhauser Kirche in Freiburg.jpg', caption: 'The west front on the Adelhauser Klosterplatz in March 2013, behind the Gänsemännle fountain: red plaster and sandstone, the door under its pediment, the tall round-headed window, the statues in their niches and the plain steep gable over the cornice; on the left the convent building and its gateway.' },
+    { file: 'File:Adelhauser Kirche (Freiburg) 3985.jpg', caption: 'The front head-on in January 2011: in the niches the angel of the Annunciation (left) and Mary (right), the door with its pediment and barred fanlight, the window of the gallery over it, and the gable with a single small window.' },
+    { file: 'File:Adelhauser Straße mit Konventsgebäude des früheren Klosters Adelhausen.jpg', caption: 'Adelhauser Straße in October 2013 with the red building of the former convent, today the seat of the Stiftungsverwaltung; behind it, the green onion turret of the church.' },
+  ],
 };

@@ -92,4 +92,6 @@ export const PLACE_OSM = {
   // "Universitätskirche" (https://www.openstreetmap.org/way/106950622, building=church): the outline, and so its parts —
   // the nave, the choir and its rounded end, and the tower's two parts (its stone shaft and its onion).
   universitaetskirche: ['w106950622'],
+  // "Adelhauser Kirche" (https://www.openstreetmap.org/way/217363725, building=church): the outline; it has no parts.
+  'adelhauser-kirche': ['w217363725'],
 };

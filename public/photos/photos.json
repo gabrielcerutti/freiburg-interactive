@@ -1278,5 +1278,43 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Bertoldstra%C3%9Fe_mit_Universit%C3%A4tskirche_von_Westen_-_Gottlieb_Theodor_Hase_-_Augustiner_M_Freiburg.png"
   }
+ ],
+ "adelhauser-kirche": [
+  {
+   "src": "photos/adelhauser-kirche-1.webp",
+   "width": 1280,
+   "height": 952,
+   "caption": "The west front on the Adelhauser Klosterplatz in March 2013, behind the Gänsemännle fountain: red plaster and sandstone, the door under its pediment, the tall round-headed window, the statues in their niches and the plain steep gable over the cornice; on the left the convent building and its gateway.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2013-03-15 16:53",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Adelhauser_Kirche_in_Freiburg.jpg"
+  },
+  {
+   "src": "photos/adelhauser-kirche-2.webp",
+   "width": 1280,
+   "height": 1854,
+   "caption": "The front head-on in January 2011: in the niches the angel of the Annunciation (left) and Mary (right), the door with its pediment and barred fanlight, the window of the gallery over it, and the gable with a single small window.",
+   "author": "joergens.mi",
+   "date": "2011-01-23 10:29:30",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Adelhauser_Kirche_(Freiburg)_3985.jpg"
+  },
+  {
+   "src": "photos/adelhauser-kirche-3.webp",
+   "width": 1280,
+   "height": 1707,
+   "caption": "Adelhauser Straße in October 2013 with the red building of the former convent, today the seat of the Stiftungsverwaltung; behind it, the green onion turret of the church.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2013-10-05 12:58",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Adelhauser_Stra%C3%9Fe_mit_Konventsgeb%C3%A4ude_des_fr%C3%BCheren_Klosters_Adelhausen.jpg"
+  }
  ]
 }

@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 22 of them made.
+districts, 23 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -37,7 +37,7 @@ On the map.
 
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
-| ⬜ | Adelhauser Kirche | church |  | [w217363725](https://www.openstreetmap.org/way/217363725) | [Q354626](https://www.wikidata.org/wiki/Q354626) |
+| ✅ | Adelhauser Kirche (`adelhauser-kirche`) | church |  | [w217363725](https://www.openstreetmap.org/way/217363725) | [Q354626](https://www.wikidata.org/wiki/Q354626) |
 | ⬜ | Adelhauser Neukloster | building |  | [r1344740](https://www.openstreetmap.org/relation/1344740) | [Q1774921](https://www.wikidata.org/wiki/Q1774921) |
 | ⬜ | Amt für Kinder, Jugend und Familie | public |  | [w23226924](https://www.openstreetmap.org/way/23226924) | [Q1478047](https://www.wikidata.org/wiki/Q1478047) |
 | ✅ | Archäologisches Museum Colombischlössle (`colombischloessle`) | museum |  | [w146291591](https://www.openstreetmap.org/way/146291591) | [Q329255](https://www.wikidata.org/wiki/Q329255) |
