@@ -24,7 +24,7 @@ export function createLabels(root, camera, { onPick }) {
      * - with the labels off, none;
      * - always: the place that is selected, the one under the pointer, and the address that was searched for.
      * None goes half under a panel (`panels`: their rectangles on screen): one that would is left out, or, if it must
-     * show, moved sideways out from under it.
+     * show, moved sideways out from under it. Nor half off the screen: the same, moved in from the edge.
      */
     update(width, height, { all = true, focus = null, reach = Infinity, panels = [] } = {}) {
       const shown = [];
@@ -44,7 +44,11 @@ export function createLabels(root, camera, { onPick }) {
           const y = p.bottom + 8 + it.h;
           if (!under(x)) { it.x = x; p = null; } else if (y < height && !under(it.x, y)) { it.y = y; p = null; }
         }
-        it.covered = Boolean(p);
+        // (nor half off the screen — on a phone, narrow, a tag near the edge stuck out of it: left out, or, if it must
+        // show, moved in sideways)
+        const off = it.x - it.w / 2 < 4 || it.x + it.w / 2 > width - 4 || it.y - it.h < 4;
+        if (off && it.must) it.x = Math.min(Math.max(it.x, it.w / 2 + 4), width - it.w / 2 - 4);
+        it.covered = Boolean(p) || (off && !it.must);
         it.el.style.transform = `translate(${it.x}px, ${it.y}px) translate(-50%, -100%)`;
         it.far = focus ? Math.hypot(it.position.x - focus.x, it.position.z - focus.z) : 0;
         shown.push(it);
