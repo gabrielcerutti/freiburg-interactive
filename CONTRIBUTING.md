@@ -214,7 +214,7 @@ a native speaker before it is published (the owner reads the Spanish, a German s
 
 - **Which one is shown** is decided before anything is drawn, by the small script at the top of `index.html`:
   `?lang=de` in the address, else the visitor's last choice (kept in the browser), else the browser's languages,
-  else English. The choice is at the top of the «?» panel; picking one reloads the page with `?lang=`.
+  else English. The choice is the button beside the «?» (it shows EN, DE or ES; on a phone it stands under the title), which opens the three, each named in itself; picking one reloads the page with `?lang=`.
 - **The viewer's own words** (buttons, notes, messages) are in `src/text/en.js`, `de.js` and `es.js`, key for key.
   The code asks for them with `t('key', { name: … })` (`src/i18n.js`); the words written in `index.html` carry
   `data-t…="key"` attributes and are replaced at start (the English stays in the file as the fallback). A text

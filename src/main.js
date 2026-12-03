@@ -25,7 +25,7 @@ import { t, num, cap, translatePage, languageChoice, translatePlaces } from './i
 
 const app = document.getElementById('app'), status = document.getElementById('status');
 translatePage(); // (the words of index.html, in the language shown: src/i18n.js)
-languageChoice(document.querySelector('#about .languages'));
+languageChoice(document.getElementById('lang-button'), document.getElementById('languages'));
 await translatePlaces(PLACES).catch((e) => console.warn("the landmarks' translations did not load:", e)); // (their names, cards and captions; English if they cannot)
 
 // -------------------------------------------------------------------------------------------------------- the scene
@@ -350,7 +350,7 @@ new ResizeObserver(() => document.documentElement.style.setProperty('--timeline-
 for (const [q, v] of [['.head', '--head-h'], ['#year-tag', '--tag-h']]) { const el = document.querySelector(q); new ResizeObserver(() => document.documentElement.style.setProperty(v, `${Math.ceil(el.getBoundingClientRect().height)}px`)).observe(el); }
 // (where the panels are on screen, for the labels to keep out from under them: measured again only when one moves,
 // opens or closes — not every frame)
-const PANELS = ['.head', '#search-note', '#places', '#timeline', '#card', '#about', '#about-button', '#year-tag', '.tools'].map((q) => document.querySelector(q)).filter(Boolean);
+const PANELS = ['.head', '#search-note', '#places', '#timeline', '#card', '#about', '#about-button', '#lang-button', '#languages', '#year-tag', '.tools'].map((q) => document.querySelector(q)).filter(Boolean);
 function measurePanels() {
   panelRects.stale = false;
   panelRects.list = PANELS.filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden') // (shown: offsetParent will not do, they are fixed)

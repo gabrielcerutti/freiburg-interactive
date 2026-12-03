@@ -61,6 +61,7 @@ export default {
   'about.what.text': '«Today» is the city as OpenStreetMap maps it. Each year lays an old plan of the city on the ground and shows the buildings that stood then. Which ones stood is read off those plans: an estimate, not recorded dates. The buildings that are gone and the ruins of November 1944 are drawn where the plans show them; their shapes are assumed.',
   'about.credits': 'Credits',
   'about.credits.text': 'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (Copernicus EU-DEM, SRTM). Old plans and the plans for 2042: <a href="https://geoportal.freiburg.de/freigis/" target="_blank" rel="noopener">Datengrundlage: Stadt Freiburg, www.freiburg.de</a> (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>). Address search: <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a>, with OpenStreetMap data; what you type in the search box is sent to it. Photos: credited under each one.',
+  'about.made': 'Made by Gabriel Cerutti (<a href="https://github.com/gabrielcerutti" target="_blank" rel="noopener">github.com/gabrielcerutti</a>).',
 
   // the list of landmarks (src/landmarks.js)
   'landmarks.title': 'Landmarks',

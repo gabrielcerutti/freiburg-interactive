@@ -44,9 +44,14 @@ export function translatePage(root = document) {
   }
 }
 
-/** the choice of language in the «?» panel: one button for each, the one shown pressed */
-export function languageChoice(el) {
+/** the choice of language: the button shows the one in use (EN, DE, ES) and opens the list, each named in itself */
+export function languageChoice(button, el) {
+  button.textContent = LANG.toUpperCase();
   el.innerHTML = Object.entries(LANGUAGES).map(([k, name]) => `<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${k === LANG}">${name}</button>`).join('');
+  const show = (on) => { el.hidden = !on; button.setAttribute('aria-expanded', String(on)); };
+  button.addEventListener('click', () => show(el.hidden));
+  addEventListener('pointerdown', (ev) => { if (!el.hidden && !el.contains(ev.target) && ev.target !== button) show(false); });
+  addEventListener('keydown', (ev) => { if (ev.key === 'Escape') show(false); });
   el.addEventListener('click', (ev) => {
     const k = ev.target.closest('button[data-lang]')?.dataset.lang;
     if (!k || k === LANG) return;

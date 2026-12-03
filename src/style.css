@@ -10,7 +10,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper)
 #app { position: fixed; inset: 0; }
 #app canvas { display: block; }
 
-.head, #card, .label, #status, #search-note, #about, #about-button, #timeline, #year-tag, #places {
+.head, #card, .label, #status, #search-note, #about, #about-button, #lang-button, #languages, #timeline, #year-tag, #places {
   background: var(--paper);
   border: 1px solid var(--edge);
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--edge), 0 6px 18px rgb(0 0 0 / 0.18);
@@ -38,7 +38,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper)
    search, the years, the buttons and the «?» come in with the city (the controls also carry inert in index.html: no
    key reaches them either) */
 .tools { transition: opacity 0.6s, visibility 0.6s; }
-body.loading :is(.left, #timeline, .tools, #about-button) { opacity: 0; visibility: hidden; }
+body.loading :is(.left, #timeline, .tools, #about-button, #lang-button) { opacity: 0; visibility: hidden; }
 /* While the page starts: the plan of 1838 on paper (#cover, tools/cover.mjs), and the view fades in over it as soon as
    the ground is drawn (body.drawn, src/main.js); the sheet goes once the city stands */
 #cover { position: fixed; inset: 0; margin: 0; pointer-events: none; transition: opacity 0.9s, visibility 0.9s; }
@@ -169,12 +169,19 @@ body.loading #labels { opacity: 0; visibility: hidden; } /* (they are made befor
 #about h2:first-child { margin-top: 0; }
 #about p { margin: 0; }
 #about a { color: inherit; }
+#about .made { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--edge); font-style: italic; }
 /* the choice of language, at the top of the «?» (src/i18n.js): each under its own name, the one shown pressed */
-#about .languages { display: flex; gap: 6px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--edge); }
-#about .languages button { font: inherit; font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--edge); padding: 3px 10px; cursor: pointer; }
-#about .languages button:hover { background: #fffaf0; }
-#about .languages button[aria-pressed='true'] { background: var(--ink); color: var(--paper); cursor: default; }
-#about .languages + h2 { margin-top: 0; }
+/* the language: a button beside the «?» that shows the one in use, and opens the list of the three above it (on a
+   phone, where the years and the buttons fill the bottom, it stands under the title's right corner) */
+:root { --lang-left: calc(18px + var(--button) + 10px); --lang-bottom: 14px; }
+#lang-button { position: fixed; left: var(--lang-left); bottom: var(--lang-bottom); width: var(--button); height: var(--button); padding: 0; font: inherit; font-size: 14px; letter-spacing: 0.04em; color: var(--ink); cursor: pointer; }
+#lang-button:hover { background: #fffaf0; }
+#lang-button[aria-expanded='true'] { background: var(--ink); color: var(--paper); }
+#languages { position: fixed; left: var(--lang-left); bottom: calc(var(--lang-bottom) + var(--button) + 14px); z-index: 5; display: flex; flex-direction: column; padding: 4px; }
+#languages[hidden] { display: none; }
+#languages button { font: inherit; font-size: 15px; text-align: left; color: var(--ink); background: none; border: 0; padding: 5px 14px; cursor: pointer; }
+#languages button:hover { background: #fffaf0; }
+#languages button[aria-pressed='true'] { background: var(--ink); color: var(--paper); cursor: default; }
 
 .tools { position: fixed; right: 18px; bottom: 14px; display: flex; gap: 12px; }
 .tools button {
@@ -184,8 +191,8 @@ body.loading #labels { opacity: 0; visibility: hidden; } /* (they are made befor
 .tools button:hover { background: #fffaf0; }
 .tools button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 /* «Panels» off: the title, the search, the years and the «?» fade away, for a clear view (a landmark's card still opens) */
-.left, #timeline, #about-button { transition: opacity 0.25s, visibility 0.25s; }
-body.clean .left, body.clean #timeline, body.clean #about-button, body.clean #about { opacity: 0; visibility: hidden; }
+.left, #timeline, #about-button, #lang-button { transition: opacity 0.25s, visibility 0.25s; }
+body.clean .left, body.clean #timeline, body.clean #about-button, body.clean #about, body.clean #lang-button, body.clean #languages { opacity: 0; visibility: hidden; }
 /* …and in their place, the year shown: a small tag where the title was */
 #year-tag { position: fixed; top: 18px; left: 18px; padding: 6px 14px; font: inherit; font-size: 17px; color: var(--ink); /* (no small caps: they shrink the figures) */ cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
 #year-tag:hover { background: #fffaf0; }
@@ -197,6 +204,9 @@ body.clean #year-tag { opacity: 1; visibility: visible; }
 @media (max-width: 700px) {
   .tools { gap: 8px; } :root { --button: 35px; } .tools button { font-size: 15px; padding: 0 10px; } #about-button { font-size: 15px; }
   .tools #fullscreen { display: none; }
+  #lang-button { left: auto; right: 18px; bottom: auto; top: calc(18px + var(--head-h, 72px) + 12px); font-size: 13px; }
+  #languages { left: auto; right: 18px; bottom: auto; top: calc(18px + var(--head-h, 72px) + 12px + var(--button) + 10px); }
+  body:is(.listing, :has(#card:not([hidden]))) :is(#lang-button, #languages) { display: none; } /* (a card or the list there) */
   body.listing #timeline { display: none; }
   body.listing .left { bottom: 72px; }
   /* (the card: under the title — or under the year tag that stands in its place with «Panels» off — as wide as the
@@ -206,7 +216,7 @@ body.clean #year-tag { opacity: 1; visibility: visible; }
 }
 /* (the narrowest phones: the four buttons as close as they go — in German, «Wahrzeichen» is the longest word they carry) */
 @media (max-width: 400px) { .tools { right: 12px; gap: 6px; } .tools button { font-size: 13.5px; padding: 0 6px; } }
-body.ink .head, body.ink #card, body.ink #timeline, body.ink #year-tag, body.ink #places, body.ink .label:not(.found), body.ink #search-note, body.ink #about, body.ink #about-button, body.ink .tools button:not([aria-pressed='true']) { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--edge); }
+body.ink .head, body.ink #card, body.ink #timeline, body.ink #year-tag, body.ink #places, body.ink .label:not(.found), body.ink #search-note, body.ink #about, body.ink #about-button, body.ink #lang-button, body.ink #languages, body.ink .tools button:not([aria-pressed='true']) { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--edge); }
 
 /* the photos on a card: each one whole, with its caption under it */
 #card .photo { margin: 4px 0 14px; }

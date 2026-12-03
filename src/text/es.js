@@ -57,6 +57,7 @@ export default {
   'about.what.text': '«Hoy» es la ciudad tal como la cartografía OpenStreetMap. Cada año coloca un plano antiguo de la ciudad sobre el terreno y muestra los edificios que había entonces. Cuáles había se lee en esos planos: una estimación, no fechas registradas. Los edificios que ya no existen y las ruinas de noviembre de 1944 se dibujan donde los muestran los planos; sus formas son supuestas.',
   'about.credits': 'Créditos',
   'about.credits.text': 'Datos del mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL). Terreno: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (Copernicus EU-DEM, SRTM). Planos antiguos y planes para 2042: <a href="https://geoportal.freiburg.de/freigis/" target="_blank" rel="noopener">Datengrundlage: Stadt Freiburg, www.freiburg.de</a> (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>). Búsqueda de direcciones: <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a>, con datos de OpenStreetMap; lo que se escribe en el buscador se le envía a ese servicio. Fotos: con sus créditos debajo de cada una.',
+  'about.made': 'Hecho por Gabriel Cerutti (<a href="https://github.com/gabrielcerutti" target="_blank" rel="noopener">github.com/gabrielcerutti</a>).',
 
   // the list of landmarks
   'landmarks.title': 'Monumentos',
