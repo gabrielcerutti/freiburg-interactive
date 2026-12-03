@@ -1366,5 +1366,67 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Haus_zum_Walfisch_2.jpg"
   }
+ ],
+ "stadtgarten": [
+  {
+   "src": "photos/stadtgarten-1.webp",
+   "width": 1280,
+   "height": 960,
+   "caption": "The music pavilion of 1969 in April 2011, from the side: the shell of the roof rising from its low back corner to the high corner over the seats, the coffers of its underside painted blue, the walls behind the stage covered in paint, a concrete abutment running down into the lawn, and in front the sunken rows of benches.",
+   "author": "Daderot",
+   "date": "2011-04-29",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Stadtgarten_Freiburg_-_DSC06709.jpg"
+  },
+  {
+   "src": "photos/stadtgarten-2.webp",
+   "width": 1280,
+   "height": 565,
+   "caption": "The pavilion from the front in January 2014: its saddle-shaped roof seen as a triangle, the coffers under it, the stage walls covered in graffiti, and the two abutments running down into the ground to the left and the right.",
+   "author": "joergens.mi",
+   "date": "2014-01-25 13:25:46",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Stadtgarten_(Freiburg_im_Breisgau)_13786.jpg"
+  },
+  {
+   "src": "photos/stadtgarten-3.webp",
+   "width": 1280,
+   "height": 848,
+   "caption": "Looking across the park towards the Schlossberg in May 2012: lawns and old trees, a steel sculpture of wind wheels on poles on the left, the kiosk on the right, and the rails of the Schlossbergbahn climbing through the wood.",
+   "author": "user:joergens.mi",
+   "date": "2012-05-06 16:02:53",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Stadtgarten_(Freiburg)_6233.jpg"
+  },
+  {
+   "src": "photos/stadtgarten-4.webp",
+   "width": 1280,
+   "height": 1707,
+   "caption": "The Erpel on its pond in August 2021: the copy in limestone set up that year after Richard Bampi’s ceramic of 1953, with real ducks round it; beyond the reeds and the lawn, the open front of the pavilion.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2021-08-04 15:14",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Entendenkmal_im_Freiburger_Stadtgarten,_nach_der_Ursprungskeramik_von_Richard_Bampi_erneuerte_Kopie_9.jpg"
+  },
+  {
+   "src": "photos/stadtgarten-5.webp",
+   "width": 960,
+   "height": 655,
+   "caption": "The Stadtgarten in about 1900: a fountain with jets in a stone basin, garden statues and vases, palms, a music pavilion with a domed roof behind, and at the back the gable of the Kunst- und Festhalle, which the raid of 1944 destroyed.",
+   "author": "Georg Röbcke",
+   "date": "2013-03-24 12:01:22",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Stadtgarten_(Freiburg_im_Breisgau)_um_1900.jpg"
+  }
  ]
 }

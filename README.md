@@ -5,7 +5,7 @@ Stühlinger west of the railway and beyond it Haslach, Weingarten, Betzenhausen,
 Bächle, the tram and OSM's trees on the ground, and landmarks modelled by hand: the Münster, the Martinstor, the
 Schwabentor and the Breisacher Tor, the Historisches Kaufhaus and the Kornhaus, the two town halls and Sankt Martin, the Haus zum Walfisch, the Adelhauser Kirche, the Colombischlössle, the Theater, the university's
 church and Alte Universität, its Kollegiengebäude I, II and III and its library, the Ganter brewery, the Hauptbahnhof (its three buildings, each at its
-years), on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
+years), the Stadtgarten and its music pavilion, on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
 the Alter Wiehrebahnhof, the Wasserschlössle, the Hildaturm and the Lorettokapelle, and further out the Seeparkturm, the Gaskugel, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
 
     npm install
@@ -115,7 +115,8 @@ screenshots (`node tools/shot.mjs`).
 ## Adding a landmark
 
 1. Find its OSM outline. If OSM already has `building:part`s for it, start from those (as the Münster does).
-2. Add `src/places/<key>.js` with `PLACE` and `build(kit, parts)`. The kit (`src/kit.js`) has `box`, `cylinder`,
+2. Add `src/places/<key>.js` with `PLACE` and `build(kit, parts, city, ground)` (the last two only when needed: the
+   city's data, and the ground's height at a point, for pieces spread over uneven ground). The kit (`src/kit.js`) has `box`, `cylinder`,
    `pyramid`, `prism`, `beam` and `put` (any three.js geometry), all in the place's own metres.
 3. List its outline in `src/places/osm-ids.js` and its module in `src/places/index.js`, then `npm run city`
    (and `npm run ages`, so the timeline knows the ground is taken). A landmark OSM maps as a point and not as a

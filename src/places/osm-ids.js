@@ -96,4 +96,7 @@ export const PLACE_OSM = {
   'adelhauser-kirche': ['w217363725'],
   // "Haus zum Walfisch" (https://www.openstreetmap.org/way/217363726, building=yes): the house with its stair tower; no parts.
   'haus-zum-walfisch': ['w217363726'],
+  // "Musikpavillon im Stadtgarten" (https://www.openstreetmap.org/way/208175332, building=roof, leisure=bandstand): the
+  // outline of the pavilion's roof; the park itself, its lawns, paths, ponds and trees, is the viewer's own green.
+  'stadtgarten': ['w208175332'],
 };

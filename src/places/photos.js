@@ -184,4 +184,11 @@ export const PHOTOS = {
     { file: 'File:Haus zum Walfisch (Freiburg) 02.jpg', caption: 'An elevation of the front with a scale in metres, from the drawings for the «Städtische Sparkasse zu Freiburg im Breisgau»: the Haus zum Walfisch marked in red, three rows of windows, the oriel and the tall roof with its dormers; on the left the bank’s other building.' },
     { file: 'File:Haus zum Walfisch 2.jpg', caption: 'The back from above in 2009: the stair tower under its copper dome, the dark tiled roof with its dormers, and in front the lower rear buildings round the courtyard and its gate.' },
   ],
+  'stadtgarten': [
+    { file: 'File:Stadtgarten Freiburg - DSC06709.jpg', caption: 'The music pavilion of 1969 in April 2011, from the side: the shell of the roof rising from its low back corner to the high corner over the seats, the coffers of its underside painted blue, the walls behind the stage covered in paint, a concrete abutment running down into the lawn, and in front the sunken rows of benches.' },
+    { file: 'File:Stadtgarten (Freiburg im Breisgau) 13786.jpg', caption: 'The pavilion from the front in January 2014: its saddle-shaped roof seen as a triangle, the coffers under it, the stage walls covered in graffiti, and the two abutments running down into the ground to the left and the right.' },
+    { file: 'File:Stadtgarten (Freiburg) 6233.jpg', caption: 'Looking across the park towards the Schlossberg in May 2012: lawns and old trees, a steel sculpture of wind wheels on poles on the left, the kiosk on the right, and the rails of the Schlossbergbahn climbing through the wood.' },
+    { file: 'File:Entendenkmal im Freiburger Stadtgarten, nach der Ursprungskeramik von Richard Bampi erneuerte Kopie 9.jpg', caption: 'The Erpel on its pond in August 2021: the copy in limestone set up that year after Richard Bampi’s ceramic of 1953, with real ducks round it; beyond the reeds and the lawn, the open front of the pavilion.' },
+    { file: 'File:Stadtgarten (Freiburg im Breisgau) um 1900.jpg', caption: 'The Stadtgarten in about 1900: a fountain with jets in a stone basin, garden statues and vases, palms, a music pavilion with a domed roof behind, and at the back the gable of the Kunst- und Festhalle, which the raid of 1944 destroyed.' },
+  ],
 };

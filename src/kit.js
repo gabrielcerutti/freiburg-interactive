@@ -101,6 +101,19 @@ export function frame(mesher, { x: ox, z: oz, angle = 0, kind = KIND.STONE }) {
 }
 
 /**
+ * The ground under a place, for its build (the fourth argument, `ground`): ground(x, z) is the height of the viewer's
+ * terrain at a point in world metres, in the place's own metres — 0 is where the place stands, the lowest ground under
+ * its OSM outlines less 0.3 m, the lift src/main.js gives it. For a place spread over uneven ground (a garden) whose
+ * small pieces must stand on it. A place with neither OSM outlines nor a footprint stands at its anchor, which is
+ * only known after it is built: for it, ground() is an error.
+ */
+export function groundFor(terrain, under) {
+  const lift = under.length ? terrain.lowest(under) - 0.3 : NaN;
+  const ground = (x, z) => { if (Number.isNaN(lift)) throw new Error('ground(): this place has no OSM outlines nor a footprint'); return terrain.heightAt(x, z) - lift; };
+  return Object.assign(ground, { lift });
+}
+
+/**
  * A new place builder: a Mesher plus helpers to add OSM buildings (world coordinates) and to finish the mesh.
  * `during({ since, until })` gives a builder like this one for pieces that stood only in those years (a tower added
  * later, a spire lost in 1944): they come and go with the timeline inside the place, which keeps one label. The years

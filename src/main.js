@@ -13,7 +13,7 @@ import { FOG } from './geo.js';
 import { AHEAD, aheadNote, buildOutline, buildStreets } from './future.js';
 import { Mesher, addRuin } from './buildings.js';
 import { buildTrees } from './trees.js';
-import { startPlace } from './kit.js';
+import { groundFor, startPlace } from './kit.js';
 import { PLACES } from './places/index.js';
 import { createLabels, showCard } from './labels.js';
 import { LOOK, STOP, INK, lookMaterial, riseDepthMaterial, riseLines, setLightFull } from './look.js';
@@ -255,13 +255,14 @@ for (const place of PLACES) {
   const kit = startPlace();
   try {
     const parts = data.buildings.filter((b) => b.place === place.PLACE.key);
-    const { anchor, top } = place.build(kit, parts, data);
-    const mesh = new THREE.Mesh(kit.mesher.toGeometry(), lookMaterial());
-    mesh.castShadow = mesh.receiveShadow = true; mesh.name = place.PLACE.key;
     // the whole place stands on the lowest ground under it (one lift for all its pieces, so they stay together)
     // (a place that is gone stands on the footprint it gives; one with neither, at its anchor)
     const under = (parts.length ? parts : place.PLACE.footprint ?? []).flatMap((b) => b.rings[0]);
-    const lift = (under.length ? terrain.lowest(under) : terrain.heightAt(anchor[0], anchor[1])) - 0.3;
+    const ground = groundFor(terrain, under);
+    const { anchor, top } = place.build(kit, parts, data, ground);
+    const mesh = new THREE.Mesh(kit.mesher.toGeometry(), lookMaterial());
+    mesh.castShadow = mesh.receiveShadow = true; mesh.name = place.PLACE.key;
+    const lift = (under.length ? ground.lift : terrain.heightAt(anchor[0], anchor[1]) - 0.3);
     mesh.position.y = lift;
     outline(mesh); scene.add(mesh);
     mesh.visible = false; // (it rises with the city, at the end: the loop)

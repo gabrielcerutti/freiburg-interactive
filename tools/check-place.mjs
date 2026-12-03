@@ -8,7 +8,8 @@
 //   with the sourced figures (within 1 m, 1 % and 10 %).
 import { readFileSync } from 'node:fs';
 import { toWorld } from '../src/geo.js';
-import { startPlace, BUDGET } from '../src/kit.js';
+import { startPlace, groundFor, BUDGET } from '../src/kit.js';
+import { makeTerrain } from '../src/terrain.js';
 import { orientedBox } from '../src/buildings.js';
 import { PLACES } from '../src/places/index.js';
 
@@ -22,8 +23,13 @@ const parts = city.buildings.filter((b) => b.place === key);
 const results = [];
 const check = (name, ok, detail) => results.push({ name, ok, detail });
 
+// (the viewer's ground, for places that set their pieces on it: groundFor, src/kit.js)
+const meta = JSON.parse(readFileSync('public/data/terrain.json', 'utf8')), bin = readFileSync('public/data/terrain.bin');
+const terrain = makeTerrain(meta, new Int16Array(bin.buffer, bin.byteOffset, bin.length / 2));
+const ground = groundFor(terrain, (parts.length ? parts : PLACE.footprint ?? []).flatMap((b) => b.rings[0]));
+
 let kit;
-try { kit = startPlace(); place.build(kit, parts, city); check('builds', true, `${parts.length} OSM parts`); }
+try { kit = startPlace(); place.build(kit, parts, city, ground); check('builds', true, `${parts.length} OSM parts`); }
 catch (e) { check('builds', false, e.message); }
 
 if (kit) {

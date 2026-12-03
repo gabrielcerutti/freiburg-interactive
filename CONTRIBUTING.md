@@ -86,6 +86,11 @@ They come and go with the timeline inside the place (Sankt Martin: no tower befo
 1944, today's tower after). A building rebuilt as a different building is still several places (the Hauptbahnhof).
 `npm run check` counts every period in the budget and takes the tallest for the height.
 
+A place stands as a whole on the lowest ground under its OSM outlines. A place spread over uneven ground — a garden,
+whose rose bushes and fountain rims are far from the outline it hangs on — reads the ground itself: `build(kit,
+parts, city, ground)`, where `ground(x, z)` is the height of the viewer's terrain at a point in world metres, in the
+place's own metres (0 is where the place stands; `groundFor` in `src/kit.js`). The Stadtgarten uses it.
+
 Budget: a single building under 25,000 vertices, a group under 90,000. Model what a draughtsman would draw from a
 distance — volumes, roofs, towers, rows of openings — not interiors or mouldings.
 
