@@ -100,14 +100,23 @@ the edge drawn), a click anywhere on it picks the place, and the camera frames a
 it as it always does. A building of another place standing on it is picked first (the Schlossbergbahn's station in
 the Stadtgarten). The outline is today's at every year: if the place grew or shrank, say so in its `assumptions`.
 `npm run check` fails if an area named is not in `city.json` (the Hauptfriedhof is a relation, `landuse=cemetery`:
-the layer `cemeteries` brings those).
+the layer `cemeteries` brings those; the Augustinerplatz and its steps are relations too, `highway=pedestrian` with
+`area=yes` and `area:highway=steps`: the layer `squares` brings those).
+
+A square may have no building of its own (the Augustinerplatz): then the place stands on its ground — `ground()` and
+the place's lift come from its `PLACE_AREAS` rings, as they would from its OSM outlines (`src/main.js`,
+`tools/check-place.mjs`), its `PLACE.coordinates` are checked against that ground, and `build()` reads the rings from
+`city.areas` (the fourth argument's `city` is the whole `city.json`) to set its pieces on: a wall taken from the
+square's edge, steps cut into their outline, monuments at OSM's points. Where the viewer's terrain (a 4 m grid) is
+smoother than the square — the Augustinerplatz has a step of 2.5–3 m that the terrain does not — follow the terrain
+and say so on the card.
 
 What OSM maps that is neither a building nor ground can still reach a place through `city.json`: the track of the
 Schlossbergbahn comes as `lifts` (the OSM layer `lifts`, `tools/osm.mjs`; `tools/city.mjs` keeps funicular tracks,
 station areas and stops), and `src/places/schlossbergbahn.js` draws it on `ground()`. A layer added like this one is
 fetched on another machine by a plain `node tools/osm.mjs` (no `--refresh`): it downloads only the layers it lacks.
-`npm run city` stops with that advice if the layer is missing (for `cemeteries`, added on 4 December 2026, it goes
-on without it and says so).
+`npm run city` stops with that advice if the layer is missing (for `cemeteries` and `squares`, both added on 4
+December 2026, it goes on without them and says so).
 
 Budget: a single building under 25,000 vertices, a group under 90,000. Model what a draughtsman would draw from a
 distance — volumes, roofs, towers, rows of openings — not interiors or mouldings.

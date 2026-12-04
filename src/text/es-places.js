@@ -1171,4 +1171,31 @@ export default {
       'Detrás de la capilla en enero de 2011: un obelisco sobre una roca cubierta de musgo con la inscripción «Den deutschen Kriegern» («A los guerreros alemanes»), entre plátanos viejos y tejos, con una fila de lápidas oscuras a la izquierda.',
     ],
   },
+  'augustinerplatz': {
+    from: 'e1a98f91', captionsFrom: 'a51d3f67',
+    name: 'Augustinerplatz', localName: 'Plaza de los Agustinos',
+    years: 'Convento 1278 · muralla hasta hacia 1825 · estela 1986 · columna 2009',
+    text: [
+      'Una de las plazas centrales del casco antiguo, que debe su nombre al convento de los ermitaños agustinos que el conde Egino II autorizó en 1278 en el terreno entre la Salzstraße y la muralla; desde 1923 sus edificios albergan el Augustinermuseum. La plaza tiene dos niveles: en su lado oeste, el último tramo de la muralla medieval, de piedra tosca con puertas al pie, sostiene una terraza, y junto a la muralla sube hasta ella una amplia escalinata. Unas letras en el empedrado marcan el antiguo trazado de la muralla: «Alte Stadtmauer bis ca. 1825», la muralla antigua hasta hacia 1825.',
+      'En 1882 la cervecería Feierling se trasladó a la Grünwälderstraße, junto a la plaza; cerró en 1981. Tras su derribo y la remodelación de la plaza, la escalinata se volvió lugar de reunión en las noches de verano, comparada en broma con la Escalinata de la plaza de España en Roma. Las fuentes encontradas no dicen cuándo fue la remodelación; las fotos muestran la muralla con sus puertas y la terraza encima en junio de 1996. Una guía local señala que en la muralla se integró la entrada de un aparcamiento subterráneo, de modo que cuesta distinguir las piedras medievales de una imitación bien hecha.',
+      'Ante la muralla se alza una estela de granito de Ulrich Rückriem, de 1986, partida y cortada; la Wikipedia alemana la da sin título, OpenStreetMap la llama «Granit Bleu de Vire». Como el bullicio de la escalinata no dejaba dormir a los vecinos, la ciudad colocó en 2009 la Säule der Toleranz, una columna que a las once de la noche pasa de los colores del arcoíris al rojo. Costó 18.000 euros, sirvió de poco y provocó más bien burlas; desde 2017 las noches se han desplazado en parte a la nueva Platz der Alten Synagoge.',
+      'En el visor el suelo aquí es llano: el escalón de dos metros y medio a tres entre los dos niveles no está en su terreno. La muralla se dibuja con sus 3 metros desde el suelo y la escalinata como franjas de piedra tendidas sobre él.',
+    ],
+    assumptions: [
+      'el escalón del suelo: el terreno del visor es llano en toda la plaza, el real tiene un escalón de 2,5 a 3 metros hasta la terraza detrás de la muralla; la muralla se dibuja de 3 metros (OpenStreetMap) desde el suelo, y la escalinata plana, como franjas de piedra sobre él',
+      'cuándo se remodeló la plaza con su terraza, las puertas de la muralla y la escalinata: no se sabe — después del cierre de la cervecería en 1981 y a más tardar en junio de 1996, cuando una foto las muestra; se dibujan desde 1996, es decir, solo en la parada de hoy',
+      'si el resto de la muralla estaba en pie sobre el suelo antes de esa remodelación: no se sabe; antes no se dibuja',
+      'la muralla: dónde termina (tomado del contorno de la plaza), su grosor, sus pilares y puertas — cuántos y dónde',
+      'las alturas de la estela (4,5 metros) y de la columna (3,6 metros), y el número de escalones (catorce), según las fotos',
+      'los colores, según las fotos',
+      'no se dibujan: el muro con el antiguo arco junto al parque infantil, las terrazas de los cafés, los árboles (la ciudad dibuja los de OpenStreetMap)',
+    ],
+    captions: [
+      'La plaza en agosto de 2023: a la izquierda la muralla de piedra tosca con una puerta al pie y sombrillas en la terraza de encima, delante la Säule der Toleranz; a la derecha la amplia escalinata que sube a la terraza, con gente sentada, y sobre los tejados la torre del Münster.',
+      'Desde el Augustinermuseum en abril de 2015: la plaza baja, la cuña de la escalinata que sube a la terraza con su café bajo sombrillas blancas, el final de la muralla al lado, castaños en flor, el Schönberg detrás de los tejados y delante la oscura estela de granito.',
+      'La muralla en enero de 2011: piedra tosca con pilares en lo alto, un pequeño mirador de arenisca roja, puertas al pie; árboles desnudos y bicicletas delante y, a la derecha, un edificio amarillo.',
+      'Letras incrustadas en el empedrado en septiembre de 2012: «ALTE STADTMAUER BIS CA. 1825», la muralla antigua hasta hacia 1825, donde el empedrado marca su trazado.',
+      'Por un pasaje desde la Salzstraße en febrero de 1987: la estela de granito de Rückriem, del año anterior, un alto bloque partido, sobre la plaza empedrada, gente que pasa y detrás las casas de enfrente.',
+    ],
+  },
 };

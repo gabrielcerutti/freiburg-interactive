@@ -267,8 +267,9 @@ for (const place of PLACES) {
   try {
     const parts = data.buildings.filter((b) => b.place === place.PLACE.key);
     // the whole place stands on the lowest ground under it (one lift for all its pieces, so they stay together)
-    // (a place that is gone stands on the footprint it gives; one with neither, at its anchor)
-    const under = (parts.length ? parts : place.PLACE.footprint ?? []).flatMap((b) => b.rings[0]);
+    // (a place that is gone stands on the footprint it gives; a square with no building, on its ground, PLACE_AREAS;
+    // one with none of these, at its anchor)
+    const under = (parts.length ? parts : place.PLACE.footprint ?? data.areas?.filter((a) => a.place === place.PLACE.key) ?? []).flatMap((b) => b.rings[0]);
     const ground = groundFor(terrain, under);
     const { anchor, top } = place.build(kit, parts, data, ground);
     const mesh = new THREE.Mesh(kit.mesher.toGeometry(), lookMaterial());

@@ -1850,5 +1850,67 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Alter_Friedhof_(Freiburg)_4121.jpg"
   }
+ ],
+ "augustinerplatz": [
+  {
+   "src": "photos/augustinerplatz-1.webp",
+   "width": 1280,
+   "height": 853,
+   "caption": "The square in August 2023: on the left the town wall of rough stone with a door in its foot and parasols on the terrace above it, the Säule der Toleranz before it; on the right the broad steps up to the terrace, people sitting on them, and over the roofs the Münster’s spire.",
+   "author": "Giftzwerg 88",
+   "date": "2023-08-12 15:27:46",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Augustinerplatz_Freiburg_01.jpg"
+  },
+  {
+   "src": "photos/augustinerplatz-2.webp",
+   "width": 1280,
+   "height": 966,
+   "caption": "From the Augustinermuseum in April 2015: the lower square, the wedge of steps up to the terrace with its café under white parasols, the end of the town wall beside them, chestnut trees in flower, the Schönberg beyond the roofs, and in front the dark granite stele.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2015-04-30 14:46:18",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Blick_vom_Augustinermuseum_auf_den_Augustinerplatz_in_Freiburg.jpg"
+  },
+  {
+   "src": "photos/augustinerplatz-3.webp",
+   "width": 1280,
+   "height": 735,
+   "caption": "The town wall in January 2011: rough stone with piers along its top, a small corbelled bay of red sandstone, doors in its foot; bare trees and bicycles before it, and a yellow building on the right.",
+   "author": "joergens.mi",
+   "date": "2011-01-22 13:06:14",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Stadtmauer_(Freiburg)_3592.jpg"
+  },
+  {
+   "src": "photos/augustinerplatz-4.webp",
+   "width": 1280,
+   "height": 423,
+   "caption": "Letters set into the cobbles in September 2012: «ALTE STADTMAUER BIS CA. 1825», the old town wall until about 1825, where the paving marks its line.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2012-09-16",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Alte_Stadtmauer.jpg"
+  },
+  {
+   "src": "photos/augustinerplatz-5.webp",
+   "width": 500,
+   "height": 360,
+   "caption": "Through a passage from the Salzstraße in February 1987: Rückriem’s granite stele of the year before, a tall split block, on the cobbled square, people walking by, the houses across the square behind it.",
+   "author": "Marlis Decker",
+   "date": "12 February 1987",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_im_Breisgau-_Blick_von_der_Salzstra%C3%9Fe_auf_den_Augustinerplatz_-_LABW_-_Staatsarchiv_Freiburg_W_140_Nr._13177.jpeg"
+  }
  ]
 }

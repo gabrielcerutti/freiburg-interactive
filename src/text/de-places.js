@@ -1171,4 +1171,31 @@ export default {
       'Hinter der Kapelle im Januar 2011: ein Obelisk auf einem bemoosten Findling mit der Inschrift „Den deutschen Kriegern“, zwischen alten Platanen und Eiben, links eine Reihe dunkler Grabzeichen.',
     ],
   },
+  'augustinerplatz': {
+    from: 'e1a98f91', captionsFrom: 'a51d3f67',
+    name: 'Augustinerplatz', localName: '',
+    years: 'Kloster 1278 · Stadtmauer bis etwa 1825 · Stele 1986 · Säule 2009',
+    text: [
+      'Einer der zentralen Plätze der Altstadt, benannt nach dem Kloster der Augustinereremiten, das Graf Egino II. 1278 „auf dem Gelände zwischen der Salzstraße und Stadtmauer“ erlaubte; seit 1923 ist in seinen Gebäuden das Augustinermuseum. Der Platz hat zwei Ebenen: Auf seiner Westseite trägt das letzte Stück der mittelalterlichen Stadtmauer, rauer Stein mit Türen am Fuß, eine Terrasse, und neben der Mauer steigt eine breite Treppe zu ihr hinauf. Buchstaben im Pflaster zeigen den alten Verlauf der Mauer: „Alte Stadtmauer bis ca. 1825“.',
+      '1882 zog die Brauerei Feierling in die Grünwälderstraße am Platz; 1981 wurde sie geschlossen. Nach dem Abbruch der Brauerei und der Neugestaltung des Platzes wurde die Treppe in Sommernächten zum Treffpunkt, „scherzhaft mit den Verhältnissen an der Spanischen Treppe in Rom verglichen“. Wann der Umbau war, sagen die gefundenen Quellen nicht; Fotos zeigen die Mauer mit ihren Türen und die Terrasse darüber im Juni 1996. Ein regionaler Führer bemerkt, dass der Eingang einer Tiefgarage in die Mauer eingebaut wurde, „so dass man nicht mehr so ganz erkennen kann, ob es sich um mittelalterliche Mauerreste oder um eine gelungene Eingangsattrappe handelt“.',
+      'Vor der Mauer steht eine Granitstele von Ulrich Rückriem aus dem Jahr 1986, gespalten und geschnitten; die deutsche Wikipedia führt sie ohne Titel, OpenStreetMap nennt sie „Granit Bleu de Vire“. Weil der Betrieb auf der Treppe die Anwohner nicht schlafen ließ, stellte die Stadt 2009 die Säule der Toleranz auf, „die um 23 Uhr von Regenbogenfarben auf Rotlicht schaltet“. Sie kostete 18.000 Euro, half wenig und „sorgte eher für Spott“; seit 2017 hat sich der Abend zum Teil auf den neuen Platz der Alten Synagoge verlagert.',
+      'In der Ansicht ist der Boden hier eben: Die Stufe von zweieinhalb bis drei Metern zwischen den beiden Ebenen fehlt im Gelände. Die Mauer ist mit ihren 3 Metern vom Boden aus gezeichnet und die Treppe als Bänder aus Stein, die auf ihm liegen.',
+    ],
+    assumptions: [
+      'die Stufe im Boden: Das Gelände der Ansicht ist über den Platz hinweg eben, das wirkliche hat eine Stufe von 2,5 bis 3 Metern zur Terrasse hinter der Mauer; die Mauer ist 3 Meter hoch (OpenStreetMap) vom Boden aus gezeichnet, die Treppe flach als Bänder aus Stein darauf',
+      'wann der Platz mit seiner Terrasse, den Türen in der Mauer und der Treppe umgebaut wurde: nicht bekannt — nach der Schließung der Brauerei 1981 und spätestens im Juni 1996, als ein Foto sie zeigt; gezeichnet ab 1996, also nur in der Station „Heute“',
+      'ob der Rest der Stadtmauer vor diesem Umbau über dem Boden stand: nicht bekannt; vorher ist er nicht gezeichnet',
+      'die Mauer: wo sie endet (aus dem Umriss des Platzes genommen), ihre Dicke, ihre Pfeiler und Türen — wie viele und wo',
+      'die Höhen der Stele (4,5 Meter) und der Säule (3,6 Meter) und die Zahl der Stufen (vierzehn), nach den Fotos',
+      'die Farben, nach den Fotos',
+      'nicht gezeichnet: die Mauer mit dem alten Torbogen am Spielplatz, die Terrassen der Cafés, die Bäume (die Stadt zeichnet die von OpenStreetMap)',
+    ],
+    captions: [
+      'Der Platz im August 2023: links die Stadtmauer aus rauem Stein mit einer Tür am Fuß und Sonnenschirmen auf der Terrasse darüber, davor die Säule der Toleranz; rechts die breite Treppe zur Terrasse hinauf, Menschen sitzen darauf, und über den Dächern der Turm des Münsters.',
+      'Vom Augustinermuseum aus im April 2015: der untere Platz, der Keil der Treppe zur Terrasse mit ihrem Café unter weißen Schirmen, das Ende der Stadtmauer daneben, blühende Kastanien, der Schönberg hinter den Dächern und vorn die dunkle Granitstele.',
+      'Die Stadtmauer im Januar 2011: rauer Stein mit Pfeilern auf der Krone, ein kleiner Erker aus rotem Sandstein, Türen am Fuß; kahle Bäume und Fahrräder davor und rechts ein gelbes Gebäude.',
+      'Buchstaben im Pflaster im September 2012: „ALTE STADTMAUER BIS CA. 1825“, wo das Pflaster ihren Verlauf zeigt.',
+      'Durch einen Durchgang von der Salzstraße im Februar 1987: Rückriems Granitstele vom Jahr zuvor, ein hoher gespaltener Block, auf dem gepflasterten Platz, Passanten, dahinter die Häuser gegenüber.',
+    ],
+  },
 };

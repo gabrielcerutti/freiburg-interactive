@@ -241,4 +241,11 @@ export const PHOTOS = {
     { file: 'File:Freiburg im Breisgau. Der Alte Friedhof. 02.jpg', caption: 'A grave monument in September 2016: Saint Ida in prayer, her long hair down her back, on a tall pedestal under the trees — the grave of Ida Leis, who died in 1860, and of Ferdinand Gehri, who died in 1861.' },
     { file: 'File:Alter Friedhof (Freiburg) 4121.jpg', caption: 'Behind the chapel in January 2011: an obelisk on a mossy boulder, inscribed «Den deutschen Kriegern», between old plane trees and yews, with a row of dark grave markers on the left.' },
   ],
+  'augustinerplatz': [
+    { file: 'File:Augustinerplatz Freiburg 01.jpg', caption: 'The square in August 2023: on the left the town wall of rough stone with a door in its foot and parasols on the terrace above it, the Säule der Toleranz before it; on the right the broad steps up to the terrace, people sitting on them, and over the roofs the Münster’s spire.' },
+    { file: 'File:Blick vom Augustinermuseum auf den Augustinerplatz in Freiburg.jpg', caption: 'From the Augustinermuseum in April 2015: the lower square, the wedge of steps up to the terrace with its café under white parasols, the end of the town wall beside them, chestnut trees in flower, the Schönberg beyond the roofs, and in front the dark granite stele.' },
+    { file: 'File:Stadtmauer (Freiburg) 3592.jpg', caption: 'The town wall in January 2011: rough stone with piers along its top, a small corbelled bay of red sandstone, doors in its foot; bare trees and bicycles before it, and a yellow building on the right.' },
+    { file: 'File:Alte Stadtmauer.jpg', caption: 'Letters set into the cobbles in September 2012: «ALTE STADTMAUER BIS CA. 1825», the old town wall until about 1825, where the paving marks its line.' },
+    { file: 'File:Freiburg im Breisgau- Blick von der Salzstraße auf den Augustinerplatz - LABW - Staatsarchiv Freiburg W 140 Nr. 13177.jpeg', caption: 'Through a passage from the Salzstraße in February 1987: Rückriem’s granite stele of the year before, a tall split block, on the cobbled square, people walking by, the houses across the square behind it.' },
+  ],
 };

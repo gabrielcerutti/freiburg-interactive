@@ -1,6 +1,6 @@
 // Downloads today's city from OpenStreetMap (Overpass API) inside BOUNDS (src/geo.js):
 // buildings, building parts, streets, railways/tram, lifts (funiculars, cable cars), water, green areas, vineyards,
-// cemeteries mapped as relations, and trees.
+// cemeteries mapped as relations, squares and steps mapped as relations, and trees.
 //   node tools/osm.mjs            -> sources/osm/<layer>.json   (raw Overpass answers)
 // A layer that is already on disk is not downloaded again; `node tools/osm.mjs --refresh` downloads them all again
 // (then: npm run city, npm run ages, and every npm run check — a mapper may have changed an outline).
@@ -34,6 +34,9 @@ const LAYERS = {
   green: '(way["leisure"~"^(park|garden|playground)$"];way["landuse"~"^(grass|forest|meadow|cemetery|vineyard)$"];way["natural"~"^(wood|scrub)$"];relation["leisure"="park"];relation["landuse"~"^(grass|forest)$"];);',
   // (the cemeteries mapped as relations — the Hauptfriedhof is one —, which the green layer does not ask for)
   cemeteries: 'relation["landuse"="cemetery"];',
+  // (the squares and flights of steps mapped as relations — the Augustinerplatz and its steps are —, which the
+  // streets layer, ways only, does not have; added 4 December 2026, for PLACE_AREAS)
+  squares: '(relation["highway"="pedestrian"]["area"="yes"];relation["area:highway"];);',
 };
 
 const REFRESH = process.argv.includes('--refresh'); // (download every layer again, over the one on disk)

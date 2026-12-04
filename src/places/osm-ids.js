@@ -140,4 +140,8 @@ export const PLACE_AREAS = {
   'hauptfriedhof': ['r13108791'],
   // «Alter Friedhof» (https://www.openstreetmap.org/way/26290128, landuse=cemetery, barrier=wall)
   'alter-friedhof': ['w26290128'],
+  // «Augustinerplatz» (https://www.openstreetmap.org/relation/1330564, highway=pedestrian, area=yes) and its steps,
+  // «Augustinerplatztreppe» (https://www.openstreetmap.org/relation/11333751, area:highway=steps): both relations, in
+  // the squares layer of tools/osm.mjs. The place has no building: it stands on this ground.
+  'augustinerplatz': ['r1330564', 'r11333751'],
 };

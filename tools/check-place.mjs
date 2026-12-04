@@ -29,7 +29,7 @@ const check = (name, ok, detail) => results.push({ name, ok, detail });
 // (the viewer's ground, for places that set their pieces on it: groundFor, src/kit.js)
 const meta = JSON.parse(readFileSync('public/data/terrain.json', 'utf8')), bin = readFileSync('public/data/terrain.bin');
 const terrain = makeTerrain(meta, new Int16Array(bin.buffer, bin.byteOffset, bin.length / 2));
-const ground = groundFor(terrain, (parts.length ? parts : PLACE.footprint ?? []).flatMap((b) => b.rings[0]));
+const ground = groundFor(terrain, (parts.length ? parts : PLACE.footprint ?? (city.areas ?? []).filter((a) => a.place === key)).flatMap((b) => b.rings[0])); // (as src/main.js)
 
 let kit;
 try { kit = startPlace(); place.build(kit, parts, city, ground); check('builds', true, `${parts.length} OSM parts`); }
@@ -43,11 +43,13 @@ if (kit) {
   check('budget', n <= max, `${n.toLocaleString('en')} of ${max.toLocaleString('en')} vertices`);
 
   const pts = parts.flatMap((b) => b.rings[0]);
-  if (PLACE.coordinates && pts.length) {
+  // (a square with no building: its coordinates are checked against its ground, PLACE_AREAS)
+  const under = parts.length ? parts : (city.areas ?? []).filter((a) => a.place === key);
+  if (PLACE.coordinates && under.length) {
     const [x, z] = toWorld(...PLACE.coordinates);
-    const nearest = Math.min(...pts.map((p) => Math.hypot(p[0] - x, p[1] - z)));
-    const inside = parts.some((b) => insidePoly(b.rings[0], x, z));
-    check('location', inside || nearest <= 90, inside ? 'the coordinates fall inside the footprint' : `${nearest.toFixed(1)} m from the footprint`);
+    const nearest = Math.min(...under.flatMap((b) => b.rings[0]).map((p) => Math.hypot(p[0] - x, p[1] - z)));
+    const inside = under.some((b) => insidePoly(b.rings[0], x, z));
+    check('location', inside || nearest <= 90, inside ? `the coordinates fall inside the ${parts.length ? 'footprint' : 'ground'}` : `${nearest.toFixed(1)} m from the ${parts.length ? 'footprint' : 'ground'}`);
   }
   const wanted = PLACE_AREAS[key] ?? [];
   if (wanted.length) {

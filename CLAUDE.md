@@ -92,7 +92,7 @@ to grow it: move the bounds, then `npm run terrain`, `node tools/osm.mjs --refre
 - The city's plan service (`https://geoportal.freiburg.de/wms/verma_stadtplan_hist/verma_stadtplan_hist`) and the
   Overpass servers both drop requests now and then; the tools retry and write nothing half-done. If a download
   gives up, run it again later: `tools/osm.mjs` keeps the layers that did arrive (`sources/osm/waiting/`, for six
-  hours) and asks only for the rest. A layer added later (`lifts`, 3 December) is fetched by a plain `node tools/osm.mjs`. The geoportal did not answer at all for some hours on 27 November.
+  hours) and asks only for the rest. A layer added later (`lifts`, 3 December; `cemeteries` and `squares`, 4 December) is fetched by a plain `node tools/osm.mjs`. The geoportal did not answer at all for some hours on 27 November.
 - **A mirror can be months behind.** On 28 November one Overpass mirror answered with the map of July 2026 and a
   landmark lost its parts. `tools/osm.mjs` now refuses any answer whose data is older than two days (every answer
   says its date: `osm3s.timestamp_osm_base`). If a check fails right after a refresh, look at those dates first.

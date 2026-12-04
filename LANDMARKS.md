@@ -30,9 +30,9 @@ a building, not in OpenStreetMap). One line each: what, where, who asked.
 - ✅ The **Alter Friedhof** (`alter-friedhof`, Neuburg, Karlstraße): the city's cemetery until 1872, walled, with the
   St. Michaelskapelle inside it (marked made below, under Neuburg). Made as an area (`PLACE_AREAS`: OSM way 26290128).
   The owner asked for it, 4 December 2026.
-- ⬜ The **Augustinerplatz** (Altstadt): the square beside the Augustinermuseum, on the old town wall. A square, so
-  an area too: OSM maps it as relation 1330564 (highway=pedestrian, area=yes), which `tools/osm.mjs` does not fetch
-  yet (its streets layer asks for ways only). The owner asked for it, 4 December 2026.
+- ✅ The **Augustinerplatz** (`augustinerplatz`, Altstadt): the square beside the Augustinermuseum, with the last of
+  the town wall, its steps, Rückriem's stele and the Säule der Toleranz. An area (`PLACE_AREAS`: OSM relations
+  1330564 and 11333751, from the layer `squares`). The owner asked for it, 4 December 2026.
 <!-- by hand: to here -->
 
 ## By district
