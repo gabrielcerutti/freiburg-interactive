@@ -1145,4 +1145,30 @@ export default {
       '«Leichen- und Einsegnungshalle», die Tafel im Buch über Freiburgs Bauten von 1898: die eben fertige Halle auf kahlem Grund — die Arme unter ihren Giebeln, das Portal unter einem Rundfenster, die niedrigeren Ecken, der Tambour mit seinen Rundfenstern, die gerippte Kuppel, die offene Laterne und das Kreuz; links die Bauten dahinter.',
     ],
   },
+  'alter-friedhof': {
+    from: '7e7a2d38', captionsFrom: '53bdc83d',
+    name: 'Alter Friedhof', localName: '',
+    years: 'Angelegt 1683 · Kapelle 1722–1725, erweitert 1753–1757 · geschlossen 1872',
+    text: [
+      'Fast zwei Jahrhunderte lang der Friedhof Freiburgs: 2,65 Hektar in der Neuburg, ummauert, mit etwa 1200 Grabmalen unter alten Bäumen, einer der ältesten noch in seiner Gesamtheit erhaltenen Friedhöfe in Deutschland. Bis 1515 begrub die Stadt ihre Toten um das Münster, danach bei St. Nikolaus in der Neuburg; als Vaubans Festungsbau diesen Friedhof beseitigte, wurde 1683 dieser Boden gesegnet, damals weit vor den Mauern. Erweitert wurde er 1711, 1828 und 1859. Die letzte Beisetzung fand an Allerheiligen 1872 statt; danach kamen die Toten auf den neuen Friedhof, den heutigen Hauptfriedhof.',
+      'Die St. Michaelskapelle in seiner Mitte entstand 1722, gestiftet vom Bürgermeister Philipp Jakob Spindler und dem Bärenwirt Andreas Pflug, und wurde 1725 als Armenseelenkapelle geweiht; zuerst war sie vermutlich eine offene Pfeilerhalle. Ein anderer Wirt, Andreas Zimmermann, bezahlte das längere Langhaus von 1753–1757, das ihr die heutige Gestalt gibt: ein einschiffiger weißer Saal mit vier Rundbogenfenstern auf jeder Seite, im Norden ein niedrigerer Chor, eine Glocke im Dachreiter und im Süden eine offene Vorhalle, in der ein Totentanz gemalt ist. Innen fasst Rokokostuck die Deckenbilder von Johann Pfunner aus dem Jahr 1760.',
+      'Das große Kreuz aus rotem Sandstein vor der Vorhalle stand bis Januar 1786 auf dem Münsterplatz. An seinem Fuß liegt statt des Schädels des Alten Adam ein Schädel, durch den ein Nagel getrieben ist, und eine Kröte schaut heraus: Der Sage nach ermordeten eine junge Frau und ein Geselle ihren Mann, einen Schmied, mit einem unter seinen Haaren versteckten Nagel, und Jahre später fand ihn ein Totengräber, von einer Kröte darauf gebracht. Hier liegt der Barockbildhauer Wentzinger, der sein Vermögen der Stadt unter der Bedingung vermachte, dass sein Grab für alle Zeiten erhalten bleibe.',
+      'Der Angriff vom 27. November 1944 beschädigte den Friedhof und die Kapelle schwer, und mit ihnen den Totentanz; die Altäre und Deckengemälde waren ausgelagert, und bis 1963 wurde die Kapelle wiederhergestellt. Seit 1955 ist der Friedhof ein Naturdenkmal. Eine Platane, die der Orkan Lothar 1999 umwarf, wächst liegend weiter.',
+    ],
+    assumptions: [
+      'jede Höhe: die Mauern 6 Meter, der First des Langhauses bei 12 Metern, der des Chors bei 9,5 Metern, der Dachreiter und das Kreuz — von den Fotos abgelesen; keine Quelle nennt eine',
+      'die Vorhalle: 4 Meter tief, mit Bögen von etwa 2,3 Metern Breite; wo die Fenster entlang der Mauern sitzen',
+      'wo das Kreuz steht: 4 Meter vor der Vorhalle, auf der Achse der Kapelle, wie das Foto von 2019 es zeigt; seine Höhe',
+      'die Farben, nach den Fotos von 2019 und 2021, in jedem Jahr',
+      'die Fläche, die aufleuchtet, wenn der Ort gewählt ist, ist der Friedhof von heute, in jedem Jahr: die Erweiterung von 1859 kam nach dem ersten Jahr der Zeitleiste, und wie viel sie hinzufügte, ist nicht bekannt',
+      'nicht gezeichnet: die Mauern um den Friedhof (wann jedes Stück gebaut wurde, ist nicht bekannt), die Gräber und Grabmale, das Kriegerdenkmal; das Haus am Chor zeichnet die Stadt, seine Jahre aus den alten Plänen gelesen',
+    ],
+    captions: [
+      'Die St. Michaelskapelle im August 2019, am Ende des Hauptwegs zwischen Bäumen und Gräbern: der weiße Südgiebel mit einem ovalen Fenster und einem kleinen Kreuz an der Spitze, die Vorhalle mit drei Rundbögen auf Pfeilern aus rotem Sandstein, und dicht davor das große Kreuz mit der Christusfigur.',
+      'Die Kapelle von Nordwesten im März 2021, hinter einem Steinkreuz: der niedrigere Chor mit einem kleinen Fenster im Giebel, dahinter das Langhaus mit dem Dachreiter und seiner kupfernen Zwiebel auf dem First, Rundbogenfenster an der Seite, und links das Haus am Chor.',
+      'Die Westseite der Kapelle im März 2021: links der niedrigere Chor, dann das Langhaus mit seinen in roten Sandstein gefassten Rundbogenfenstern und einer Gaube im Ziegeldach; davor Grabsteine auf der Wiese.',
+      'Ein Grabmal im September 2016: die heilige Ida im Gebet, das lange Haar über den Rücken, auf einem hohen Sockel unter den Bäumen — das Grab der Ida Leis, gestorben 1860, und des Ferdinand Gehri, gestorben 1861.',
+      'Hinter der Kapelle im Januar 2011: ein Obelisk auf einem bemoosten Findling mit der Inschrift „Den deutschen Kriegern“, zwischen alten Platanen und Eiben, links eine Reihe dunkler Grabzeichen.',
+    ],
+  },
 };

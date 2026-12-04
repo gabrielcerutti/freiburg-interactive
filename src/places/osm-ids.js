@@ -123,6 +123,9 @@ export const PLACE_OSM = {
   // «Krematorium Freiburg» (https://www.openstreetmap.org/way/29582906) and «Mitscherlich Kapelle»
   // (https://www.openstreetmap.org/way/153667321, with its two parts). Its ground: PLACE_AREAS below.
   'hauptfriedhof': ['w151260267', 'w553651863', 'w29582906', 'w153667321'],
+  // «St. Michaelskapelle» (https://www.openstreetmap.org/way/217363727), the chapel of the Alter Friedhof; the house
+  // against its choir (way 220587471) is left to the city. Its ground: PLACE_AREAS below.
+  'alter-friedhof': ['w217363727'],
 };
 
 // The ground a place covers, for the places that are a piece of land more than a building (a cemetery, a park, a
@@ -135,4 +138,6 @@ export const PLACE_AREAS = {
   'stadtgarten': ['w281021739'],
   // «Hauptfriedhof Freiburg» (https://www.openstreetmap.org/relation/13108791, landuse=cemetery, a multipolygon)
   'hauptfriedhof': ['r13108791'],
+  // «Alter Friedhof» (https://www.openstreetmap.org/way/26290128, landuse=cemetery, barrier=wall)
+  'alter-friedhof': ['w26290128'],
 };

@@ -5,7 +5,7 @@ Stühlinger west of the railway and beyond it Haslach, Weingarten, Betzenhausen,
 Bächle, the tram and OSM's trees on the ground, and landmarks modelled by hand: the Münster, the Martinstor, the
 Schwabentor and the Breisacher Tor, the Historisches Kaufhaus and the Kornhaus, the two town halls and Sankt Martin, the Haus zum Walfisch, the Adelhauser Kirche, the Augustinermuseum in its former monastery, the Basler Hof, the Colombischlössle, the Theater, the university's
 church and Alte Universität, its Kollegiengebäude I, II and III and its library, the Ganter brewery, the Hauptbahnhof (its three buildings, each at its
-years) and the Konzerthaus beside it, the Herz-Jesu-Kirche across the railway and the Hauptfriedhof beyond it, the Stadtgarten and its music pavilion, the Schlossbergbahn up the hill, on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
+years) and the Konzerthaus beside it, the Herz-Jesu-Kirche across the railway and the Hauptfriedhof beyond it, the Stadtgarten and its music pavilion, the Alter Friedhof with its chapel, the Schlossbergbahn up the hill, on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
 the Alter Wiehrebahnhof, the Wasserschlössle, the Hildaturm and the Lorettokapelle, and further out the Seeparkturm, the Gaskugel, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
 
     npm install

@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 28 of them made.
+districts, 29 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -27,6 +27,12 @@ a building, not in OpenStreetMap). One line each: what, where, who asked.
   Dreisamstadion (`dreisamstadion`). OpenStreetMap's entry with the Wikidata item is the stadium's area, not a
   building; the models stand on the outlines of the stands.
 - The Hildaturm (`hildaturm`) includes the curved building against it (OSM way 126094819), which the list does not name.
+- ✅ The **Alter Friedhof** (`alter-friedhof`, Neuburg, Karlstraße): the city's cemetery until 1872, walled, with the
+  St. Michaelskapelle inside it (marked made below, under Neuburg). Made as an area (`PLACE_AREAS`: OSM way 26290128).
+  The owner asked for it, 4 December 2026.
+- ⬜ The **Augustinerplatz** (Altstadt): the square beside the Augustinermuseum, on the old town wall. A square, so
+  an area too: OSM maps it as relation 1330564 (highway=pedestrian, area=yes), which `tools/osm.mjs` does not fetch
+  yet (its streets layer asks for ways only). The owner asked for it, 4 December 2026.
 <!-- by hand: to here -->
 
 ## By district
@@ -217,7 +223,7 @@ On the map.
 | ⬜ | Landratsamt Breisgau-Hochschwarzwald | public |  | [w108090660](https://www.openstreetmap.org/way/108090660) | [Q115714791](https://www.wikidata.org/wiki/Q115714791) |
 | ⬜ | Ludwigskirche | church | 1954 | [w92484648](https://www.openstreetmap.org/way/92484648) | [Q1632742](https://www.wikidata.org/wiki/Q1632742) |
 | ⬜ | Schlossbergturm | tower | 2002 | [n9453925186](https://www.openstreetmap.org/node/9453925186) | [Q317922](https://www.wikidata.org/wiki/Q317922) |
-| ⬜ | St. Michaelskapelle | church |  | [w217363727](https://www.openstreetmap.org/way/217363727) | [Q2321771](https://www.wikidata.org/wiki/Q2321771) |
+| ✅ | St. Michaelskapelle (`alter-friedhof`) | church |  | [w217363727](https://www.openstreetmap.org/way/217363727) | [Q2321771](https://www.wikidata.org/wiki/Q2321771) |
 | ⬜ | Verlag Herder GmbH | office |  | [w124513414](https://www.openstreetmap.org/way/124513414) | [Q2516698](https://www.wikidata.org/wiki/Q2516698) |
 
 ### Oberau

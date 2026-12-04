@@ -226,11 +226,19 @@ export const PHOTOS = {
     { file: 'File:Aerial View - Freiburg im Breisgau-Herz-Jesu-Kirche.jpg', caption: 'From above in October 2012: the tower front over the trees of the Stühlinger Kirchplatz, a fountain in front of it, the roofs of the church behind the towers, and on the right the tram running up to the bridge.' },
     { file: 'File:Freiburg Bauten b 386.jpg', caption: '«Südöstliche Ansicht», the plate in the book on Freiburg’s buildings of 1898: the church just finished, on open ground — the towers’ helms patterned in glazed tiles, the flying buttresses over the aisle, the ridge turret, and the sacristy at the far end.' },
     { file: 'File:Freiburg im Breisgau- Eingerüstete Herz-Jesu-Kirche im Stühlinger - LABW - Staatsarchiv Freiburg W 140 Nr. 14082.jpeg', caption: 'The two towers wrapped in scaffolding on 11 October 1995, the ridge turret between them; in front, trees, caravans and a large tent.' },
-  ],  'hauptfriedhof': [
+  ],
+  'hauptfriedhof': [
     { file: 'File:Einsegnungshalle Hauptfriedhof Freiburg jm10024.jpg', caption: 'The Einsegnungshalle in May 2014, seen down a path between the trees: the front arm with its round-arched door and windows, and over the leaves the copper dome, its lantern and the gilded cross.' },
     { file: 'File:Aerial View - Freiburg im Breisgau-Hauptfriedhof2.jpg', caption: 'From above in October 2012: the green copper dome and its lantern over the octagonal drum with its round windows, the copper roofs of the arms, the porch with figures over the door, and on the left the roof of the range behind.' },
     { file: 'File:Freiburg Eingangstor Hauptfriedhof.jpg', caption: 'The gate from the street in September 2007: the high middle arch under a pediment, the two lower side arches, dark columns on pedestals, and the two pairs of angels holding the plaques with 1894 and 1899; the cemetery’s brick wall on the left.' },
     { file: 'File:Krematorium Freiburg Hauptfriedhof.jpg', caption: 'The crematorium in March 2010: the portico of fluted columns on its podium, the stair up to it, the half-columns along the side and the fire bowl on three legs over the front gable.' },
     { file: 'File:Freiburg Bauten b 417.jpg', caption: '«Leichen- und Einsegnungshalle», the plate in the book on Freiburg’s buildings of 1898: the hall just finished, on bare ground — the arms under their pediments, the portal under a round window, the lower corners, the drum with its round windows, the ribbed dome, the open lantern and the cross; on the left, the range behind.' },
+  ],
+  'alter-friedhof': [
+    { file: 'File:Freiburg-Old Cemetery-Chapel-01ESD.jpg', caption: 'The St. Michaelskapelle in August 2019, at the end of the main path between the trees and the graves: the white south gable with an oval window and a small cross at its top, the porch of three round arches on red sandstone pillars, and close in front of it the big cross with the figure of Christ.' },
+    { file: 'File:Alter Friedhof in Freiburg mit St.-Michaels-Kapelle und Wohnhaus.jpg', caption: 'The chapel from the north-west in March 2021, behind a stone cross: the lower choir with a small window in its gable, the nave behind it with the bell turret and its copper onion on the ridge, round-arched windows along the side, and on the left the house against the choir.' },
+    { file: 'File:Alter Friedhof in Freiburg mit St.-Michaels-Kapelle.jpg', caption: 'The chapel’s west side in March 2021: the lower choir on the left, then the nave with its round-arched windows framed in red sandstone and a dormer in the tiled roof; gravestones on the lawn in front.' },
+    { file: 'File:Freiburg im Breisgau. Der Alte Friedhof. 02.jpg', caption: 'A grave monument in September 2016: Saint Ida in prayer, her long hair down her back, on a tall pedestal under the trees — the grave of Ida Leis, who died in 1860, and of Ferdinand Gehri, who died in 1861.' },
+    { file: 'File:Alter Friedhof (Freiburg) 4121.jpg', caption: 'Behind the chapel in January 2011: an obelisk on a mossy boulder, inscribed «Den deutschen Kriegern», between old plane trees and yews, with a row of dark grave markers on the left.' },
   ],
 };

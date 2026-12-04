@@ -1145,4 +1145,30 @@ export default {
       '«Leichen- und Einsegnungshalle», la lámina del libro sobre los edificios de Friburgo de 1898: la sala recién terminada, sobre terreno desnudo — los brazos bajo sus frontones, el portal bajo una ventana redonda, las esquinas más bajas, el tambor con sus ventanas redondas, la cúpula nervada, la linterna abierta y la cruz; a la izquierda, los edificios de detrás.',
     ],
   },
+  'alter-friedhof': {
+    from: '7e7a2d38', captionsFrom: '53bdc83d',
+    name: 'Alter Friedhof', localName: 'Cementerio viejo',
+    years: 'Trazado en 1683 · capilla 1722–1725, ampliada 1753–1757 · cerrado en 1872',
+    text: [
+      'El cementerio de Friburgo durante casi dos siglos: 2,65 hectáreas en el Neuburg, amuralladas, con unos 1.200 monumentos funerarios bajo árboles viejos, uno de los cementerios más antiguos de Alemania que se conservan enteros. La ciudad enterró a sus muertos alrededor del Münster hasta 1515, y después junto a San Nicolás, en el Neuburg; cuando las fortificaciones de Vauban barrieron aquel cementerio, en 1683 se bendijo este terreno, entonces muy fuera de las murallas. Se amplió en 1711, 1828 y 1859. El último entierro fue el día de Todos los Santos de 1872; desde entonces los muertos fueron al cementerio nuevo, el actual Hauptfriedhof.',
+      'La capilla de San Miguel, en su centro, se construyó en 1722, donada por el alcalde Philipp Jakob Spindler y el posadero Andreas Pflug, y se consagró en 1725 como capilla de las almas de los pobres; al principio fue probablemente una sala abierta de pilares. Otro posadero, Andreas Zimmermann, pagó la nave más larga de 1753–1757 que le da su forma actual: una sola sala blanca con cuatro ventanas de medio punto a cada lado, un coro más bajo al norte, una campana en la torrecilla del tejado y, al sur, un pórtico abierto donde está pintada una danza de la muerte. Dentro, estucos rococó enmarcan las pinturas del techo de Johann Pfunner, de 1760.',
+      'La gran cruz de arenisca roja ante el pórtico estuvo en la plaza del Münster hasta enero de 1786. A su pie, en lugar de la calavera de Adán, hay una calavera atravesada por un clavo de la que asoma un sapo: cuenta la leyenda que una mujer joven y un oficial mataron al marido de ella, un herrero, con un clavo escondido bajo su pelo, y que años después un sepulturero, llevado por un sapo, lo encontró. Aquí yace Wentzinger, el escultor barroco, que dejó su fortuna a la ciudad con la condición de que su tumba se conservara para siempre.',
+      'El bombardeo del 27 de noviembre de 1944 dañó gravemente el cementerio y la capilla, y con ellos la danza de la muerte; los altares y las pinturas del techo se habían puesto a salvo, y la capilla quedó restaurada en 1963. El cementerio es monumento natural desde 1955. Un plátano que el huracán Lothar derribó en 1999 sigue creciendo tumbado en el suelo.',
+    ],
+    assumptions: [
+      'todas las alturas: los muros hasta 6 metros, la cumbrera de la nave a 12 metros, la del coro a 9,5 metros, la torrecilla y la cruz — leídas en las fotos; ninguna fuente da una',
+      'el pórtico: 4 metros de fondo, con arcos de unos 2,3 metros de ancho; dónde están las ventanas a lo largo de los muros',
+      'dónde está la cruz: 4 metros delante del pórtico, en el eje de la capilla, como la muestra la foto de 2019; su altura',
+      'los colores, según las fotos de 2019 y 2021, en todos los años',
+      'el terreno que se ilumina al elegir el lugar es el cementerio de hoy, en todos los años: la ampliación de 1859 llegó después del primer año de la línea de tiempo, y no se sabe cuánto añadió',
+      'no se dibujan: los muros alrededor del cementerio (no se sabe cuándo se construyó cada tramo), las tumbas y sus monumentos, el monumento a los caídos; la casa junto al coro la dibuja la ciudad, con sus años leídos en los planos antiguos',
+    ],
+    captions: [
+      'La capilla de San Miguel en agosto de 2019, al final del camino principal entre árboles y tumbas: el hastial sur blanco con una ventana oval y una pequeña cruz en lo alto, el pórtico de tres arcos de medio punto sobre pilares de arenisca roja y, justo delante, la gran cruz con la figura de Cristo.',
+      'La capilla desde el noroeste en marzo de 2021, detrás de una cruz de piedra: el coro más bajo con una ventanita en su hastial, detrás la nave con la torrecilla y su cebolla de cobre sobre la cumbrera, ventanas de medio punto en el costado y, a la izquierda, la casa junto al coro.',
+      'El costado oeste de la capilla en marzo de 2021: a la izquierda el coro más bajo, luego la nave con sus ventanas de medio punto enmarcadas en arenisca roja y una buhardilla en el tejado de tejas; delante, lápidas sobre el césped.',
+      'Un monumento funerario en septiembre de 2016: santa Ida rezando, con el pelo largo sobre la espalda, en un pedestal alto bajo los árboles — la tumba de Ida Leis, muerta en 1860, y de Ferdinand Gehri, muerto en 1861.',
+      'Detrás de la capilla en enero de 2011: un obelisco sobre una roca cubierta de musgo con la inscripción «Den deutschen Kriegern» («A los guerreros alemanes»), entre plátanos viejos y tejos, con una fila de lápidas oscuras a la izquierda.',
+    ],
+  },
 };

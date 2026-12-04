@@ -1788,5 +1788,67 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Bauten_b_417.jpg"
   }
+ ],
+ "alter-friedhof": [
+  {
+   "src": "photos/alter-friedhof-1.webp",
+   "width": 1280,
+   "height": 720,
+   "caption": "The St. Michaelskapelle in August 2019, at the end of the main path between the trees and the graves: the white south gable with an oval window and a small cross at its top, the porch of three round arches on red sandstone pillars, and close in front of it the big cross with the figure of Christ.",
+   "author": "Rikki Mitterer",
+   "date": "2019-08-04",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg-Old_Cemetery-Chapel-01ESD.jpg"
+  },
+  {
+   "src": "photos/alter-friedhof-2.webp",
+   "width": 1280,
+   "height": 960,
+   "caption": "The chapel from the north-west in March 2021, behind a stone cross: the lower choir with a small window in its gable, the nave behind it with the bell turret and its copper onion on the ridge, round-arched windows along the side, and on the left the house against the choir.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2021-03-28 15:36",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Alter_Friedhof_in_Freiburg_mit_St.-Michaels-Kapelle_und_Wohnhaus.jpg"
+  },
+  {
+   "src": "photos/alter-friedhof-3.webp",
+   "width": 1280,
+   "height": 960,
+   "caption": "The chapel’s west side in March 2021: the lower choir on the left, then the nave with its round-arched windows framed in red sandstone and a dormer in the tiled roof; gravestones on the lawn in front.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2021-03-28 15:33",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Alter_Friedhof_in_Freiburg_mit_St.-Michaels-Kapelle.jpg"
+  },
+  {
+   "src": "photos/alter-friedhof-4.webp",
+   "width": 1280,
+   "height": 960,
+   "caption": "A grave monument in September 2016: Saint Ida in prayer, her long hair down her back, on a tall pedestal under the trees — the grave of Ida Leis, who died in 1860, and of Ferdinand Gehri, who died in 1861.",
+   "author": "Heinz K. S.",
+   "date": "2016-09-16 16:45:36",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_im_Breisgau._Der_Alte_Friedhof._02.jpg"
+  },
+  {
+   "src": "photos/alter-friedhof-5.webp",
+   "width": 1280,
+   "height": 848,
+   "caption": "Behind the chapel in January 2011: an obelisk on a mossy boulder, inscribed «Den deutschen Kriegern», between old plane trees and yews, with a row of dark grave markers on the left.",
+   "author": "joergens.mi",
+   "date": "2011-01-30 14:26:34",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Alter_Friedhof_(Freiburg)_4121.jpg"
+  }
  ]
 }
