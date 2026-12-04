@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 26 of them made.
+districts, 28 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -42,7 +42,7 @@ On the map.
 | ⬜ | Amt für Kinder, Jugend und Familie | public |  | [w23226924](https://www.openstreetmap.org/way/23226924) | [Q1478047](https://www.wikidata.org/wiki/Q1478047) |
 | ✅ | Archäologisches Museum Colombischlössle (`colombischloessle`) | museum |  | [w146291591](https://www.openstreetmap.org/way/146291591) | [Q329255](https://www.wikidata.org/wiki/Q329255) |
 | ✅ | Augustinermuseum (`augustinermuseum`) | museum |  | [r6944](https://www.openstreetmap.org/relation/6944) | [Q542932](https://www.wikidata.org/wiki/Q542932) |
-| ⬜ | Basler Hof | public |  | [r1440149](https://www.openstreetmap.org/relation/1440149) | [Q810403](https://www.wikidata.org/wiki/Q810403) |
+| ✅ | Basler Hof (`basler-hof`) | public |  | [r1440149](https://www.openstreetmap.org/relation/1440149) | [Q810403](https://www.wikidata.org/wiki/Q810403) |
 | ⬜ | Berthold-Schwarz-Brunnen | attraction |  | [w42021058](https://www.openstreetmap.org/way/42021058) | [Q113140735](https://www.wikidata.org/wiki/Q113140735) |
 | ⬜ | Bertoldsbrunnen | attraction |  | [r1721741](https://www.openstreetmap.org/relation/1721741) | [Q828351](https://www.wikidata.org/wiki/Q828351) |
 | ✅ | Breisacher Tor (`breisacher-tor`) | building |  | [w96787531](https://www.openstreetmap.org/way/96787531) | [Q905663](https://www.wikidata.org/wiki/Q905663) |
@@ -259,7 +259,7 @@ On the map.
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
 | ⬜ | Heilig Geist | church | 1954 | [w787832068](https://www.openstreetmap.org/way/787832068) | [Q98032287](https://www.wikidata.org/wiki/Q98032287) |
-| ⬜ | Herz-Jesu-Kirche | church |  | [w146291827](https://www.openstreetmap.org/way/146291827) | [Q1614963](https://www.wikidata.org/wiki/Q1614963) |
+| ✅ | Herz-Jesu-Kirche (`herz-jesu-kirche`) | church |  | [w146291827](https://www.openstreetmap.org/way/146291827) | [Q1614963](https://www.wikidata.org/wiki/Q1614963) |
 | ⬜ | Klinik für Frauenheilkunde | hospital |  | [w33903879](https://www.openstreetmap.org/way/33903879) | [Q43896550](https://www.wikidata.org/wiki/Q43896550) |
 | ⬜ | Lutherkirche | university |  | [w418305568](https://www.openstreetmap.org/way/418305568) | [Q62613957](https://www.wikidata.org/wiki/Q62613957) |
 | ⬜ | St. Josef | church | 1955 | [w105555279](https://www.openstreetmap.org/way/105555279) | [Q107509281](https://www.wikidata.org/wiki/Q107509281) |

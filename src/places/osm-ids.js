@@ -114,4 +114,8 @@ export const PLACE_OSM = {
   // «Konzerthaus Freiburg» (https://www.openstreetmap.org/way/17062362, building=civic; kept with its parts: KEEP_OUTLINE)
   // and the Stadtloggia over its forecourt (https://www.openstreetmap.org/way/291536369, building=roof).
   'konzerthaus': ['w17062362', 'w291536369'],
+  // «Basler Hof» (https://www.openstreetmap.org/relation/1440149, building=public: the outline round its courtyard)
+  'basler-hof': ['r1440149'],
+  // «Herz-Jesu-Kirche» (https://www.openstreetmap.org/way/146291827, building=church): its fourteen building:parts come with it
+  'herz-jesu-kirche': ['w146291827'],
 };
