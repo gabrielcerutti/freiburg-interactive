@@ -13,6 +13,7 @@ import { FOG } from './geo.js';
 import { AHEAD, aheadNote, buildOutline, buildStreets } from './future.js';
 import { Mesher, addRuin } from './buildings.js';
 import { buildTrees } from './trees.js';
+import { buildArea } from './area.js';
 import { groundFor, startPlace } from './kit.js';
 import { PLACES } from './places/index.js';
 import { createLabels, showCard } from './labels.js';
@@ -135,6 +136,9 @@ function select(entry) {
   const [x, y, z] = entry.labelAt, g = terrain.heightAt(x, z);
   // (far enough to see all of it: a tower is tall, a stadium is wide)
   entry.mesh.geometry.boundingSphere ?? entry.mesh.geometry.computeBoundingSphere();
+  // (a place that is mostly land, src/area.js: all of its ground in view, from the middle of it)
+  const land = entry.area?.mesh.geometry.boundingSphere;
+  if (land) { flyTo(land.center.x, land.center.y, land.center.z, Math.max(160, land.radius * 2.2)); return; }
   flyTo(x, g + Math.min((y - g) * 0.4, 45), z, Math.max(160, (y - g) * 2.4, entry.mesh.geometry.boundingSphere.radius * 2.2));
 }
 /** the camera goes to look at a point from `distance` metres, keeping the side it is looking from */
@@ -295,6 +299,9 @@ for (const place of PLACES) {
       ruin.userData.entry = entry; scene.add(ruin);
       Object.assign(entry, { ruin, ruinRise: 0, ruined: false, ruinUntil: war.rebuilt ?? 1945 });
     }
+    // the ground it covers, if it is mostly land (a cemetery, a park, a square: src/area.js)
+    const area = buildArea((data.areas ?? []).filter((a) => a.place === place.PLACE.key), terrain);
+    if (area) { area.mesh.userData.entry = entry; scene.add(area.mesh); entry.area = area; }
     labels.add(place.PLACE.name, entry.labelAt, entry);
     console.info(place.PLACE.key, kit.mesher.vertices + kit.periods.reduce((n, p) => n + p.mesher.vertices, 0), 'vertices');
   } catch (e) { console.warn(`could not build ${place.PLACE.key}:`, e); }
@@ -372,7 +379,7 @@ const pickAt = (ev) => {
   const r = renderer.domElement.getBoundingClientRect();
   mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(mouse, camera);
-  const hit = ray.intersectObjects(placeMeshes.filter((p) => !p.hidden).flatMap((p) => (p.ruined ? [p.ruin] : [p.mesh, ...(p.periods ?? []).filter((q) => q.mesh.visible).map((q) => q.mesh)])), false)[0];
+  const hit = ray.intersectObjects(placeMeshes.filter((p) => !p.hidden).flatMap((p) => [...(p.ruined ? [p.ruin] : [p.mesh, ...(p.periods ?? []).filter((q) => q.mesh.visible).map((q) => q.mesh)]), ...(p.area ? [p.area.mesh] : [])]), false)[0];
   return hit?.object.userData.entry ?? null;
 };
 let down = null;
@@ -516,6 +523,7 @@ renderer.setAnimationLoop((time) => {
   if (STOP.uStop.value.z === 1) city.showStops(STOP.uStop.value.y, STOP.uStop.value.y); // (arrived: what is left of the stop before is put away)
   for (const p of placeMeshes) {
     const h = p.mesh.material.userData.highlight, to = Math.max(p.target, p.hover ? 0.45 : 0); h.value += (to - h.value) * Math.min(1, dt * 6);
+    p.area?.set(p.hidden ? 0 : h.value, renderer.getPixelRatio()); // (its ground, lit with it)
     // (a place that is not there yet at this year sinks into the ground, like the city's buildings, and rises back)
     const ease = (v) => Math.max(v * v * (3 - 2 * v), 0.002), towards = (v, want) => v + Math.sign(want - v) * Math.min(Math.abs(want - v), dt / 1.2);
     p.rise = towards(p.rise, p.hidden || p.ruined ? 0 : 1);

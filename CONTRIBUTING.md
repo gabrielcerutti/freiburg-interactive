@@ -89,13 +89,25 @@ They come and go with the timeline inside the place (Sankt Martin: no tower befo
 A place stands as a whole on the lowest ground under its OSM outlines. A place spread over uneven ground — a garden,
 whose rose bushes and fountain rims are far from the outline it hangs on — reads the ground itself: `build(kit,
 parts, city, ground)`, where `ground(x, z)` is the height of the viewer's terrain at a point in world metres, in the
-place's own metres (0 is where the place stands; `groundFor` in `src/kit.js`). The Stadtgarten uses it.
+place's own metres (0 is where the place stands; `groundFor` in `src/kit.js`). The Stadtgarten uses it; the
+Hauptfriedhof gives each of its buildings, up to 300 m apart, its own foot (`kit.osm(…, { lift })`, and `y` in a frame).
+
+A place that is more land than building — a cemetery, a park, a square — names its ground in `PLACE_AREAS`
+(`src/places/osm-ids.js`): OSM areas (landuse, leisure, a pedestrian area…) from any layer `tools/osm.mjs` fetches.
+`tools/city.mjs` copies them into `city.json`'s `areas`, and the viewer lays them on the terrain under the place
+(`src/area.js`): unseen at rest, lit with the place when it is hovered or picked (a glow in colour, red in ink, with
+the edge drawn), a click anywhere on it picks the place, and the camera frames all of it. The ground map still draws
+it as it always does. A building of another place standing on it is picked first (the Schlossbergbahn's station in
+the Stadtgarten). The outline is today's at every year: if the place grew or shrank, say so in its `assumptions`.
+`npm run check` fails if an area named is not in `city.json` (the Hauptfriedhof is a relation, `landuse=cemetery`:
+the layer `cemeteries` brings those).
 
 What OSM maps that is neither a building nor ground can still reach a place through `city.json`: the track of the
 Schlossbergbahn comes as `lifts` (the OSM layer `lifts`, `tools/osm.mjs`; `tools/city.mjs` keeps funicular tracks,
 station areas and stops), and `src/places/schlossbergbahn.js` draws it on `ground()`. A layer added like this one is
 fetched on another machine by a plain `node tools/osm.mjs` (no `--refresh`): it downloads only the layers it lacks.
-`npm run city` stops with that advice if the layer is missing.
+`npm run city` stops with that advice if the layer is missing (for `cemeteries`, added on 4 December 2026, it goes
+on without it and says so).
 
 Budget: a single building under 25,000 vertices, a group under 90,000. Model what a draughtsman would draw from a
 distance — volumes, roofs, towers, rows of openings — not interiors or mouldings.

@@ -5,7 +5,7 @@ Stühlinger west of the railway and beyond it Haslach, Weingarten, Betzenhausen,
 Bächle, the tram and OSM's trees on the ground, and landmarks modelled by hand: the Münster, the Martinstor, the
 Schwabentor and the Breisacher Tor, the Historisches Kaufhaus and the Kornhaus, the two town halls and Sankt Martin, the Haus zum Walfisch, the Adelhauser Kirche, the Augustinermuseum in its former monastery, the Basler Hof, the Colombischlössle, the Theater, the university's
 church and Alte Universität, its Kollegiengebäude I, II and III and its library, the Ganter brewery, the Hauptbahnhof (its three buildings, each at its
-years) and the Konzerthaus beside it, the Herz-Jesu-Kirche across the railway, the Stadtgarten and its music pavilion, the Schlossbergbahn up the hill, on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
+years) and the Konzerthaus beside it, the Herz-Jesu-Kirche across the railway and the Hauptfriedhof beyond it, the Stadtgarten and its music pavilion, the Schlossbergbahn up the hill, on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
 the Alter Wiehrebahnhof, the Wasserschlössle, the Hildaturm and the Lorettokapelle, and further out the Seeparkturm, the Gaskugel, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
 
     npm install
@@ -45,10 +45,10 @@ accurate), the setup, what is generated from what, and what to run before sendin
 
 | Step | File | What it does |
 |---|---|---|
-| 1 | `tools/osm.mjs` | Downloads buildings, building parts, streets, rail/tram, lifts (funiculars and cable cars: the Schlossbergbahn), water, green areas and vineyards for the old town from OpenStreetMap (Overpass) into `sources/osm/`. A layer added later is fetched by a plain run, which downloads only what is missing. |
+| 1 | `tools/osm.mjs` | Downloads buildings, building parts, streets, rail/tram, lifts (funiculars and cable cars: the Schlossbergbahn), water, green areas, vineyards and the cemeteries mapped as relations for the old town from OpenStreetMap (Overpass) into `sources/osm/`. A layer added later is fetched by a plain run, which downloads only what is missing. |
 | 1b | `tools/terrain.mjs` | Downloads the open Terrain Tiles (zoom 15) over the area and writes an elevation grid every 4 m, relative to the ground at the Münster: `public/data/terrain.bin` and `.json`. The Schlossberg rises 175 m above the old town. |
 | 1c | `tools/plan.mjs` | Fetches eight of the city's georeferenced historical town plans (1838 to 1981) over the same area, two requests each, and writes them as scanned, see-through where a sheet ends: `public/plan/<year>.webp` and `plans.json`. |
-| 2 | `tools/city.mjs` | Converts that to local metres and writes `public/data/city.json` (1.9 MB). Buildings claimed by a hand-made place (`src/places/osm-ids.js`) are tagged with its key. |
+| 2 | `tools/city.mjs` | Converts that to local metres and writes `public/data/city.json` (1.9 MB). Buildings claimed by a hand-made place (`src/places/osm-ids.js`) are tagged with its key; the ground a place covers (`PLACE_AREAS`) goes into `areas`. |
 | 3 | `src/buildings.js` | Turns each footprint into walls and a roof (gabled, hipped, pyramidal, skillion, flat) from its OSM tags. What OSM does not say is filled in and **counted as assumed**. |
 | 4 | `src/ground.js` | The ground, in tiles of 768 m: two small maps of what each point is (street, green, water, and which kind), which the shader turns into crisp, painted surfaces at any zoom — coarse ones of the whole city always, sharp ones of its own for a tile looked at from near; a vineyard gets its rows of vines, run across the slope (assumed); the terrain's shape; the old plan of the year picked, as a small picture of the whole and each near tile's piece as scanned; and the Bächle and the rails as ribbons on it. |
 | 1d | `tools/ages.mjs` | Works out which buildings stood at each stop of the timeline, and which lay in ruins, by reading the old plans under every footprint (built-up tint, the houses the plan of 1920 draws one by one, the black of the 1944 damage map, the hatched “destroyed blocks” of 1955), plus the few construction years OpenStreetMap has. Also cuts the buildings that are gone today out of the plan of 1920: `public/data/ages.json`. An estimate, not recorded dates; the rules are at the top of the file. |
@@ -125,7 +125,9 @@ screenshots (`node tools/shot.mjs`).
    (and `npm run ages`, so the timeline knows the ground is taken). A landmark OSM maps as a point and not as a
    building (the Schlossbergturm) lists nothing and places itself at its coordinates. An outline with building:parts
    inside reaches the place only as its parts; if they cover just some of the building (the Konzerthaus: the halls,
-   not the foyers), name the outline in `KEEP_OUTLINE` in the same file and it comes along as well.
+   not the foyers), name the outline in `KEEP_OUTLINE` in the same file and it comes along as well. A place that is
+   more land than building (a cemetery, a park) names its ground in `PLACE_AREAS` there: the viewer lights all of it
+   with the place, and a click on it picks the place (`src/area.js`).
    If it was not always there, give `PLACE.since` (the year, with its source): the timeline puts it away before.
    If it stood in 1944, say what the air raid of 27 November 1944 did to it, with the source:
    `PLACE.war = { state: 'ruin' | 'damaged' | 'spared', rebuilt: year | null, source }`. A `'ruin'` is drawn as a

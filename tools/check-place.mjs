@@ -5,6 +5,7 @@
 // - its size is within budget (25,000 vertices for a building, 90,000 for a group: src/kit.js), its pieces of some
 //   years (kit.during) counted with it;
 // - its coordinates (from a source other than OSM) fall within 90 m of the OSM footprint it draws on;
+// - the ground it covers, if it names one (PLACE_AREAS, src/places/osm-ids.js), is in city.json;
 // - if it lists `checks`: the built height (the tallest it stands in any year), the longest span of the footprint and the size of one OSM part agree
 //   with the sourced figures (within 1 m, 1 % and 10 %).
 import { readFileSync } from 'node:fs';
@@ -13,6 +14,7 @@ import { startPlace, groundFor, BUDGET } from '../src/kit.js';
 import { makeTerrain } from '../src/terrain.js';
 import { orientedBox } from '../src/buildings.js';
 import { PLACES } from '../src/places/index.js';
+import { PLACE_AREAS } from '../src/places/osm-ids.js';
 
 const key = process.argv[2];
 const place = PLACES.find((p) => p.PLACE.key === key);
@@ -46,6 +48,11 @@ if (kit) {
     const nearest = Math.min(...pts.map((p) => Math.hypot(p[0] - x, p[1] - z)));
     const inside = parts.some((b) => insidePoly(b.rings[0], x, z));
     check('location', inside || nearest <= 90, inside ? 'the coordinates fall inside the footprint' : `${nearest.toFixed(1)} m from the footprint`);
+  }
+  const wanted = PLACE_AREAS[key] ?? [];
+  if (wanted.length) {
+    const got = new Set((city.areas ?? []).filter((a) => a.place === key).map((a) => a.id)), missing = wanted.filter((id) => !got.has(id));
+    check('area', !missing.length, missing.length ? `${missing.join(', ')} not in city.json (npm run city; node tools/osm.mjs if its layer is missing)` : `${wanted.join(', ')} lit with it`);
   }
   if (PLACE.checks?.height) {
     let top = 0; for (const { pos } of meshers) for (let i = 1; i < pos.length; i += 3) top = Math.max(top, pos[i]);

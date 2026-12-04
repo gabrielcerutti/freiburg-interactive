@@ -952,7 +952,7 @@ export default {
     ],
   },
   'stadtgarten': {
-    from: '909ba2bb', captionsFrom: 'bd5a4c27',
+    from: 'e6dd5e06', captionsFrom: 'bd5a4c27',
     name: 'Stadtgarten', localName: '',
     years: 'Eröffnet 1888 · neu angelegt 1948–1953 · Musikpavillon 1969',
     text: [
@@ -972,6 +972,7 @@ export default {
       'dass der Rosengarten und die steinernen Ränder der beiden runden Brunnen von 1953 stammen, als der Park neu angelegt und auf das Gelände der Festhalle erweitert wurde',
       'dass nichts vom Park von 1888–1944 gezeichnet ist: sein Aquarium, sein Musikpavillon und sein Springbrunnen haben keinen Ort in OpenStreetMap; in jenen Jahren zeigen die alten Pläne darunter den Garten',
       'der Angriff vom November 1944 zerstörte den Park, aber er ist als „beschädigt“ geführt: die Ansicht zeichnet eine Ruine als dachlose Hülle eines Gebäudes, und das einzige Gebäude hier, der Pavillon, wurde 1969 gebaut',
+      'die Fläche, die aufleuchtet, wenn der Ort gewählt ist, ist der Park, wie OpenStreetMap ihn heute verzeichnet, in jedem Jahr: 1953 wurde er nach Norden erweitert, 1967 verlor er im Süden einen Streifen',
     ],
     captions: [
       'Der Musikpavillon von 1969 im April 2011, von der Seite: die Schale des Dachs steigt von ihrer niedrigen hinteren Ecke zur hohen Ecke über den Sitzen, die Kassetten ihrer Unterseite blau gestrichen, die Wände hinter der Bühne bemalt, ein Widerlager aus Beton läuft in die Wiese hinab, und davor die abgesenkten Bankreihen.',
@@ -1113,6 +1114,35 @@ export default {
       'Von oben im Oktober 2012: die Turmfassade über den Bäumen des Stühlinger Kirchplatzes, davor ein Brunnen, die Dächer der Kirche hinter den Türmen und rechts die Straßenbahn, die zur Brücke hinauffährt.',
       '«Südöstliche Ansicht», die Tafel im Buch über Freiburgs Bauten von 1898: die eben fertige Kirche auf freiem Feld — die Helme der Türme mit glasierten Ziegeln gemustert, die Strebebögen über dem Seitenschiff, der Dachreiter und am anderen Ende die Sakristei.',
       'Die beiden Türme am 11. Oktober 1995 eingerüstet, zwischen ihnen der Dachreiter; davor Bäume, Wohnwagen und ein großes Zelt.',
+    ],
+  },
+  'hauptfriedhof': {
+    from: '2625d722', captionsFrom: 'aea4efb0',
+    name: 'Hauptfriedhof', localName: '',
+    years: 'Eröffnet 1872 · erweitert 1894–1899 · Krematorium 1914',
+    text: [
+      'Freiburgs Hauptfriedhof, 27 Hektar im Süden des Stadtteils Brühl, als Park angelegt: Vom Tor an der Friedhofstraße führt eine gerade Allee zur Kuppelhalle, und um sie herum schwingen die Wege zwischen den Grabfeldern. Der erste Friedhof der Stadt lag auf der Nordseite des Münsters; 1515 wurde er zur St. Nikolauskirche in der Neuburg verlegt, fiel 1678 dem Festungsbau Vaubans zum Opfer, und es folgte der Alte Friedhof. Als dieser nicht mehr genügte, wurde am 1. November 1872 der «damals noch weit vor den Toren der Stadt gelegene Neue Friedhof» eröffnet und 1880 nach Westen erweitert.',
+      '1894 kaufte die Stadt 19,6 Hektar vom Tennenbacher Feld hinzu und brachte den Friedhof auf 27,1 Hektar, seine heutige Größe. Das städtische Hochbauamt unter Rudolf Thoma und Mathias Stammnitz baute ein neues Tor, einen Triumphbogen mit drei Durchgängen, an dem Engel Tafeln mit den Jahreszahlen 1894 und 1899 halten, und die Einsegnungshalle: einen Kuppelbau über einem griechischen Kreuz «nach Art der oberitalienischen Centrallkirchen der Hoch-Renaissanceperiode», «im Aeusseren ganz massiv mit Hausteinen verkleidet, die Kuppel mit Kupfer eingedeckt», 33 Meter hoch bis zum Kreuz. Dahinter lagen die Leichenhallen und die Wohnung des Aufsehers. Das Buch über Freiburgs Bauten von 1898 nennt die Bauten «im Herbst 1898 vollendet»; nach der deutschen Wikipedia wurde die Halle 1899 eingeweiht.',
+      'Die Grabkapelle der Familie Mitscherlich folgte 1901. Um das Krematorium wurde jahrelang gestritten; am 6. November 1912 wurde es «mit 56 zu 52 Stimmen» beschlossen. Thoma und Stammnitz bauten es in Eisenbeton, mit Kunststein verkleidet, «in Form eines römischen Tempels mit nach außen gezogenen Wänden der Cella», und am 15. April 1914 nahm es seinen Betrieb auf. Die Feuerschale über dem vorderen Giebel ist die letzte von zweien; unter der anderen war der Kamin verborgen.',
+      'Der Luftangriff vom 27. November 1944 zerstörte die alte Leichen- und Gruftenhalle, die Magdalenenkapelle von 1905 und zahlreiche Gräber; die Einsegnungshalle und die Mitscherlichkapelle wurden beschädigt. 1.664 Tote des Angriffs liegen vor der Halle, unter einem Grab- und Ehrenmal, das am 27. November 1958 eingeweiht wurde. Seit 1927 spielen an Heiligabend Bläser vor der Einsegnungshalle Weihnachtslieder; nur nach dem Angriff von 1944 und 2020 fiel das Konzert aus.',
+    ],
+    assumptions: [
+      'jede Höhe außer den 33 Metern der Halle bis zum Kreuz (das Buch von 1898) und den 11 Metern des Tors (OpenStreetMap): die der Halle vom Foto von 1898 abgelesen und auf ihre 33 Meter gebracht; die übrigen nach den Fotos',
+      'der Grundriss der Halle, wo die Teile von OpenStreetMap grob sind: die vier Ecken zwischen den Armen zu Quadraten aufgefüllt',
+      'die Bauten hinter der Halle: ihre Höhen und Dächer (ein Mansarddach über dem Dienstgebäude, wie das Buch von 1898 sagt; Walm- und Zeltdächer über den Leichenhallen)',
+      'das Tor: seine Proportionen entlang des Umrisses von OpenStreetMap, der 10,5 Meter lang ist — auf dem Foto wirkt es breiter, etwa 12 bis 14 Meter',
+      'das Krematorium: die Höhe des Sockels, die Zahl der Säulen, die Tiefe der Vorhalle (aus ihren 35 Quadratmetern), die Fenster',
+      'die Öffnungen aller Bauten: wo, wie viele und wie groß',
+      'die Farben nach den Fotos; das Kupfer in jedem Jahr grün gezeichnet, obwohl es 1898 neu und braun war',
+      'die Fläche, die aufleuchtet, wenn der Ort gewählt ist, ist der heutige Friedhof, gezeichnet ab 1898, als die Erweiterung fertig war; der kleinere Friedhof von 1872 bis 1894 ist nicht gezeichnet',
+      'nicht gezeichnet: die Mauern um den Friedhof, die Gräber, die Engel am Tor, die Denkmäler, die Bauten von 1872 und die Magdalenenkapelle, die 1944 verloren gingen',
+    ],
+    captions: [
+      'Die Einsegnungshalle im Mai 2014, einen Weg zwischen den Bäumen entlang gesehen: der vordere Arm mit seiner rundbogigen Tür und seinen Fenstern, über dem Laub die kupferne Kuppel, ihre Laterne und das vergoldete Kreuz.',
+      'Von oben im Oktober 2012: die grüne Kupferkuppel und ihre Laterne über dem achteckigen Tambour mit seinen Rundfenstern, die Kupferdächer der Arme, der Vorbau mit Figuren über der Tür und links das Dach der Bauten dahinter.',
+      'Das Tor von der Straße aus im September 2007: der hohe mittlere Bogen unter einem Giebel, die beiden niedrigeren Seitenbögen, dunkle Säulen auf Sockeln und die beiden Engelpaare mit den Tafeln 1894 und 1899; links die Backsteinmauer des Friedhofs.',
+      'Das Krematorium im März 2010: die Vorhalle mit kannelierten Säulen auf ihrem Sockel, die Treppe zu ihr hinauf, die Halbsäulen an der Seite und die dreibeinige Feuerschale über dem vorderen Giebel.',
+      '«Leichen- und Einsegnungshalle», die Tafel im Buch über Freiburgs Bauten von 1898: die eben fertige Halle auf kahlem Grund — die Arme unter ihren Giebeln, das Portal unter einem Rundfenster, die niedrigeren Ecken, der Tambour mit seinen Rundfenstern, die gerippte Kuppel, die offene Laterne und das Kreuz; links die Bauten dahinter.',
     ],
   },
 };

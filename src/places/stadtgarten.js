@@ -4,6 +4,7 @@
 //
 // What the viewer draws without this file: the park itself — OpenStreetMap's lawns, paths, the two ponds, the round
 // fountains and the trees (public/data/city.json). This file adds what stands in it, and dates it.
+// The park's outline is this place's AREA (PLACE_AREAS in osm-ids.js): lit with it, and a click on it picks it.
 //
 // Where it is: OpenStreetMap has the park (way 281021739, leisure=park, name=Stadtgarten), the rose garden in its
 // northern part (way 538490279, leisure=garden, name=Rosengarten), the two round fountains (ways 357006123 and
@@ -69,6 +70,7 @@ export const PLACE = {
     'that the rose garden and the stone rims of the two round fountains date from 1953, when the park was laid out again and extended onto the ground of the Festhalle',
     'that nothing of the park of 1888–1944 is drawn: its aquarium, music pavilion and fountain have no place in OpenStreetMap; at those years the old plans under it show the garden',
     'the raid of November 1944 destroyed the park, but it is listed as «damaged»: the viewer draws a ruin as the roofless shell of a building, and the only building here, the pavilion, was built in 1969',
+    'the ground lit when the place is picked is the park as OpenStreetMap maps it today, at every year: it was extended to the north in 1953 and lost a strip in the south in 1967',
   ],
   card: {
     title: 'Stadtgarten',

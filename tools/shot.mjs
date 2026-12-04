@@ -22,7 +22,7 @@ const view = args.includes('--view') ? args[args.indexOf('--view') + 1].split(',
 // Whatever happens — a broken shader, a page that never loads — the test browser is killed at the end, and the whole
 // run stops after 90 s: a browser left behind with a broken page can eat all the memory of the machine.
 const chrome = findChrome(), kill = () => killChrome(chrome);
-setTimeout(() => { console.error('TOOK MORE THAN 90 s — stopping.'); kill(); process.exit(3); }, 90_000);
+setTimeout(() => { console.error('TOOK MORE THAN 120 s — stopping.'); kill(); process.exit(3); }, 120_000);
 const server = await createServer({ server: { port: 5431, strictPort: true }, logLevel: 'silent', cacheDir: 'node_modules/.vite-tools' }); // (its own cache: a dev server already running keeps its own)
 await server.listen();
 const noWebgl = args.includes('--no-webgl'); // (to see what the page says in a browser that cannot do 3D)
@@ -33,7 +33,7 @@ try {
   page.on('console', (m) => { if ((m.type() === 'warning' || m.type() === 'error') && said++ < 4) console.log(`[page ${m.type()}]`, m.text().slice(0, 600)); });
   page.on('pageerror', (e) => console.log('[page error]', e.message));
   await page.goto(`http://localhost:5431/${opt('--lang') ? `?lang=${opt('--lang')}` : ''}`);
-  await page.waitForFunction((no) => (no ? document.querySelector('#status.failed') : window.lab), noWebgl, { timeout: 45_000, polling: 500 });
+  await page.waitForFunction((no) => (no ? document.querySelector('#status.failed') : window.lab), noWebgl, { timeout: 75_000, polling: 500 }); // (the Windows laptop takes some 46 s to start the page)
   if (noWebgl) { mkdirSync(dirname(out), { recursive: true }); await page.screenshot({ path: out, timeout: 20_000 }); console.log(out); throw new Error('(as asked: no WebGL)'); }
   if (view) await page.evaluate(([x, y, z, tx, ty, tz]) => { lab.camera.position.set(x, y, z); lab.controls.target.set(tx, ty, tz); lab.controls.update(); }, view);
   if (opt('--plan')) { await page.evaluate((k) => lab.plan(k), opt('--plan')); await page.waitForTimeout(1500); }

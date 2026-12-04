@@ -118,4 +118,21 @@ export const PLACE_OSM = {
   'basler-hof': ['r1440149'],
   // «Herz-Jesu-Kirche» (https://www.openstreetmap.org/way/146291827, building=church): its fourteen building:parts come with it
   'herz-jesu-kirche': ['w146291827'],
+  // The Hauptfriedhof's buildings of before 1945: «Einsegnungshalle» (https://www.openstreetmap.org/way/151260267, with
+  // its building:parts), the gate on the Friedhofstraße (https://www.openstreetmap.org/way/553651863, «Eingangstor»),
+  // «Krematorium Freiburg» (https://www.openstreetmap.org/way/29582906) and «Mitscherlich Kapelle»
+  // (https://www.openstreetmap.org/way/153667321, with its two parts). Its ground: PLACE_AREAS below.
+  'hauptfriedhof': ['w151260267', 'w553651863', 'w29582906', 'w153667321'],
+};
+
+// The ground a place covers, for the places that are a piece of land more than a building (a cemetery, a park, a
+// square): OSM areas (landuse, leisure, a pedestrian highway mapped as an area…), in any layer tools/osm.mjs fetches.
+// tools/city.mjs copies them into city.json's `areas`; the viewer lays each on the ground under its place, lit when
+// the place is hovered or picked, and a click on it picks the place (src/area.js). They are not buildings: the ground
+// map draws them as it always does.
+export const PLACE_AREAS = {
+  // «Stadtgarten» (https://www.openstreetmap.org/way/281021739, leisure=park)
+  'stadtgarten': ['w281021739'],
+  // «Hauptfriedhof Freiburg» (https://www.openstreetmap.org/relation/13108791, landuse=cemetery, a multipolygon)
+  'hauptfriedhof': ['r13108791'],
 };

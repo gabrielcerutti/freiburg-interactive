@@ -1726,5 +1726,67 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Freiburg_im_Breisgau-_Einger%C3%BCstete_Herz-Jesu-Kirche_im_St%C3%BChlinger_-_LABW_-_Staatsarchiv_Freiburg_W_140_Nr._14082.jpeg"
   }
+ ],
+ "hauptfriedhof": [
+  {
+   "src": "photos/hauptfriedhof-1.webp",
+   "width": 1280,
+   "height": 851,
+   "caption": "The Einsegnungshalle in May 2014, seen down a path between the trees: the front arm with its round-arched door and windows, and over the leaves the copper dome, its lantern and the gilded cross.",
+   "author": "joergens.mi",
+   "date": "2014-05-10 10:10:40",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Einsegnungshalle_Hauptfriedhof_Freiburg_jm10024.jpg"
+  },
+  {
+   "src": "photos/hauptfriedhof-2.webp",
+   "width": 1280,
+   "height": 848,
+   "caption": "From above in October 2012: the green copper dome and its lantern over the octagonal drum with its round windows, the copper roofs of the arms, the porch with figures over the door, and on the left the roof of the range behind.",
+   "author": "Taxiarchos228",
+   "date": "2012-10-21",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_-_Freiburg_im_Breisgau-Hauptfriedhof2.jpg"
+  },
+  {
+   "src": "photos/hauptfriedhof-3.webp",
+   "width": 1280,
+   "height": 960,
+   "caption": "The gate from the street in September 2007: the high middle arch under a pediment, the two lower side arches, dark columns on pedestals, and the two pairs of angels holding the plaques with 1894 and 1899; the cemetery’s brick wall on the left.",
+   "author": "Michael Zaschka, Mainz / Fulda",
+   "date": "2007-09-12",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Eingangstor_Hauptfriedhof.jpg"
+  },
+  {
+   "src": "photos/hauptfriedhof-4.webp",
+   "width": 1280,
+   "height": 1065,
+   "caption": "The crematorium in March 2010: the portico of fluted columns on its podium, the stair up to it, the half-columns along the side and the fire bowl on three legs over the front gable.",
+   "author": "Dr. med. Mabuse",
+   "date": "2010-03-01",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Krematorium_Freiburg_Hauptfriedhof.jpg"
+  },
+  {
+   "src": "photos/hauptfriedhof-5.webp",
+   "width": 1280,
+   "height": 1404,
+   "caption": "«Leichen- und Einsegnungshalle», the plate in the book on Freiburg’s buildings of 1898: the hall just finished, on bare ground — the arms under their pediments, the portal under a round window, the lower corners, the drum with its round windows, the ribbed dome, the open lantern and the cross; on the left, the range behind.",
+   "author": "Various authors",
+   "date": "",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Bauten_b_417.jpg"
+  }
  ]
 }

@@ -28,7 +28,8 @@ Read `CLAUDE.md` and the "Adding a landmark" part of `README.md` first. Models t
 4. **Register it**: import and LAST entry in `PLACES` (`src/places/index.js`); its OSM outlines in
    `src/places/osm-ids.js` (the outline's id, `building=*`: its building:parts come with it; a part's own id tags
    nothing; if the parts cover only some of the building, add the outline to `KEEP_OUTLINE` there and it comes
-   to `build()` too); 2–3 photos in `src/places/photos.js` (public domain or Creative Commons only;
+   to `build()` too); for a place that is more land than building (a cemetery, a park, a square), its ground in
+   `PLACE_AREAS` there, so the whole of it lights up and can be clicked (CONTRIBUTING.md); 2–3 photos in `src/places/photos.js` (public domain or Creative Commons only;
    `node tools/photo-search.mjs "…"` lists candidates). Then `npm run city`, `npm run photos`, and look at each
    downloaded picture before writing its caption.
 5. **Check**: `npm run check -- <key>` must pass everything (`finite` failing means a measurement read off the outline

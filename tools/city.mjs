@@ -14,13 +14,17 @@
 //              generic city leaves them out and the place decides what to do with them.
 //   ground     streets, squares, railways/tram, water (including the Bächle) and green areas, for the ground map.
 //   lifts      the funicular tracks and their stations, for the place that draws them (not the ground).
+//   areas      the ground a hand-made place covers (a cemetery, a park, a square: PLACE_AREAS in osm-ids.js), which the
+//              viewer lights up with the place.
 // Data © OpenStreetMap contributors, ODbL.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { toWorld } from '../src/geo.js';
-import { PLACE_OSM, KEEP_OUTLINE } from '../src/places/osm-ids.js';
+import { PLACE_OSM, PLACE_AREAS, KEEP_OUTLINE } from '../src/places/osm-ids.js';
 import { resolve } from '../src/buildings.js';
 
 const read = (name) => JSON.parse(readFileSync(`sources/osm/${name}.json`, 'utf8')).elements;
+// (a layer added to tools/osm.mjs later: a machine that has not fetched it yet goes on without it, and is told)
+const readLater = (name) => { if (existsSync(`sources/osm/${name}.json`)) return read(name); console.warn(`sources/osm/${name}.json is missing: run node tools/osm.mjs`); return []; };
 const cm = (v) => Math.round(v * 100) / 100;
 const toXZ = (geom) => geom.map((p) => toWorld(p.lat, p.lon).map(cm));
 
@@ -214,17 +218,32 @@ for (const e of read('trees')) {
 }
 // (the vineyards have a layer of their own, which also brings the ones mapped as relations; a vineyard that is in
 // both is taken once)
-const seen = new Set(), greens = [...read('vineyards'), ...read('green')].filter((e) => { const k = e.type + e.id; if (seen.has(k)) return false; seen.add(k); return true; });
+// (and the cemeteries mapped as relations have one too: the Hauptfriedhof is one)
+const seen = new Set(), greens = [...read('vineyards'), ...read('green'), ...readLater('cemeteries')].filter((e) => { const k = e.type + e.id; if (seen.has(k)) return false; seen.add(k); return true; });
 const green = greens.flatMap((e) => polygons(e).map((rings) => ({ kind: e.tags.leisure ?? e.tags.landuse ?? e.tags.natural, rings })));
+
+// The ground a hand-made place covers (PLACE_AREAS, src/places/osm-ids.js): a cemetery, a park, a square. It is drawn
+// as the ground always is (green, paving); the viewer lights it up with the place and lets it be picked (src/area.js).
+const areaOf = new Map(Object.entries(PLACE_AREAS).flatMap(([key, ids]) => ids.map((id) => [id, key])));
+const areas = [], found = new Set();
+for (const name of ['green', 'vineyards', 'cemeteries', 'streets', 'water']) {
+  for (const e of name === 'cemeteries' ? readLater(name) : read(name)) {
+    const id = `${e.type[0]}${e.id}`, place = areaOf.get(id);
+    if (!place || found.has(id)) continue;
+    found.add(id);
+    for (const rings of polygons(e)) areas.push({ place, id, rings });
+  }
+}
+for (const id of areaOf.keys()) if (!found.has(id)) console.warn(`the area ${id} of ${areaOf.get(id)} is not in the OSM download`);
 
 mkdirSync('public/data', { recursive: true });
 // (the date of the OpenStreetMap data it is made from — the download's, not the day it was made: two machines
 // compare their cities by it; the oldest layer counts)
-const osmDate = ['buildings', 'parts', 'streets', 'rail', 'lifts', 'water', 'trees', 'vineyards', 'green'].map((n) => { try { return JSON.parse(readFileSync(`sources/osm/${n}.json`, 'utf8')).osm3s?.timestamp_osm_base; } catch { return null; } }).filter(Boolean).sort()[0] ?? null;
-const out = { source: '© OpenStreetMap contributors, ODbL', osmDate, buildings, streets, squares, rail, lifts, waterLines, waterAreas, green, trees };
+const osmDate = ['buildings', 'parts', 'streets', 'rail', 'lifts', 'water', 'trees', 'vineyards', 'green', 'cemeteries'].map((n) => { try { return JSON.parse(readFileSync(`sources/osm/${n}.json`, 'utf8')).osm3s?.timestamp_osm_base; } catch { return null; } }).filter(Boolean).sort()[0] ?? null;
+const out = { source: '© OpenStreetMap contributors, ODbL', osmDate, buildings, streets, squares, rail, lifts, waterLines, waterAreas, green, trees, areas };
 const json = JSON.stringify(out);
 writeFileSync('public/data/city.json', json);
 const byPlace = {}; for (const b of buildings) if (b.place) byPlace[b.place] = (byPlace[b.place] ?? 0) + 1;
 console.log(`buildings ${buildings.length} (outlines replaced by their parts: ${skippedOutlines}), places ${JSON.stringify(byPlace)}`);
-console.log(`streets ${streets.length}, squares ${squares.length}, rail ${rail.length}, lifts ${lifts.length}, water ${waterLines.length} lines + ${waterAreas.length} areas, green ${green.length}, trees ${trees.length}`);
+console.log(`streets ${streets.length}, squares ${squares.length}, rail ${rail.length}, lifts ${lifts.length}, water ${waterLines.length} lines + ${waterAreas.length} areas, green ${green.length}, trees ${trees.length}, areas of places ${areas.length}`);
 console.log(`public/data/city.json: ${(json.length / 1e6).toFixed(2)} MB`);

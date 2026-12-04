@@ -28,7 +28,7 @@ const watch = setInterval(() => chromeMemory(chrome, (gb) => {
 }), 3000);
 // and whatever happens, the whole run ends after a minute
 const t0 = Date.now(), stage = (what) => console.log(`${((Date.now() - t0) / 1000).toFixed(1)} s  ${what}`);
-setTimeout(() => { console.log('TOOK MORE THAN 75 s — stopping. memory, GB:', series.join(' ')); kill(); process.exit(3); }, 75_000);
+setTimeout(() => { console.log('TOOK MORE THAN 120 s — stopping. memory, GB:', series.join(' ')); kill(); process.exit(3); }, 120_000);
 const url = args.includes('--url') ? args[args.indexOf('--url') + 1] : null;
 const server = url ? { close: async () => {} } : await createServer({ server: { port: 5432, strictPort: true }, logLevel: 'silent', cacheDir: 'node_modules/.vite-tools' });
 if (!url) await server.listen();
@@ -39,7 +39,7 @@ try {
   let said = 0; // (only the first few complaints: a broken shader repeats itself hundreds of times)
   page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && said++ < 4) console.log(`[page ${m.type()}]`, m.text().slice(0, 600)); });
   stage('browser open'); await page.goto((url ?? 'http://localhost:5432/') + (args.includes('--without') ? `?without=${args[args.indexOf('--without') + 1]}` : '')); stage('page loaded');
-  await page.waitForFunction(() => window.lab, null, { timeout: 45_000, polling: 500 }); stage('city built');
+  await page.waitForFunction(() => window.lab, null, { timeout: 75_000, polling: 500 }); stage('city built'); // (the Windows laptop takes some 46 s to start the page)
   if (plan) { await page.evaluate((k) => lab.plan(k), plan); await page.waitForTimeout(4000); stage(`plan of ${plan} on the ground`); }
   const result = await page.evaluate(async (hide) => {
     lab.scene.traverse((o) => { if (hide.includes(o.name) || (hide.includes('outlines') && o.isLineSegments2)) o.visible = false; });

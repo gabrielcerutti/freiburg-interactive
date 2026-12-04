@@ -952,7 +952,7 @@ export default {
     ],
   },
   'stadtgarten': {
-    from: '909ba2bb', captionsFrom: 'bd5a4c27',
+    from: 'e6dd5e06', captionsFrom: 'bd5a4c27',
     name: 'Stadtgarten', localName: 'Parque de la ciudad',
     years: 'Abierto en 1888 · rehecho en 1948–1953 · pabellón de música 1969',
     text: [
@@ -972,6 +972,7 @@ export default {
       'que el rosedal y los bordes de piedra de las dos fuentes redondas son de 1953, cuando el parque se rehízo y se extendió sobre el terreno de la Festhalle',
       'que nada del parque de 1888–1944 está dibujado: su acuario, su pabellón de música y su fuente no tienen lugar en OpenStreetMap; en esos años los planos antiguos de debajo muestran el jardín',
       'el bombardeo de noviembre de 1944 destruyó el parque, pero figura como «dañado»: el visor dibuja una ruina como el casco sin techo de un edificio, y el único edificio aquí, el pabellón, se construyó en 1969',
+      'el terreno que se ilumina al elegir el lugar es el parque tal como lo traza OpenStreetMap hoy, en todos los años: en 1953 se amplió hacia el norte y en 1967 perdió una franja en el sur',
     ],
     captions: [
       'El pabellón de música de 1969 en abril de 2011, de costado: la cáscara del techo sube desde su esquina trasera baja hasta la esquina alta sobre los asientos, los casetones de su cara inferior pintados de azul, los muros detrás del escenario cubiertos de pintura, un estribo de hormigón que baja hacia el césped y, delante, las filas de bancos hundidas.',
@@ -1113,6 +1114,35 @@ export default {
       'Desde arriba en octubre de 2012: la fachada de las torres sobre los árboles de la Stühlinger Kirchplatz, una fuente delante, los tejados de la iglesia detrás de las torres y, a la derecha, el tranvía que sube hacia el puente.',
       '«Südöstliche Ansicht», la lámina del libro sobre los edificios de Friburgo de 1898: la iglesia recién terminada, en campo abierto — los chapiteles de las torres con dibujos de tejas vidriadas, los arbotantes sobre la nave lateral, el campanil y, al otro extremo, la sacristía.',
       'Las dos torres cubiertas de andamios el 11 de octubre de 1995, con el campanil entre ellas; delante, árboles, caravanas y una gran carpa.',
+    ],
+  },
+  'hauptfriedhof': {
+    from: '2625d722', captionsFrom: 'aea4efb0',
+    name: 'Hauptfriedhof', localName: 'Cementerio principal',
+    years: 'Abierto en 1872 · ampliado en 1894–1899 · crematorio 1914',
+    text: [
+      'El cementerio principal de Friburgo, 27 hectáreas en el sur del Brühl, trazado como un parque: desde la puerta de la Friedhofstraße una avenida recta lleva a la sala de la cúpula, y alrededor de ella los caminos se curvan entre los campos de tumbas. El primer cementerio de la ciudad estaba al norte de la catedral; en 1515 se trasladó a San Nicolás, en el arrabal de Neuburg, se perdió en 1678 con las fortificaciones de Vauban, y le siguió el Alter Friedhof. Cuando este se llenó, el nuevo cementerio se abrió el 1 de noviembre de 1872, entonces lejos de la ciudad, y en 1880 se amplió hacia el oeste.',
+      'En 1894 la ciudad compró 19,6 hectáreas del Tennenbacher Feld y llevó el cementerio a 27,1 hectáreas, su tamaño actual. La oficina de obras de la ciudad, bajo Rudolf Thoma y Mathias Stammnitz, construyó una nueva puerta, un arco de triunfo con tres pasos donde unos ángeles sostienen placas con los años 1894 y 1899, y la Einsegnungshalle, la sala para los funerales: un edificio con cúpula sobre una cruz griega, a la manera de las iglesias centrales del Renacimiento italiano, revestido de piedra, con la cúpula cubierta de cobre y 33 metros de alto hasta la cruz. Detrás estaban los depósitos de cadáveres y la vivienda del guarda. El libro sobre los edificios de la ciudad de 1898 dice que las obras se terminaron en el otoño de 1898; la Wikipedia alemana dice que la sala se consagró en 1899.',
+      'La capilla de la familia Mitscherlich llegó en 1901. El crematorio se discutió durante años y se aprobó el 6 de noviembre de 1912 por 56 votos contra 52; Thoma y Stammnitz lo construyeron en hormigón armado revestido de piedra artificial, como un templo romano con columnas metidas en sus muros, y empezó a funcionar el 15 de abril de 1914. El pebetero sobre su frontón delantero es el que queda de los dos; la chimenea estaba escondida bajo el otro.',
+      'El bombardeo del 27 de noviembre de 1944 destruyó el antiguo depósito de cadáveres, la sala de las criptas y la Magdalenenkapelle de 1905, y muchas tumbas; la sala y la capilla Mitscherlich quedaron dañadas. 1.664 muertos del bombardeo yacen delante de la sala, bajo un memorial consagrado el 27 de noviembre de 1958. Desde 1927, unos músicos de viento tocan villancicos delante de la sala en Nochebuena; solo después del bombardeo de 1944 y en 2020 no lo hicieron.',
+    ],
+    assumptions: [
+      'cada altura salvo los 33 metros de la sala hasta la cruz (el libro de 1898) y los 11 metros de la puerta (OpenStreetMap): las de la sala, leídas en la foto de 1898 y llevadas a sus 33 metros; las demás, de las fotos',
+      'la planta de la sala donde las partes de OpenStreetMap son toscas: las cuatro esquinas entre los brazos completadas como cuadrados',
+      'los edificios detrás de la sala: sus alturas y tejados (una mansarda sobre el edificio de servicio, como dice el libro de 1898; tejados a cuatro aguas y en pirámide sobre los depósitos)',
+      'la puerta: sus proporciones a lo largo del contorno de OpenStreetMap, de 10,5 metros — en la foto parece más ancha, unos 12 a 14 metros',
+      'el crematorio: la altura del podio, el número de columnas, la profundidad del pórtico (a partir de sus 35 metros cuadrados), las ventanas',
+      'las aberturas de cada edificio: dónde, cuántas y de qué tamaño',
+      'los colores, de las fotos; el cobre dibujado verde en todos los años, aunque en 1898 era nuevo y marrón',
+      'el terreno que se ilumina al elegir el lugar es el cementerio de hoy, dibujado desde 1898, cuando se terminó la ampliación; el cementerio más pequeño de 1872 a 1894 no está dibujado',
+      'no dibujados: los muros alrededor del cementerio, las tumbas, los ángeles de la puerta, los memoriales, los edificios de 1872 y la Magdalenenkapelle, que se perdieron en 1944',
+    ],
+    captions: [
+      'La Einsegnungshalle en mayo de 2014, vista al fondo de un camino entre los árboles: el brazo delantero con su puerta y sus ventanas de medio punto, y sobre las hojas la cúpula de cobre, su linterna y la cruz dorada.',
+      'Desde arriba en octubre de 2012: la cúpula de cobre verde y su linterna sobre el tambor octogonal con sus ventanas redondas, los tejados de cobre de los brazos, el porche con figuras sobre la puerta y, a la izquierda, el tejado de los edificios de detrás.',
+      'La puerta desde la calle en septiembre de 2007: el alto arco central bajo un frontón, los dos arcos laterales más bajos, columnas oscuras sobre pedestales y las dos parejas de ángeles que sostienen las placas con 1894 y 1899; a la izquierda, el muro de ladrillo del cementerio.',
+      'El crematorio en marzo de 2010: el pórtico de columnas acanaladas sobre su podio, la escalera que sube a él, las medias columnas del costado y el pebetero de tres patas sobre el frontón delantero.',
+      '«Leichen- und Einsegnungshalle», la lámina del libro sobre los edificios de Friburgo de 1898: la sala recién terminada, sobre terreno desnudo — los brazos bajo sus frontones, el portal bajo una ventana redonda, las esquinas más bajas, el tambor con sus ventanas redondas, la cúpula nervada, la linterna abierta y la cruz; a la izquierda, los edificios de detrás.',
     ],
   },
 };
