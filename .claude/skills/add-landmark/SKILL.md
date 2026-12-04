@@ -31,7 +31,8 @@ Read `CLAUDE.md` and the "Adding a landmark" part of `README.md` first. Models t
    to `build()` too); 2–3 photos in `src/places/photos.js` (public domain or Creative Commons only;
    `node tools/photo-search.mjs "…"` lists candidates). Then `npm run city`, `npm run photos`, and look at each
    downloaded picture before writing its caption.
-5. **Check**: `npm run check -- <key>` must pass everything; `npm run build`; screenshots from at least two sides
+5. **Check**: `npm run check -- <key>` must pass everything (`finite` failing means a measurement read off the outline
+   found nothing: `Math.max()` of an empty list is −Infinity); `npm run build`; screenshots from at least two sides
    and one with `--ink` (`node tools/shot.mjs`), looked at, and what looks wrong fixed (floating or buried pieces,
    holes, roofs poking through).
 6. **Translate**: an entry for the place in `src/text/de-places.js` and `es-places.js` (as the others: German name,

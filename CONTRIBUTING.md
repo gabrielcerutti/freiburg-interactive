@@ -246,7 +246,9 @@ a native speaker before it is published (the owner reads the Spanish, a German s
 
     npm run build
     npm run check-text          # the viewer's words and the landmarks in its three languages
-    npm run check -- <key>      # for every place you touched (all of them after regenerating data)
+    npm run check -- <key>      # for every place you touched (all of them after regenerating data): it builds, every
+                                # vertex is a number (one NaN blanks the screen when the place is picked), the budget,
+                                # the coordinates, the sources
     node tools/pace.mjs         # frame time and memory; prints a shader error if there is one
     node tools/shot.mjs out.png --view x,y,z,tx,ty,tz [--plan 1920] [--ink] [--select <key>]
 

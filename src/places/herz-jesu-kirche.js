@@ -181,7 +181,10 @@ export function build(kit, parts) {
   const ridge = NAVE.eaves + NAVE.roof;
   // the roofs of the nave and the transept, crossing at the same ridge, and their gables (the viewer's own roof on
   // OSM's cross-shaped part comes out nearly flat): the nave from the front to the choir's tent roof
-  const naveW = Math.max(...nave.filter(([x, z]) => x > 5 && x < ax0 - 1 && Math.abs(z) < 8).map(([, z]) => Math.abs(z)));
+  // (the nave's half-width: its outline's corners where the nave meets the towers and the transept, 4 to 8 m off the axis)
+  const naveSides = nave.filter(([x, z]) => x > 1 && x < ax0 + 1 && Math.abs(z) > 4 && Math.abs(z) < 8).map(([, z]) => Math.abs(z));
+  if (!naveSides.length) throw new Error('Herz-Jesu-Kirche: the sides of the nave were not found in its OSM part');
+  const naveW = naveSides.reduce((a, b) => a + b, 0) / naveSides.length;
   const choirX = span(part(ID.choir).rings[0].map(local), 0)[0];
   const roof = (half, ov = 0.5, t = 0.3) => { const sl = NAVE.roof / half, y = NAVE.eaves - ov * sl; return [[-half - ov, y], [0, ridge], [half + ov, y], [half + ov, y - t], [0, ridge - t * Math.sqrt(1 + sl * sl)], [-half - ov, y - t]]; };
   const gableOf = (half) => [[-half, NAVE.eaves - 0.01], [half, NAVE.eaves - 0.01], [0, ridge - 0.05]];
@@ -196,7 +199,7 @@ export function build(kit, parts) {
   T.cylinder(0.08, 1.2, xc, TURRET.cross - 1.2, 0, COPPER, 4);
 
   // 6. the nave's windows over the aisles, and the aisles' windows, between the towers and the transept
-  const naveHalf = Math.max(...nave.filter(([x, z]) => x > 5 && x < ax0 - 1 && Math.abs(z) < 8).map(([, z]) => Math.abs(z)));
+  const naveHalf = naveW;
   const aisleOut = Math.max(...part(ID.aisles[0]).rings[0].map(local).map(([, z]) => Math.abs(z)));
   for (let x = 6.5; x < ax0 - 1.5; x += 4.6) for (const [na, s] of [[-R, 1], [R, -1]]) {
     opening(T, 1.5, 4.2, na, x, AISLE.top + 0.8, s * naveHalf, 0.3);

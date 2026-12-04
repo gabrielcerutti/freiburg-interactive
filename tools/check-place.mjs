@@ -1,6 +1,7 @@
 // Checks a hand-made place against what it says about itself (its PLACE, in src/places/<key>.js):
 //   npm run check -- muenster
 // - it builds without errors, in Node, from public/data/city.json;
+// - every vertex has a finite position (one NaN blanks the screen when the place is picked);
 // - its size is within budget (25,000 vertices for a building, 90,000 for a group: src/kit.js), its pieces of some
 //   years (kit.during) counted with it;
 // - its coordinates (from a source other than OSM) fall within 90 m of the OSM footprint it draws on;
@@ -35,6 +36,8 @@ catch (e) { check('builds', false, e.message); }
 if (kit) {
   const meshers = [kit.mesher, ...kit.periods.map((p) => p.mesher)];
   const n = meshers.reduce((s, m) => s + m.vertices, 0), max = BUDGET[PLACE.kind] ?? BUDGET.building;
+  const bad = meshers.reduce((s, m) => s + m.pos.filter((v) => !Number.isFinite(v)).length, 0);
+  check('finite', bad === 0, bad ? `${bad.toLocaleString('en')} coordinates are not numbers` : 'every vertex is a number');
   check('budget', n <= max, `${n.toLocaleString('en')} of ${max.toLocaleString('en')} vertices`);
 
   const pts = parts.flatMap((b) => b.rings[0]);
