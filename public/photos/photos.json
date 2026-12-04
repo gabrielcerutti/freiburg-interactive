@@ -1490,5 +1490,129 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Schlossbergbahn_von_unten_-_W134Nr.084026c_-_Willy_Pragher.jpg"
   }
+ ],
+ "augustinermuseum": [
+  {
+   "src": "photos/augustinermuseum-1.webp",
+   "width": 1280,
+   "height": 958,
+   "caption": "The front on the Augustinerplatz on 8 April 2006, during the renovation («trotz Umbau geöffnet»): on the left the church’s gable with its oval windows and its arched door, then the yellow convent wing with three rows of framed windows, barred on the ground floor, and its dormers, and on the right the taller corner pavilion.",
+   "author": "Joergens.mi",
+   "date": "2006-04-08 11:33:43",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Bild-Augustiner_Museum_Freiburg_2006.04.08_01.JPG"
+  },
+  {
+   "src": "photos/augustinermuseum-2.webp",
+   "width": 1280,
+   "height": 848,
+   "caption": "The same front in 2013, after the first stage of the renovation: the plain light entrance block of 2010 now stands before the church’s gable, the convent wing and its pavilion are unchanged, and the pavilion carries a banner of the museum.",
+   "author": "user:joergens.mi",
+   "date": "2013-06-08 11:52:36",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Augustiner_Museum_(Freiburg)_jm9384.jpg"
+  },
+  {
+   "src": "photos/augustinermuseum-3.webp",
+   "width": 1280,
+   "height": 1707,
+   "caption": "The church’s north wall on the Salzstraße in 2019, its pavement closed because pieces of the facade had fallen: the tall round-headed windows with round windows above them, a small pointed window low down, and the tram lines in the street.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2019-09-01 14:33",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Augustinermuseum_in_Freiburg,_Gehweg_gesperrt_wegen_herabgefallener_Fassadenteile.jpg"
+  },
+  {
+   "src": "photos/augustinermuseum-4.webp",
+   "width": 330,
+   "height": 371,
+   "caption": "The church as the city theatre in 1910, its last year as one (the date the German Wikipedia gives the picture): the long side with its round windows and an iron fire escape, the rose window in the gable, and the entrance building with its arcades on the corner of the street.",
+   "author": "Georg Röbcke",
+   "date": "1910",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Augustinereremitenkirche_als_Stadttheater.jpg"
+  },
+  {
+   "src": "photos/augustinermuseum-5.webp",
+   "width": 500,
+   "height": 759,
+   "caption": "The old town from the air in 1971, from the west, photographed by Willy Pragher: in the middle the church’s light gable and the convent wing on the Augustinerplatz, then a car park; up to the right the Schwabentor, and at the top the wood of the Schlossberg.",
+   "author": "Willy Pragher",
+   "date": "4 August 1971",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg-_Schusterstra%C3%9Fe_und_Salzstra%C3%9Fe_mit_Schwabentor,_Augustinermuseum,_von_Westen_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._088029a.jpg"
+  }
+ ],
+ "konzerthaus": [
+  {
+   "src": "photos/konzerthaus-1.webp",
+   "width": 1280,
+   "height": 851,
+   "caption": "The west front in the evening light: on the left the granite corner, then the thin underside of the Stadtloggia on its slender round columns, each with a dish at its head; under it the glass front of two storeys and the large drum, a cone-shaped sculpture on the forecourt, and on the right the hotel.",
+   "author": "Étienne Winkelmuller, edited by Takuro Kato",
+   "date": "2006-03-14",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Konzerthaus_-_Westfront.jpg"
+  },
+  {
+   "src": "photos/konzerthaus-2.webp",
+   "width": 1280,
+   "height": 720,
+   "caption": "From the air on 15 April 2007: the low flat-roofed body with its round roof lights, the white great hall rising from it, the large drum as a ring round a lower middle, the small drum behind, and the canopy on its columns reaching out over the forecourt; on the right the hotel, and at the bottom a bridge with the street on it.",
+   "author": "Luftfahrer",
+   "date": "2007-04-15",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Konzerthaus_von_oben.jpg"
+  },
+  {
+   "src": "photos/konzerthaus-3.webp",
+   "width": 1280,
+   "height": 853,
+   "caption": "The point of the Stadtloggia from below: its two edges meeting high over the forecourt, the columns under it, the drum’s pale wall behind them, and on the right the long wall of the hotel.",
+   "author": "Takuro Kato",
+   "date": "2006-03-14",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Konzerthaus_-_Stadtloggia_%C3%9Cberblick.jpg"
+  },
+  {
+   "src": "photos/konzerthaus-4.webp",
+   "width": 1280,
+   "height": 803,
+   "caption": "The north front, with tram rails in the street before it: square piers of grey-pink granite on the ground floor, two rows of windows above them, and the edge of the canopy at the top.",
+   "author": "Takuro Kato",
+   "date": "2006-03-14",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Konzerthaus_-_Kolonnadenbau_(1).jpg"
+  },
+  {
+   "src": "photos/konzerthaus-5.webp",
+   "width": 1280,
+   "height": 791,
+   "caption": "Looking across the railway on 31 July 2015, from the terrace of the bicycle station: the Konzerthaus with its canopy, columns and drum, the hotel beside it, the blue Wiwilíbrücke on the right, and the wooded hills behind the town.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2015-07-31 18:46:06",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Blick_von_der_Radstation_in_Freiburg_auf_Konzerthaus_mit_Hotel,_rechts_die_Wiwil%C3%ADbr%C3%BCcke.jpg"
+  }
  ]
 }

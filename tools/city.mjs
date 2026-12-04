@@ -17,7 +17,7 @@
 // Data © OpenStreetMap contributors, ODbL.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { toWorld } from '../src/geo.js';
-import { PLACE_OSM } from '../src/places/osm-ids.js';
+import { PLACE_OSM, KEEP_OUTLINE } from '../src/places/osm-ids.js';
 import { resolve } from '../src/buildings.js';
 
 const read = (name) => JSON.parse(readFileSync(`sources/osm/${name}.json`, 'utf8')).elements;
@@ -109,7 +109,7 @@ for (const e of outlines) {
     // does any part sit inside this outline? then the parts stand in for it
     const outer = rings[0];
     const hasParts = partPolys.some((p) => inside(outer, ...p.c));
-    if (hasParts) { skippedOutlines++; continue; }
+    if (hasParts && !(place && KEEP_OUTLINE.has(`${e.type[0]}${e.id}`))) { skippedOutlines++; continue; } // (a place may keep it: osm-ids.js)
     add(e, rings, place);
   }
 }

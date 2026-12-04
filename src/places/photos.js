@@ -3,6 +3,8 @@
 // licence and source). Only public-domain and Creative Commons files: the tool refuses anything else.
 // A caption says what is in the picture and nothing the picture or its Commons page does not show.
 // `crop`: [left, top, width, height] as fractions of the picture, for a stereo card or a mount to trim.
+// `author`, `date`: only for a file whose page names them in plain text, outside Commons' information template (which
+// is where the tool reads them): copied from that page (a date as YYYY-MM-DD, as Commons gives it). Commons' own metadata wins where it has any.
 export const PHOTOS = {
   muenster: [
     { file: 'File:The cathedral, Freiburg, Baden, Germany, ca. 1895.jpg', caption: 'The Münster above the roofs of the old town, with the plain behind. Photochrom print, about 1895–1900.' },
@@ -197,5 +199,19 @@ export const PHOTOS = {
     { file: 'File:Talstation der Schlossbergbahn mit Kiosk im Freiburger Stadtgarten 4.jpg', caption: 'The valley station in the Stadtgarten in July 2015: the grey concrete building of 1968 with «SCHLOSSBERG-BAHN» in letters on it, a row of glass blocks and a planted roof, and the kiosk under its blue awning, with people sitting in front.' },
     { file: 'File:Landappbw 1000406 1823 Seilbahn Schlossbergbahn Freiburg.jpg', caption: 'Building the inclined lift, photographed in June 2008 according to Wikimedia Commons: the steel posts braced in pairs, the girder climbing the cleared slope, a worker walking up it, and the upper station under scaffolding.' },
     { file: 'File:Freiburg Schlossbergbahn von unten - W134Nr.084026c - Willy Pragher.jpg', caption: 'The cable car that came before it, on 8 August 1968, photographed by Willy Pragher: its small gondolas on the ropes, the steel lattice pylons up the hill, and people waiting at the entrance below.' },
+  ],
+  'augustinermuseum': [
+    { file: 'File:Bild-Augustiner Museum Freiburg 2006.04.08 01.JPG', caption: 'The front on the Augustinerplatz on 8 April 2006, during the renovation («trotz Umbau geöffnet»): on the left the church’s gable with its oval windows and its arched door, then the yellow convent wing with three rows of framed windows, barred on the ground floor, and its dormers, and on the right the taller corner pavilion.' },
+    { file: 'File:Augustiner Museum (Freiburg) jm9384.jpg', caption: 'The same front in 2013, after the first stage of the renovation: the plain light entrance block of 2010 now stands before the church’s gable, the convent wing and its pavilion are unchanged, and the pavilion carries a banner of the museum.' },
+    { file: 'File:Augustinermuseum in Freiburg, Gehweg gesperrt wegen herabgefallener Fassadenteile.jpg', caption: 'The church’s north wall on the Salzstraße in 2019, its pavement closed because pieces of the facade had fallen: the tall round-headed windows with round windows above them, a small pointed window low down, and the tram lines in the street.' },
+    { file: 'File:Augustinereremitenkirche als Stadttheater.jpg', caption: 'The church as the city theatre in 1910, its last year as one (the date the German Wikipedia gives the picture): the long side with its round windows and an iron fire escape, the rose window in the gable, and the entrance building with its arcades on the corner of the street.' },
+    { file: 'File:Freiburg- Schusterstraße und Salzstraße mit Schwabentor, Augustinermuseum, von Westen - LABW - Staatsarchiv Freiburg W 134 Nr. 088029a.jpg', caption: 'The old town from the air in 1971, from the west, photographed by Willy Pragher: in the middle the church’s light gable and the convent wing on the Augustinerplatz, then a car park; up to the right the Schwabentor, and at the top the wood of the Schlossberg.' },
+  ],
+  'konzerthaus': [
+    { file: 'File:Konzerthaus - Westfront.jpg', author: 'Étienne Winkelmuller, edited by Takuro Kato', date: '2006-03-14', caption: 'The west front in the evening light: on the left the granite corner, then the thin underside of the Stadtloggia on its slender round columns, each with a dish at its head; under it the glass front of two storeys and the large drum, a cone-shaped sculpture on the forecourt, and on the right the hotel.' },
+    { file: 'File:Freiburg Konzerthaus von oben.jpg', caption: 'From the air on 15 April 2007: the low flat-roofed body with its round roof lights, the white great hall rising from it, the large drum as a ring round a lower middle, the small drum behind, and the canopy on its columns reaching out over the forecourt; on the right the hotel, and at the bottom a bridge with the street on it.' },
+    { file: 'File:Konzerthaus - Stadtloggia Überblick.jpg', author: 'Takuro Kato', date: '2006-03-14', caption: 'The point of the Stadtloggia from below: its two edges meeting high over the forecourt, the columns under it, the drum’s pale wall behind them, and on the right the long wall of the hotel.' },
+    { file: 'File:Konzerthaus - Kolonnadenbau (1).jpg', author: 'Takuro Kato', date: '2006-03-14', caption: 'The north front, with tram rails in the street before it: square piers of grey-pink granite on the ground floor, two rows of windows above them, and the edge of the canopy at the top.' },
+    { file: 'File:Blick von der Radstation in Freiburg auf Konzerthaus mit Hotel, rechts die Wiwilíbrücke.jpg', caption: 'Looking across the railway on 31 July 2015, from the terrace of the bicycle station: the Konzerthaus with its canopy, columns and drum, the hotel beside it, the blue Wiwilíbrücke on the right, and the wooded hills behind the town.' },
   ],
 };

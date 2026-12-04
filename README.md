@@ -3,9 +3,9 @@
 Freiburg im Breisgau in 3D, in the browser — the old town, the Wiehre south of the Dreisam, the
 Stühlinger west of the railway and beyond it Haslach, Weingarten, Betzenhausen, the Rieselfeld and Sankt Georgen, Herdern, Zähringen and the Mooswald to the north, the Oberau, the Waldsee and Littenweiler to the east and the Lorettoberg to the south: every building from OpenStreetMap with its roof, the streets, the
 Bächle, the tram and OSM's trees on the ground, and landmarks modelled by hand: the Münster, the Martinstor, the
-Schwabentor and the Breisacher Tor, the Historisches Kaufhaus and the Kornhaus, the two town halls and Sankt Martin, the Haus zum Walfisch, the Adelhauser Kirche, the Colombischlössle, the Theater, the university's
+Schwabentor and the Breisacher Tor, the Historisches Kaufhaus and the Kornhaus, the two town halls and Sankt Martin, the Haus zum Walfisch, the Adelhauser Kirche, the Augustinermuseum in its former monastery, the Colombischlössle, the Theater, the university's
 church and Alte Universität, its Kollegiengebäude I, II and III and its library, the Ganter brewery, the Hauptbahnhof (its three buildings, each at its
-years), the Stadtgarten and its music pavilion, the Schlossbergbahn up the hill, on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
+years) and the Konzerthaus beside it, the Stadtgarten and its music pavilion, the Schlossbergbahn up the hill, on the Schlossberg the tower, the Kastaniengarten and the Bismarckturm, and in the Wiehre the Johanneskirche, the Christuskirche,
 the Alter Wiehrebahnhof, the Wasserschlössle, the Hildaturm and the Lorettokapelle, and further out the Seeparkturm, the Gaskugel, the Dreisamstadion and the Europa-Park Stadion. Two looks — colour, and an ink engraving.
 
     npm install
@@ -123,7 +123,9 @@ screenshots (`node tools/shot.mjs`).
    `pyramid`, `prism`, `beam` and `put` (any three.js geometry), all in the place's own metres.
 3. List its outline in `src/places/osm-ids.js` and its module in `src/places/index.js`, then `npm run city`
    (and `npm run ages`, so the timeline knows the ground is taken). A landmark OSM maps as a point and not as a
-   building (the Schlossbergturm) lists nothing and places itself at its coordinates.
+   building (the Schlossbergturm) lists nothing and places itself at its coordinates. An outline with building:parts
+   inside reaches the place only as its parts; if they cover just some of the building (the Konzerthaus: the halls,
+   not the foyers), name the outline in `KEEP_OUTLINE` in the same file and it comes along as well.
    If it was not always there, give `PLACE.since` (the year, with its source): the timeline puts it away before.
    If it stood in 1944, say what the air raid of 27 November 1944 did to it, with the source:
    `PLACE.war = { state: 'ruin' | 'damaged' | 'spared', rebuilt: year | null, source }`. A `'ruin'` is drawn as a

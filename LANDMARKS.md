@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 24 of them made.
+districts, 26 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -41,7 +41,7 @@ On the map.
 | ⬜ | Adelhauser Neukloster | building |  | [r1344740](https://www.openstreetmap.org/relation/1344740) | [Q1774921](https://www.wikidata.org/wiki/Q1774921) |
 | ⬜ | Amt für Kinder, Jugend und Familie | public |  | [w23226924](https://www.openstreetmap.org/way/23226924) | [Q1478047](https://www.wikidata.org/wiki/Q1478047) |
 | ✅ | Archäologisches Museum Colombischlössle (`colombischloessle`) | museum |  | [w146291591](https://www.openstreetmap.org/way/146291591) | [Q329255](https://www.wikidata.org/wiki/Q329255) |
-| ⬜ | Augustinermuseum | museum |  | [r6944](https://www.openstreetmap.org/relation/6944) | [Q542932](https://www.wikidata.org/wiki/Q542932) |
+| ✅ | Augustinermuseum (`augustinermuseum`) | museum |  | [r6944](https://www.openstreetmap.org/relation/6944) | [Q542932](https://www.wikidata.org/wiki/Q542932) |
 | ⬜ | Basler Hof | public |  | [r1440149](https://www.openstreetmap.org/relation/1440149) | [Q810403](https://www.wikidata.org/wiki/Q810403) |
 | ⬜ | Berthold-Schwarz-Brunnen | attraction |  | [w42021058](https://www.openstreetmap.org/way/42021058) | [Q113140735](https://www.wikidata.org/wiki/Q113140735) |
 | ⬜ | Bertoldsbrunnen | attraction |  | [r1721741](https://www.openstreetmap.org/relation/1721741) | [Q828351](https://www.wikidata.org/wiki/Q828351) |
@@ -59,7 +59,7 @@ On the map.
 | ✅ | Historisches Kaufhaus (`kaufhaus`) | building |  | [w767726339](https://www.openstreetmap.org/way/767726339) | [Q1520195](https://www.wikidata.org/wiki/Q1520195) |
 | ✅ | Kollegiengebäude II (`kollegiengebaeude-2`) | university | 1961 | [w273332423](https://www.openstreetmap.org/way/273332423) | [Q119444544](https://www.wikidata.org/wiki/Q119444544) |
 | ⬜ | Konviktskirche | church |  | [w100669477](https://www.openstreetmap.org/way/100669477) | [Q107509263](https://www.wikidata.org/wiki/Q107509263) |
-| ⬜ | Konzerthaus Freiburg | theatre | 1996 | [w17062362](https://www.openstreetmap.org/way/17062362) | [Q1783684](https://www.wikidata.org/wiki/Q1783684) |
+| ✅ | Konzerthaus Freiburg (`konzerthaus`) | theatre | 1996 | [w17062362](https://www.openstreetmap.org/way/17062362) | [Q1783684](https://www.wikidata.org/wiki/Q1783684) |
 | ✅ | Kornhaus (`kornhaus`) | building |  | [w32657103](https://www.openstreetmap.org/way/32657103) | [Q1784546](https://www.wikidata.org/wiki/Q1784546) |
 | ⬜ | Kronenbrücke | bridge |  | [r7398280](https://www.openstreetmap.org/relation/7398280) | [Q19288376](https://www.wikidata.org/wiki/Q19288376) |
 | ⬜ | Kunstverein Freiburg | apartments |  | [w98941977](https://www.openstreetmap.org/way/98941977) | [Q1792667](https://www.wikidata.org/wiki/Q1792667) |

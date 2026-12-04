@@ -27,7 +27,8 @@ Read `CLAUDE.md` and the "Adding a landmark" part of `README.md` first. Models t
    right at every stop of the timeline; a building replaced by a different one is a separate place.
 4. **Register it**: import and LAST entry in `PLACES` (`src/places/index.js`); its OSM outlines in
    `src/places/osm-ids.js` (the outline's id, `building=*`: its building:parts come with it; a part's own id tags
-   nothing); 2–3 photos in `src/places/photos.js` (public domain or Creative Commons only;
+   nothing; if the parts cover only some of the building, add the outline to `KEEP_OUTLINE` there and it comes
+   to `build()` too); 2–3 photos in `src/places/photos.js` (public domain or Creative Commons only;
    `node tools/photo-search.mjs "…"` lists candidates). Then `npm run city`, `npm run photos`, and look at each
    downloaded picture before writing its caption.
 5. **Check**: `npm run check -- <key>` must pass everything; `npm run build`; screenshots from at least two sides

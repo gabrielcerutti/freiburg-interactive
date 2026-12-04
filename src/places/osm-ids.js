@@ -3,6 +3,11 @@
 // what to draw with them. Kept apart from the place files so the Node tools can read it without loading three.js.
 // List OUTLINES (building=*), never the ids of building:parts: a part is tagged only through the outline it lies in,
 // so a place that lists its parts alone gets nothing («OSM parts missing from city.json» after `npm run city`).
+// An outline with building:parts inside it is normally left out of city.json (the parts stand in for it). A place that
+// needs the outline as well — because its parts cover only some of the building — names it in KEEP_OUTLINE: the
+// outline then comes to its build() with the parts, as a building of its own (its `type` is the outline's building=*).
+export const KEEP_OUTLINE = new Set(['w17062362']);
+
 export const PLACE_OSM = {
   // "Münster Unserer Lieben Frau", https://www.openstreetmap.org/way/110404213
   muenster: ['w110404213'],
@@ -103,4 +108,10 @@ export const PLACE_OSM = {
   // (ways 1026558707, 220410904 and 1026558706, inside the station area way 1026558704); on the hill, «Bergstation
   // Schlossbergbahn» (way 281013904). The track is not a building: it comes through city.json's `lifts`.
   'schlossbergbahn': ['w1026558707', 'w220410904', 'w1026558706', 'w281013904'],
+  // «Augustinermuseum» (https://www.openstreetmap.org/relation/6944, building=civic): the whole former monastery, one
+  // outline with its two courtyards; the model cuts it into church, choir and wings by hand.
+  'augustinermuseum': ['r6944'],
+  // «Konzerthaus Freiburg» (https://www.openstreetmap.org/way/17062362, building=civic; kept with its parts: KEEP_OUTLINE)
+  // and the Stadtloggia over its forecourt (https://www.openstreetmap.org/way/291536369, building=roof).
+  'konzerthaus': ['w17062362', 'w291536369'],
 };

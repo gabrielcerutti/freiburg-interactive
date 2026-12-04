@@ -82,8 +82,8 @@ for (const p of all) {
   if (!p.caption) console.warn(`NO CAPTION  ${name}  (${p.file})`);
   (out[p.key] ??= []).push({
     src: `photos/${name}.webp`, width: done.width, height: done.height, caption: p.caption,
-    author: strip(m.Artist?.value).replace(/Unknown authorUnknown author/, 'Unknown author') || 'Unknown author',
-    date: strip(m.DateTimeOriginal?.value).replace(/date QS:.*$/, '').replace(/^Taken on /, ''),
+    author: strip(m.Artist?.value).replace(/Unknown authorUnknown author/, 'Unknown author') || p.author || 'Unknown author',
+    date: strip(m.DateTimeOriginal?.value).replace(/date QS:.*$/, '').replace(/^Taken on /, '') || p.date || '',
     licence, licenceUrl: m.LicenseUrl?.value ?? null, cropped: Boolean(p.crop),
     page: ii.descriptionurl,
   });
