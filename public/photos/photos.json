@@ -1912,5 +1912,179 @@
    "cropped": false,
    "page": "https://commons.wikimedia.org/wiki/File:Freiburg_im_Breisgau-_Blick_von_der_Salzstra%C3%9Fe_auf_den_Augustinerplatz_-_LABW_-_Staatsarchiv_Freiburg_W_140_Nr._13177.jpeg"
   }
+ ],
+ "kronenbruecke": [
+  {
+   "src": "photos/kronenbruecke-1.webp",
+   "width": 1280,
+   "height": 670,
+   "caption": "The iron bridge before the Friedrichsbrücke, about 1898: a lattice girder on stone abutments over the Dreisam, an iron railing with lamps at its ends, men in hats along it, and large villas behind.",
+   "author": "Unknown author",
+   "date": "circa 1898",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Gartenstra%C3%9Fe_Bridge.jpg"
+  },
+  {
+   "src": "photos/kronenbruecke-2.webp",
+   "width": 1280,
+   "height": 960,
+   "caption": "The railing of the old Friedrichsbrücke, now on the Schnewlinbrücke, in January 2015: chestnut and oak branches in silver-painted iron, and a dragon with a curled tail at its end.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2015-01-06 10:58:02",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Schnewlinbr%C3%BCcke_%C3%BCber_die_Dreisam_und_B_31a_in_Freiburg,_Jugendstilgel%C3%A4nder_mit_Drache_3.jpg"
+  },
+  {
+   "src": "photos/kronenbruecke-3.webp",
+   "width": 1280,
+   "height": 960,
+   "caption": "The oval double bridge in March 2013: a railing round the oval opening over the river, the carriageway round it, and an office building with a glass tower behind.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2013-03-01 12:28:27",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Kronenbr%C3%BCcke_in_Freiburg_(6).jpg"
+  },
+  {
+   "src": "photos/kronenbruecke-4.webp",
+   "width": 1280,
+   "height": 1707,
+   "caption": "The new bridge from below in August 2018: the long opening between its two concrete decks, their railings, two masts for the tram wires, and the steel struts under the deck.",
+   "author": "Andreas Schwarzkopf",
+   "date": "2018-08-26 13:36",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:2018-08-26,_Neubau_der_Freiburger_Kronenbr%C3%BCcke,_die_-_im_Vergleich_zur_alten_Br%C3%BCcke_-_schmalere_Licht%C3%B6ffnung.jpg"
+  },
+  {
+   "src": "photos/kronenbruecke-5.webp",
+   "width": 1280,
+   "height": 618,
+   "caption": "The new bridge on the night of 24 December 2018: its lamp posts lit blue along the railing, the lanes and arrows of the road, and traffic lights beyond.",
+   "author": "Joergens.mi",
+   "date": "2018-12-24 22:48:56",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Kronenbr%C3%BCcke_(Freiburg_im_Breisgau)_jm89818_02.jpg"
+  }
+ ],
+ "schwabentorbruecke": [
+  {
+   "src": "photos/schwabentorbruecke-1.webp",
+   "width": 1280,
+   "height": 753,
+   "caption": "The bridge towards the Schwabentor in May 2012: Malterer’s statue on its red pedestal, the small fountain house with its green spire, the railing with its coats of arms, the white tower with its red roof and green lantern, and Albertus Magnus on the right; the Schwabentor at the end of the street.",
+   "author": "user:joergens.mi",
+   "date": "2012-05-20 10:38:16",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Schwabentorbr%C3%BCcke_(Freiburg_im_Breisgau)_7843.jpg"
+  },
+  {
+   "src": "photos/schwabentorbruecke-2.webp",
+   "width": 1280,
+   "height": 1657,
+   "caption": "The north tower and the fountain house from the river in May 2012: the white shaft on its stepped base of red sandstone, the corbelled arches, the tiled roof and the copper lantern, and the crenellated wall with the little turret at its end.",
+   "author": "user:joergens.mi",
+   "date": "2012-05-20 10:50:24",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Schwabentorbr%C3%BCcke_(Freiburg_im_Breisgau)_7917.jpg"
+  },
+  {
+   "src": "photos/schwabentorbruecke-3.webp",
+   "width": 1280,
+   "height": 874,
+   "caption": "From the east in May 2012: the round crenellated south tower on the left, the concrete side of the bridge over the Dreisam with plants along it, the white north tower behind, and a statue at each end.",
+   "author": "user:joergens.mi",
+   "date": "2012-05-20 10:33:25",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Schwabentorbr%C3%BCcke_(Freiburg_im_Breisgau)_7804.jpg"
+  },
+  {
+   "src": "photos/schwabentorbruecke-4.webp",
+   "width": 960,
+   "height": 800,
+   "caption": "Malterer’s statue in 1899: the knight in helmet and mail with a kneeling figure at his feet, on a tall pedestal, a tower with a lantern behind, people walking a dog, and a horse tram on the right.",
+   "author": "Hermann Dischler",
+   "date": "1899",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Schwabentorbr%C3%BCcke_1899.jpg"
+  },
+  {
+   "src": "photos/schwabentorbruecke-5.webp",
+   "width": 1280,
+   "height": 709,
+   "caption": "The new bridge in the book «Freiburg im Breisgau. Die Stadt und ihre Bauten» of 1898: the railing with its coats of arms on both sides, the tower with its lantern and the crenellated river wall on the left, a statue and the round south tower on the right, the hills behind.",
+   "author": "Various authors",
+   "date": "",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_Bauten_b_124.jpg"
+  }
+ ],
+ "zum-roten-baeren": [
+  {
+   "src": "photos/zum-roten-baeren-1.webp",
+   "width": 1280,
+   "height": 1009,
+   "caption": "The front in November 2008: three storeys painted red with grey diamonds and crests dated 1358, 1444, 1641, 1651 and 1685, «HOTEL BÄREN WEIN- UND BIERSTUBEN» over the ground floor, the gateway on the right with the golden bear above it, and dormers in the roof.",
+   "author": "joergens.mi",
+   "date": "2008-11-22",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Hotel_B%C3%A4ren_Freiburg.JPG"
+  },
+  {
+   "src": "photos/zum-roten-baeren-2.webp",
+   "width": 1280,
+   "height": 1707,
+   "caption": "From the street in June 2025: the painted front between its neighbours, red geraniums at the windows, and the steep roof with its two rows of dormers.",
+   "author": "JoachimKohler-HB",
+   "date": "2025-06-02 11:33:01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Hotel_B%C3%A4ren,_Oberlinden_12_in_Freiburg_im_Br._(2025).jpg"
+  },
+  {
+   "src": "photos/zum-roten-baeren-3.webp",
+   "width": 330,
+   "height": 478,
+   "caption": "The sign in June 1963: the golden bear on a wrought-iron bracket over the words «Ältester Gasthof Deutschlands», two lanterns marked «Bären», and the painted front with a crest dated 1685.",
+   "author": "Roger W from Sarasota, Florida, U.S.A.",
+   "date": "1963-06-27 00:00",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Freiburg_-_Hotel_B%C3%A4ren_(2498639292).jpg"
+  },
+  {
+   "src": "photos/zum-roten-baeren-4.webp",
+   "width": 1280,
+   "height": 853,
+   "caption": "In the cellar on the open-monument day of September 2003: medieval walls of rubble and brick, an arch, and visitors on a guided tour.",
+   "author": "James Steakley",
+   "date": "2003-09-21",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "cropped": false,
+   "page": "https://commons.wikimedia.org/wiki/File:Keller,_Zum_roten_B%C3%A4ren_Freiburg_-_2.jpg"
+  }
  ]
 }

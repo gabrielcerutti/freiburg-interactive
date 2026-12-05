@@ -60,7 +60,13 @@ const inside = (r, x, y) => { let c = false; for (let i = 0, j = r.length - 1; i
 const districts = data.districts.filter((d) => d.tags?.name).map((d) => { const rings = ringsOf(d); return { name: d.tags.name, level: Number(d.tags.admin_level), rings, size: rings.reduce((s, r) => s + area(r), 0) }; });
 const at = (lon, lat, level) => districts.filter((d) => d.level === level && d.rings.some((r) => inside(r, lon, lat))).sort((a, b) => a.size - b.size)[0]?.name;
 
-const done = new Map(Object.entries(PLACE_OSM).flatMap(([key, ids]) => ids.map((id) => [id, key])));
+// A place is made when its outlines (PLACE_OSM) or its own OSM id (PLACE.osm: a tower placed at coordinates, a
+// stadium drawn by hand) is the candidate's.
+const { PLACES } = await import('../src/places/index.js');
+const done = new Map([
+  ...Object.entries(PLACE_OSM).flatMap(([key, ids]) => ids.map((id) => [id, key])),
+  ...PLACES.flatMap(({ PLACE: p }) => [p.osm].flat().filter((id) => typeof id === 'string').map((id) => [id, p.key])),
+]);
 const TOWERS = new Set(['tower', 'water_tower', 'reservoir_covered', 'bridge']);
 const KIND = (t) => (t.historic && t.historic !== 'yes' ? t.historic : null) ?? (t.amenity === 'place_of_worship' ? 'church' : null) ?? (t.building && t.building !== 'yes' ? t.building : null) ?? (TOWERS.has(t.man_made) ? t.man_made : null) ?? t.tourism ?? t.amenity ?? 'building';
 const groups = new Map(), seen = new Set();
@@ -120,7 +126,6 @@ console.log(`LANDMARKS.md: ${total} places in ${order.length} districts, ${made}
 // The district of each hand-made place, for the viewer's list of landmarks (src/main.js): read from the same OSM
 // boundaries at the place's own coordinates (PLACE.coordinates, from a source that is not OSM).
 // public/data/districts.json: { key: name }, the name as the headings of LANDMARKS.md give it.
-const { PLACES } = await import('../src/places/index.js');
 const where = {};
 for (const { PLACE: p } of PLACES) {
   if (!p.coordinates) { console.warn(`${p.key}: no coordinates, no district`); continue; }

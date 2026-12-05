@@ -226,8 +226,8 @@ const green = greens.flatMap((e) => polygons(e).map((rings) => ({ kind: e.tags.l
 // as the ground always is (green, paving); the viewer lights it up with the place and lets it be picked (src/area.js).
 const areaOf = new Map(Object.entries(PLACE_AREAS).flatMap(([key, ids]) => ids.map((id) => [id, key])));
 const areas = [], found = new Set();
-for (const name of ['green', 'vineyards', 'cemeteries', 'squares', 'streets', 'water']) {
-  for (const e of ['cemeteries', 'squares'].includes(name) ? readLater(name) : read(name)) {
+for (const name of ['green', 'vineyards', 'cemeteries', 'squares', 'bridges', 'streets', 'water']) {
+  for (const e of ['cemeteries', 'squares', 'bridges'].includes(name) ? readLater(name) : read(name)) {
     const id = `${e.type[0]}${e.id}`, place = areaOf.get(id);
     if (!place || found.has(id)) continue;
     found.add(id);
@@ -239,7 +239,7 @@ for (const id of areaOf.keys()) if (!found.has(id)) console.warn(`the area ${id}
 mkdirSync('public/data', { recursive: true });
 // (the date of the OpenStreetMap data it is made from — the download's, not the day it was made: two machines
 // compare their cities by it; the oldest layer counts)
-const osmDate = ['buildings', 'parts', 'streets', 'rail', 'lifts', 'water', 'trees', 'vineyards', 'green', 'cemeteries', 'squares'].map((n) => { try { return JSON.parse(readFileSync(`sources/osm/${n}.json`, 'utf8')).osm3s?.timestamp_osm_base; } catch { return null; } }).filter(Boolean).sort()[0] ?? null;
+const osmDate = ['buildings', 'parts', 'streets', 'rail', 'lifts', 'water', 'trees', 'vineyards', 'green', 'cemeteries', 'squares', 'bridges'].map((n) => { try { return JSON.parse(readFileSync(`sources/osm/${n}.json`, 'utf8')).osm3s?.timestamp_osm_base; } catch { return null; } }).filter(Boolean).sort()[0] ?? null;
 const out = { source: '© OpenStreetMap contributors, ODbL', osmDate, buildings, streets, squares, rail, lifts, waterLines, waterAreas, green, trees, areas };
 const json = JSON.stringify(out);
 writeFileSync('public/data/city.json', json);

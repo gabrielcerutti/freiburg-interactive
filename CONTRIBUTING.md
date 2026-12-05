@@ -101,7 +101,8 @@ it as it always does. A building of another place standing on it is picked first
 the Stadtgarten). The outline is today's at every year: if the place grew or shrank, say so in its `assumptions`.
 `npm run check` fails if an area named is not in `city.json` (the Hauptfriedhof is a relation, `landuse=cemetery`:
 the layer `cemeteries` brings those; the Augustinerplatz and its steps are relations too, `highway=pedestrian` with
-`area=yes` and `area:highway=steps`: the layer `squares` brings those).
+`area=yes` and `area:highway=steps`: the layer `squares` brings those; the outlines of bridges, `man_made=bridge`,
+come in the layer `bridges`).
 
 A square may have no building of its own (the Augustinerplatz): then the place stands on its ground — `ground()` and
 the place's lift come from its `PLACE_AREAS` rings, as they would from its OSM outlines (`src/main.js`,
@@ -111,12 +112,20 @@ square's edge, steps cut into their outline, monuments at OSM's points. Where th
 smoother than the square — the Augustinerplatz has a step of 2.5–3 m that the terrain does not — follow the terrain
 and say so on the card.
 
+A bridge is a place of the same kind: its OSM outline (`man_made=bridge`) is its ground, and its towers or houses, if
+it has any, are its parts (the Schwabentorbrücke; the Kronenbrücke has none). The viewer's rivers are painted on the
+ground, not cut into it, so there is no bed under the deck: draw what stands on the deck at the height of the street —
+kerbs, railings, parapets, lamps, towers, statues — and leave the arches and piers out, saying so on the card.
+`src/places/bridge.js` has what bridges share: the straight sides of an outline, the river bed across a line (read
+off the viewer's water and green in `city.json`), railings, parapets, kerbs and lamps. A crossing rebuilt over the
+years is one place with each bridge in `kit.during()` (the Kronenbrücke has five).
+
 What OSM maps that is neither a building nor ground can still reach a place through `city.json`: the track of the
 Schlossbergbahn comes as `lifts` (the OSM layer `lifts`, `tools/osm.mjs`; `tools/city.mjs` keeps funicular tracks,
 station areas and stops), and `src/places/schlossbergbahn.js` draws it on `ground()`. A layer added like this one is
 fetched on another machine by a plain `node tools/osm.mjs` (no `--refresh`): it downloads only the layers it lacks.
 `npm run city` stops with that advice if the layer is missing (for `cemeteries` and `squares`, both added on 4
-December 2026, it goes on without them and says so).
+December 2026, and `bridges`, 5 December, it goes on without them and says so).
 
 Budget: a single building under 25,000 vertices, a group under 90,000. Model what a draughtsman would draw from a
 distance — volumes, roofs, towers, rows of openings — not interiors or mouldings.

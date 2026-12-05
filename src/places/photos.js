@@ -248,4 +248,24 @@ export const PHOTOS = {
     { file: 'File:Alte Stadtmauer.jpg', caption: 'Letters set into the cobbles in September 2012: «ALTE STADTMAUER BIS CA. 1825», the old town wall until about 1825, where the paving marks its line.' },
     { file: 'File:Freiburg im Breisgau- Blick von der Salzstraße auf den Augustinerplatz - LABW - Staatsarchiv Freiburg W 140 Nr. 13177.jpeg', caption: 'Through a passage from the Salzstraße in February 1987: Rückriem’s granite stele of the year before, a tall split block, on the cobbled square, people walking by, the houses across the square behind it.' },
   ],
+  'kronenbruecke': [
+    { file: 'File:Gartenstraße Bridge.jpg', caption: 'The iron bridge before the Friedrichsbrücke, about 1898: a lattice girder on stone abutments over the Dreisam, an iron railing with lamps at its ends, men in hats along it, and large villas behind.' },
+    { file: 'File:Schnewlinbrücke über die Dreisam und B 31a in Freiburg, Jugendstilgeländer mit Drache 3.jpg', caption: 'The railing of the old Friedrichsbrücke, now on the Schnewlinbrücke, in January 2015: chestnut and oak branches in silver-painted iron, and a dragon with a curled tail at its end.' },
+    { file: 'File:Kronenbrücke in Freiburg (6).jpg', caption: 'The oval double bridge in March 2013: a railing round the oval opening over the river, the carriageway round it, and an office building with a glass tower behind.' },
+    { file: 'File:2018-08-26, Neubau der Freiburger Kronenbrücke, die - im Vergleich zur alten Brücke - schmalere Lichtöffnung.jpg', caption: 'The new bridge from below in August 2018: the long opening between its two concrete decks, their railings, two masts for the tram wires, and the steel struts under the deck.' },
+    { file: 'File:Kronenbrücke (Freiburg im Breisgau) jm89818 02.jpg', caption: 'The new bridge on the night of 24 December 2018: its lamp posts lit blue along the railing, the lanes and arrows of the road, and traffic lights beyond.' },
+  ],
+  'schwabentorbruecke': [
+    { file: 'File:Schwabentorbrücke (Freiburg im Breisgau) 7843.jpg', caption: 'The bridge towards the Schwabentor in May 2012: Malterer’s statue on its red pedestal, the small fountain house with its green spire, the railing with its coats of arms, the white tower with its red roof and green lantern, and Albertus Magnus on the right; the Schwabentor at the end of the street.' },
+    { file: 'File:Schwabentorbrücke (Freiburg im Breisgau) 7917.jpg', caption: 'The north tower and the fountain house from the river in May 2012: the white shaft on its stepped base of red sandstone, the corbelled arches, the tiled roof and the copper lantern, and the crenellated wall with the little turret at its end.' },
+    { file: 'File:Schwabentorbrücke (Freiburg im Breisgau) 7804.jpg', caption: 'From the east in May 2012: the round crenellated south tower on the left, the concrete side of the bridge over the Dreisam with plants along it, the white north tower behind, and a statue at each end.' },
+    { file: 'File:Schwabentorbrücke 1899.jpg', caption: 'Malterer’s statue in 1899: the knight in helmet and mail with a kneeling figure at his feet, on a tall pedestal, a tower with a lantern behind, people walking a dog, and a horse tram on the right.' },
+    { file: 'File:Freiburg Bauten b 124.jpg', caption: 'The new bridge in the book «Freiburg im Breisgau. Die Stadt und ihre Bauten» of 1898: the railing with its coats of arms on both sides, the tower with its lantern and the crenellated river wall on the left, a statue and the round south tower on the right, the hills behind.' },
+  ],
+  'zum-roten-baeren': [
+    { file: 'File:Hotel Bären Freiburg.JPG', caption: 'The front in November 2008: three storeys painted red with grey diamonds and crests dated 1358, 1444, 1641, 1651 and 1685, «HOTEL BÄREN WEIN- UND BIERSTUBEN» over the ground floor, the gateway on the right with the golden bear above it, and dormers in the roof.' },
+    { file: 'File:Hotel Bären, Oberlinden 12 in Freiburg im Br. (2025).jpg', caption: 'From the street in June 2025: the painted front between its neighbours, red geraniums at the windows, and the steep roof with its two rows of dormers.' },
+    { file: 'File:Freiburg - Hotel Bären (2498639292).jpg', caption: 'The sign in June 1963: the golden bear on a wrought-iron bracket over the words «Ältester Gasthof Deutschlands», two lanterns marked «Bären», and the painted front with a crest dated 1685.' },
+    { file: 'File:Keller, Zum roten Bären Freiburg - 2.jpg', caption: 'In the cellar on the open-monument day of September 2003: medieval walls of rubble and brick, an arch, and visitors on a guided tour.' },
+  ],
 };

@@ -1,7 +1,7 @@
 # Landmarks to make, neighbourhood by neighbourhood
 
 The map grows first; landmarks follow little by little. This is the list to pick from: 150 places in 24
-districts, 29 of them made.
+districts, 34 of them made.
 
 ✅ made (with its key in `src/places/`) · ⬜ on the map, not made · «·» not on the map yet
 
@@ -67,7 +67,7 @@ On the map.
 | ⬜ | Konviktskirche | church |  | [w100669477](https://www.openstreetmap.org/way/100669477) | [Q107509263](https://www.wikidata.org/wiki/Q107509263) |
 | ✅ | Konzerthaus Freiburg (`konzerthaus`) | theatre | 1996 | [w17062362](https://www.openstreetmap.org/way/17062362) | [Q1783684](https://www.wikidata.org/wiki/Q1783684) |
 | ✅ | Kornhaus (`kornhaus`) | building |  | [w32657103](https://www.openstreetmap.org/way/32657103) | [Q1784546](https://www.wikidata.org/wiki/Q1784546) |
-| ⬜ | Kronenbrücke | bridge |  | [r7398280](https://www.openstreetmap.org/relation/7398280) | [Q19288376](https://www.wikidata.org/wiki/Q19288376) |
+| ✅ | Kronenbrücke (`kronenbruecke`) | bridge |  | [r7398280](https://www.openstreetmap.org/relation/7398280) | [Q19288376](https://www.wikidata.org/wiki/Q19288376) |
 | ⬜ | Kunstverein Freiburg | apartments |  | [w98941977](https://www.openstreetmap.org/way/98941977) | [Q1792667](https://www.wikidata.org/wiki/Q1792667) |
 | ⬜ | Landgericht Freiburg | courthouse |  | [w100323605](https://www.openstreetmap.org/way/100323605) | [Q1444000](https://www.wikidata.org/wiki/Q1444000) |
 | ✅ | Martinstor (`martinstor`) | city_gate |  | [w1105286648](https://www.openstreetmap.org/way/1105286648) | [Q328965](https://www.wikidata.org/wiki/Q328965) |
@@ -87,7 +87,7 @@ On the map.
 | ✅ | Theater Freiburg (`theater`) | theatre |  | [w113767229](https://www.openstreetmap.org/way/113767229) | [Q1727716](https://www.wikidata.org/wiki/Q1727716) |
 | ✅ | Universitätsbibliothek (`universitaetsbibliothek`) | university | 2015 | [w219971985](https://www.openstreetmap.org/way/219971985) | [Q2496308](https://www.wikidata.org/wiki/Q2496308) |
 | ✅ | Universitätskirche (`universitaetskirche`) | church |  | [w106950622](https://www.openstreetmap.org/way/106950622) | [Q2496372](https://www.wikidata.org/wiki/Q2496372) |
-| ⬜ | Zum Roten Bären | hotel | 1120 | [r1548463](https://www.openstreetmap.org/relation/1548463) | [Q229591](https://www.wikidata.org/wiki/Q229591) |
+| ✅ | Zum Roten Bären (`zum-roten-baeren`) | hotel | 1120 | [r1548463](https://www.openstreetmap.org/relation/1548463) | [Q229591](https://www.wikidata.org/wiki/Q229591) |
 
 ### Betzenhausen
 
@@ -222,7 +222,7 @@ On the map.
 | ⬜ | Landesamt für Geologie, Rohstoffe und Bergbau | building |  | [w94164492](https://www.openstreetmap.org/way/94164492) | [Q1802056](https://www.wikidata.org/wiki/Q1802056) |
 | ⬜ | Landratsamt Breisgau-Hochschwarzwald | public |  | [w108090660](https://www.openstreetmap.org/way/108090660) | [Q115714791](https://www.wikidata.org/wiki/Q115714791) |
 | ⬜ | Ludwigskirche | church | 1954 | [w92484648](https://www.openstreetmap.org/way/92484648) | [Q1632742](https://www.wikidata.org/wiki/Q1632742) |
-| ⬜ | Schlossbergturm | tower | 2002 | [n9453925186](https://www.openstreetmap.org/node/9453925186) | [Q317922](https://www.wikidata.org/wiki/Q317922) |
+| ✅ | Schlossbergturm (`schlossbergturm`) | tower | 2002 | [n9453925186](https://www.openstreetmap.org/node/9453925186) | [Q317922](https://www.wikidata.org/wiki/Q317922) |
 | ✅ | St. Michaelskapelle (`alter-friedhof`) | church |  | [w217363727](https://www.openstreetmap.org/way/217363727) | [Q2321771](https://www.wikidata.org/wiki/Q2321771) |
 | ⬜ | Verlag Herder GmbH | office |  | [w124513414](https://www.openstreetmap.org/way/124513414) | [Q2516698](https://www.wikidata.org/wiki/Q2516698) |
 
@@ -235,7 +235,7 @@ On the map.
 | ⬜ | Black Forest Hostel | hostel |  | [w125770420](https://www.openstreetmap.org/way/125770420) | [Q111119165](https://www.wikidata.org/wiki/Q111119165) |
 | ✅ | Brauerei Ganter (`brauerei-ganter`) | building |  | [r7509071](https://www.openstreetmap.org/relation/7509071) | [Q323969](https://www.wikidata.org/wiki/Q323969) |
 | ⬜ | Friedenskirche | church |  | [w116454060](https://www.openstreetmap.org/way/116454060) | [Q62520313](https://www.wikidata.org/wiki/Q62520313) |
-| ⬜ | Schwabentorbrücke | bridge |  | [r3271921](https://www.openstreetmap.org/relation/3271921) | [Q1578595](https://www.wikidata.org/wiki/Q1578595) |
+| ✅ | Schwabentorbrücke (`schwabentorbruecke`) | bridge |  | [r3271921](https://www.openstreetmap.org/relation/3271921) | [Q1578595](https://www.wikidata.org/wiki/Q1578595) |
 
 ### Rieselfeld
 
@@ -277,7 +277,7 @@ On the map.
 | | Place | What | Year in OSM | OpenStreetMap | Wikidata |
 |---|---|---|---|---|---|
 | ⬜ | Dreifaltigkeitskirche | church |  | [w105802423](https://www.openstreetmap.org/way/105802423) | [Q19792292](https://www.wikidata.org/wiki/Q19792292) |
-| ⬜ | Dreisamstadion | attraction |  | [w116674751](https://www.openstreetmap.org/way/116674751) | [Q311458](https://www.wikidata.org/wiki/Q311458) |
+| ✅ | Dreisamstadion (`dreisamstadion`) | attraction |  | [w116674751](https://www.openstreetmap.org/way/116674751) | [Q311458](https://www.wikidata.org/wiki/Q311458) |
 | ⬜ | Kapelle Sankt Ottilien | church |  | [w87967999](https://www.openstreetmap.org/way/87967999) | [Q402173](https://www.wikidata.org/wiki/Q402173) |
 | ⬜ | Sankt Wendelin Kapelle | church |  | [w93374986](https://www.openstreetmap.org/way/93374986) | [Q402554](https://www.wikidata.org/wiki/Q402554) |
 | ⬜ | Wasserkraftanlage Sandfang | building | 2009 | [w93373265](https://www.openstreetmap.org/way/93373265) | [Q111503256](https://www.wikidata.org/wiki/Q111503256) |

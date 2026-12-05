@@ -126,6 +126,12 @@ export const PLACE_OSM = {
   // «St. Michaelskapelle» (https://www.openstreetmap.org/way/217363727), the chapel of the Alter Friedhof; the house
   // against its choir (way 220587471) is left to the city. Its ground: PLACE_AREAS below.
   'alter-friedhof': ['w217363727'],
+  // The Schwabentorbrücke's buildings: the north tower (https://www.openstreetmap.org/way/103022168), the south tower
+  // (https://www.openstreetmap.org/way/759420332) and the river wall with the fountain house
+  // (https://www.openstreetmap.org/way/103022165). Its deck: PLACE_AREAS below.
+  'schwabentorbruecke': ['w103022168', 'w759420332', 'w103022165'],
+  // «Zum Roten Bären» (https://www.openstreetmap.org/relation/1548463, building=hotel, with its courtyard)
+  'zum-roten-baeren': ['r1548463'],
 };
 
 // The ground a place covers, for the places that are a piece of land more than a building (a cemetery, a park, a
@@ -144,4 +150,9 @@ export const PLACE_AREAS = {
   // «Augustinerplatztreppe» (https://www.openstreetmap.org/relation/11333751, area:highway=steps): both relations, in
   // the squares layer of tools/osm.mjs. The place has no building: it stands on this ground.
   'augustinerplatz': ['r1330564', 'r11333751'],
+  // The bridges' outlines (man_made=bridge, the bridges layer of tools/osm.mjs): «Schwabentorbrücke»
+  // (https://www.openstreetmap.org/relation/3271921) and «Kronenbrücke» (https://www.openstreetmap.org/relation/7398280,
+  // with its opening as an inner ring). The Kronenbrücke has no building: it stands on this ground.
+  'schwabentorbruecke': ['r3271921'],
+  'kronenbruecke': ['r7398280'],
 };
